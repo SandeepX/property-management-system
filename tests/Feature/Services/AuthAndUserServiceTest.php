@@ -7,7 +7,7 @@ use App\Notifications\RequestToBeManager;
 use App\Notifications\UserRegisteredNotification;
 use App\Services\AuthService;
 use App\Services\UserService;
-use App\User;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;

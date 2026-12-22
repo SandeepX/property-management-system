@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateManagerRequestRequest;
-use App\ManagerRequest;
+use App\Models\ManagerRequest;
 use App\Services\ManagerRequestService;
 use Session;
 

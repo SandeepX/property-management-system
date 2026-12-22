@@ -2,10 +2,10 @@
 
 namespace App\Livewire;
 
-use App\Municipal;
-use App\PropertyFeature;
-use App\PropertyStatus;
-use App\PropertySubCategory;
+use App\Models\Municipal;
+use App\Models\PropertyFeature;
+use App\Models\PropertyStatus;
+use App\Models\PropertySubCategory;
 use App\Services\PropertyService;
 use Livewire\Component;
 use Livewire\WithPagination;

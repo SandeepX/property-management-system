@@ -3,7 +3,7 @@
 namespace App\Console\Commands;
 
 use App\CustomServices\UserNotificationService;
-use App\User;
+use App\Models\User;
 use Illuminate\Console\Command;
 
 class UpdateProfileNotificationCommand extends Command

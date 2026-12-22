@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Frontend\Property;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\Property\FloorPlanRequest;
-use App\Property;
-use App\PropertyFloorPlan;
+use App\Models\Property;
+use App\Models\PropertyFloorPlan;
 use App\Services\PropertyService;
 use Illuminate\Http\Request;
 use Session;

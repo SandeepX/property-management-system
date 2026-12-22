@@ -4,10 +4,10 @@ namespace App\Services;
 
 use App\Enums\ManagerRequestType;
 use App\Enums\PropertyVerificationStatus;
-use App\ManagerRequest;
-use App\Property;
-use App\PropertyMoreInformation;
-use App\User;
+use App\Models\ManagerRequest;
+use App\Models\Property;
+use App\Models\PropertyMoreInformation;
+use App\Models\User;
 
 class ManagerRequestService
 {

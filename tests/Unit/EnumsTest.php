@@ -6,8 +6,8 @@ use App\Enums\PropertyFeaturedStatus;
 use App\Enums\PropertyVerificationStatus;
 use App\Enums\PublishStatus;
 use App\Enums\UserManagerStatus;
-use App\ManagerRequest;
-use App\Property;
+use App\Models\ManagerRequest;
+use App\Models\Property;
 
 test('property verification status enum helpers', function () {
     $this->assertSame(['verified', 'pending', 'unverified'], PropertyVerificationStatus::values());

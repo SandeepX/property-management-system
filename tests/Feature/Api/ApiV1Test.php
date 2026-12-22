@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Api;
 
-use App\Property;
-use App\PropertyAddress;
-use App\User;
+use App\Models\Property;
+use App\Models\PropertyAddress;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification;

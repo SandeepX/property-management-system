@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Subscriber;
+use App\Models\Subscriber;
 use Illuminate\Support\Str;
 
 class SubscriberService

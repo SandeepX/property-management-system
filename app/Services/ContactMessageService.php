@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\ContactMessage;
+use App\Models\ContactMessage;
 
 class ContactMessageService
 {

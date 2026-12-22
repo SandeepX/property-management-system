@@ -3,17 +3,17 @@
 namespace App\Http\Controllers\Frontend\Property;
 
 use App\Http\Controllers\Controller;
-use App\Property;
-use App\PropertyAddress;
-use App\PropertyCategory;
-use App\PropertyFeature;
-use App\PropertyFloorPlan;
-use App\PropertyGallery;
-use App\PropertyMoreInformation;
-use App\PropertyReview;
-use App\PropertyStatus;
-use App\PropertySubCategory;
-use App\User;
+use App\Models\Property;
+use App\Models\PropertyAddress;
+use App\Models\PropertyCategory;
+use App\Models\PropertyFeature;
+use App\Models\PropertyFloorPlan;
+use App\Models\PropertyGallery;
+use App\Models\PropertyMoreInformation;
+use App\Models\PropertyReview;
+use App\Models\PropertyStatus;
+use App\Models\PropertySubCategory;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 
 class PropertyListingController extends Controller

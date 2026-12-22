@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin\Property;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Property\StorePropertyCategoryRequest;
 use App\Http\Requests\Admin\Property\UpdatePropertyCategoryRequest;
-use App\PropertyCategory;
+use App\Models\PropertyCategory;
 use App\Services\PropertyTaxonomyService;
 use Session;
 

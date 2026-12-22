@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\Frontend\Auth;
 
-use App\District;
+use App\Models\District;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\Auth\RegisterRequest;
-use App\Municipal;
-use App\Province;
+use App\Models\Municipal;
+use App\Models\Province;
 use App\Services\AuthService;
-use App\TermCondition;
+use App\Models\TermCondition;
 use Session;
 
 class RegisterController extends Controller

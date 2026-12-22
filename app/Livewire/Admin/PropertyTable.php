@@ -2,7 +2,7 @@
 
 namespace App\Livewire\Admin;
 
-use App\Property;
+use App\Models\Property;
 use App\Services\PropertyService;
 use Livewire\Component;
 use Livewire\WithPagination;

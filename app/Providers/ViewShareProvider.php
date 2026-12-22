@@ -2,11 +2,11 @@
 
 namespace App\Providers;
 
-use App\Municipal;
+use App\Models\Municipal;
 use App\Notifications\UserNotification;
-use App\PropertyStatus;
-use App\SiteSetting;
-use App\Sponser;
+use App\Models\PropertyStatus;
+use App\Models\SiteSetting;
+use App\Models\Sponser;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;

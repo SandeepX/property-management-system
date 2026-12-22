@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin\Property;
 
 use App\Http\Controllers\Controller;
-use App\Property;
+use App\Models\Property;
 use App\Services\PropertyVerificationService;
 
 class PropertyListingController extends Controller

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\AboutUs;
+use App\Models\AboutUs;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateAboutRequest;
 use App\Services\SiteContentService;

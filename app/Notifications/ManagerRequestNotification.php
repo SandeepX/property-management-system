@@ -3,7 +3,7 @@
 namespace App\Notifications;
 
 use App\Enums\ManagerRequestType;
-use App\ManagerRequest;
+use App\Models\ManagerRequest;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
 

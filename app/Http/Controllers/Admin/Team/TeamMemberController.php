@@ -6,9 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Team\StoreTeamMemberRequest;
 use App\Http\Requests\Admin\Team\UpdateTeamMemberRequest;
 use App\Services\TeamService;
-use App\TeamCategory;
-use App\TeamDesignation;
-use App\TeamMember;
+use App\Models\TeamCategory;
+use App\Models\TeamDesignation;
+use App\Models\TeamMember;
 use Illuminate\Http\Request;
 use Session;
 
