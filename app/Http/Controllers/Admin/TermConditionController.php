@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreTermConditionRequest;
 use App\Http\Requests\Admin\UpdateTermConditionRequest;
 use App\Services\SiteContentService;
-use App\TermCondition;
+use App\Models\TermCondition;
 use Session;
 
 class TermConditionController extends Controller

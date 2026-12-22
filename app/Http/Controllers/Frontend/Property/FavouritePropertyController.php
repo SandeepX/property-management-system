@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Frontend\Property;
 
 use App\Http\Controllers\Controller;
-use App\Property;
+use App\Models\Property;
 use App\Services\UserService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;

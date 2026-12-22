@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreNewsLetterRequest;
-use App\NewsLetter;
+use App\Models\NewsLetter;
 use App\Services\NewsletterService;
 use Illuminate\Http\Request;
 use Session;

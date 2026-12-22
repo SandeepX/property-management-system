@@ -3,7 +3,7 @@
 namespace App\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
-use App\PropertySubCategory;
+use App\Models\PropertySubCategory;
 
 class PropertyTypeResource extends JsonResource
 {

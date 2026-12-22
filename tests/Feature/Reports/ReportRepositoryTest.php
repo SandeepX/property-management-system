@@ -1,15 +1,15 @@
 <?php
 
-use App\ContactMessage;
-use App\ManagerRequest;
-use App\Property;
-use App\PropertyCategory;
-use App\PropertyRequest;
-use App\PropertyStatus;
-use App\PropertySubCategory;
+use App\Models\ContactMessage;
+use App\Models\ManagerRequest;
+use App\Models\Property;
+use App\Models\PropertyCategory;
+use App\Models\PropertyRequest;
+use App\Models\PropertyStatus;
+use App\Models\PropertySubCategory;
 use App\Repositories\Reports\Contracts\ReportRepositoryInterface;
 use App\Repositories\Reports\EloquentReportRepository;
-use App\Subscriber;
+use App\Models\Subscriber;
 
 beforeEach(function () {
     $this->seedRoles();

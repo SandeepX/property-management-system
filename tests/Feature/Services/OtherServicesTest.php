@@ -1,20 +1,20 @@
 <?php
 
-use App\BlogReview;
-use App\ContactMessage;
+use App\Models\BlogReview;
+use App\Models\ContactMessage;
 use App\Enums\PublishStatus;
-use App\Faq;
+use App\Models\Faq;
 use App\Jobs\SendNewsLetterMail;
-use App\NewsLetter;
+use App\Models\NewsLetter;
 use App\Notifications\ContactMessageNotificaiton;
-use App\Property;
+use App\Models\Property;
 use App\Services\BlogService;
 use App\Services\ContactMessageService;
 use App\Services\NewsletterService;
 use App\Services\PropertyTaxonomyService as TaxonomyService;
 use App\Services\SiteContentService;
 use App\Services\SubscriberService;
-use App\Subscriber;
+use App\Models\Subscriber;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;

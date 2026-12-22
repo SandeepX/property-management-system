@@ -3,10 +3,10 @@
 use App\Enums\PropertyVerificationStatus;
 use App\Http\Resources\PropertyResource;
 use App\Notifications\PropertyVerificationRequestNotification;
-use App\Property;
-use App\PropertyAddress;
-use App\PropertyDocument;
-use App\PropertyFeature;
+use App\Models\Property;
+use App\Models\PropertyAddress;
+use App\Models\PropertyDocument;
+use App\Models\PropertyFeature;
 use App\Services\PropertyService;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification;

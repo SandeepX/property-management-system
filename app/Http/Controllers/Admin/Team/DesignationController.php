@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Team\StoreDesignationRequest;
 use App\Http\Requests\Admin\Team\UpdateDesignationRequest;
 use App\Services\TeamService;
-use App\TeamDesignation;
+use App\Models\TeamDesignation;
 use Session;
 
 class DesignationController extends Controller

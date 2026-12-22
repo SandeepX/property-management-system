@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Admin\Blogs;
 
-use App\BlogTag;
+use App\Models\BlogTag;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Blogs\StoreBlogTagRequest;
 use App\Http\Requests\Admin\Blogs\UpdateBlogTagRequest;

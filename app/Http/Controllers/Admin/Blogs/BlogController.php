@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Admin\Blogs;
 
-use App\Blog;
-use App\BlogCategory;
-use App\BlogTag;
+use App\Models\Blog;
+use App\Models\BlogCategory;
+use App\Models\BlogTag;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Blogs\StoreBlogRequest;
 use App\Http\Requests\Admin\Blogs\UpdateBlogRequest;

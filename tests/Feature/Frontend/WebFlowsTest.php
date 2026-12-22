@@ -1,8 +1,8 @@
 <?php
 
-use App\ContactMessage;
-use App\Subscriber;
-use App\User;
+use App\Models\ContactMessage;
+use App\Models\Subscriber;
+use App\Models\User;
 use Database\Seeders\SiteSettingSeeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;

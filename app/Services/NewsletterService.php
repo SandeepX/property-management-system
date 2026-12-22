@@ -5,8 +5,8 @@ namespace App\Services;
 use App\CustomServices\ImageService;
 use App\Enums\PublishStatus;
 use App\Jobs\SendNewsLetterMail;
-use App\NewsLetter;
-use App\Subscriber;
+use App\Models\NewsLetter;
+use App\Models\Subscriber;
 use Illuminate\Http\UploadedFile;
 
 class NewsletterService

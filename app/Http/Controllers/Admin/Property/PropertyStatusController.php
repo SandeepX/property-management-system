@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin\Property;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Property\StorePropertyStatusRequest;
 use App\Http\Requests\Admin\Property\UpdatePropertyStatusRequest;
-use App\PropertyStatus;
+use App\Models\PropertyStatus;
 use App\Services\PropertyTaxonomyService;
 use Session;
 

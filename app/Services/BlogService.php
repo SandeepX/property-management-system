@@ -2,13 +2,13 @@
 
 namespace App\Services;
 
-use App\Blog;
-use App\BlogCategory;
-use App\BlogReview;
-use App\BlogTag;
+use App\Models\Blog;
+use App\Models\BlogCategory;
+use App\Models\BlogReview;
+use App\Models\BlogTag;
 use App\CustomServices\ImageService;
 use App\Enums\PublishStatus;
-use App\User;
+use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
 

@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Common;
 
-use App\District;
-use App\Municipal;
-use App\Province;
+use App\Models\District;
+use App\Models\Municipal;
+use App\Models\Province;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 

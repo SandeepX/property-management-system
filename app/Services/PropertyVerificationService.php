@@ -4,8 +4,8 @@ namespace App\Services;
 
 use App\Enums\PropertyFeaturedStatus;
 use App\Enums\PropertyVerificationStatus;
-use App\Property;
-use App\User;
+use App\Models\Property;
+use App\Models\User;
 use Carbon\Carbon;
 
 class PropertyVerificationService

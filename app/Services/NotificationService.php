@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\ContactMessage;
+use App\Models\ContactMessage;
 use App\Enums\ManagerRequestType;
 use App\Notifications\ContactMessageNotificaiton;
 use App\Notifications\ManagerRequestNotification;
@@ -10,10 +10,10 @@ use App\Notifications\PropertyVerificationRequestNotification;
 use App\Notifications\RequestToBeManager;
 use App\Notifications\UserNotification;
 use App\Notifications\UserRegisteredNotification;
-use App\Property;
-use App\SiteSetting;
-use App\Subscriber;
-use App\User;
+use App\Models\Property;
+use App\Models\SiteSetting;
+use App\Models\Subscriber;
+use App\Models\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;

@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StorePricingPlanRequest;
 use App\Http\Requests\Admin\UpdatePricingPlanRequest;
-use App\PricingPlan;
+use App\Models\PricingPlan;
 use App\Services\SiteContentService;
 use Session;
 

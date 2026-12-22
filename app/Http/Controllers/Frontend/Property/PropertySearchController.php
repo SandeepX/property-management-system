@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Frontend\Property;
 
 use App\Http\Controllers\Controller;
-use App\PropertyFeature;
-use App\PropertyStatus;
-use App\PropertySubCategory;
+use App\Models\PropertyFeature;
+use App\Models\PropertyStatus;
+use App\Models\PropertySubCategory;
 use App\Services\PropertyService;
 use Illuminate\Http\Request;
 

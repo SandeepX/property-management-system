@@ -2,12 +2,12 @@
 
 namespace App\Services;
 
-use App\District;
+use App\Models\District;
 use App\Http\Resources\DistrictResource;
 use App\Http\Resources\MunicipalityResource;
 use App\Http\Resources\ProvinceResource;
-use App\Municipal;
-use App\Province;
+use App\Models\Municipal;
+use App\Models\Province;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class AddressService

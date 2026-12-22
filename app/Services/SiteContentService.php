@@ -2,15 +2,15 @@
 
 namespace App\Services;
 
-use App\AboutUs;
+use App\Models\AboutUs;
 use App\CustomServices\ImageService;
-use App\Faq;
-use App\PricingPlan;
-use App\PrivacyPolicy;
-use App\SiteSetting;
-use App\Sponser;
-use App\TermCondition;
-use App\Testimonial;
+use App\Models\Faq;
+use App\Models\PricingPlan;
+use App\Models\PrivacyPolicy;
+use App\Models\SiteSetting;
+use App\Models\Sponser;
+use App\Models\TermCondition;
+use App\Models\Testimonial;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
 

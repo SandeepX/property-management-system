@@ -2,14 +2,14 @@
 
 namespace App\Repositories\Reports;
 
-use App\Blog;
-use App\ContactMessage;
-use App\ManagerRequest;
-use App\Property;
-use App\PropertyRequest;
+use App\Models\Blog;
+use App\Models\ContactMessage;
+use App\Models\ManagerRequest;
+use App\Models\Property;
+use App\Models\PropertyRequest;
 use App\Repositories\Reports\Contracts\ReportRepositoryInterface;
-use App\Subscriber;
-use App\User;
+use App\Models\Subscriber;
+use App\Models\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Role;

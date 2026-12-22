@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Frontend\Property;
 
 use App\Http\Controllers\Controller;
-use App\Property;
+use App\Models\Property;
 use App\Services\PropertyVerificationService;
 use Illuminate\Support\Facades\Auth;
 use Session;

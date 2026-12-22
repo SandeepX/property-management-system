@@ -1,6 +1,6 @@
 <?php
 
-use App\ContactMessage;
+use App\Models\ContactMessage;
 use Database\Seeders\SiteSettingSeeder;
 
 beforeEach(function () {
