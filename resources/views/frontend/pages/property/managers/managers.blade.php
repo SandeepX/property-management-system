@@ -32,7 +32,7 @@
                                                 @include('frontend.pages.property.managers.index')
                                             </div>
 
-                                            <div id="dynamic_content">
+                                            <div id="dynamic_content" data-alpine-edit>
 
                                             </div>
                                         </div>
@@ -102,40 +102,7 @@
     </script>
 
 
-    <!-- ajax edit page-->
-    <script>
-        $('.edit_btn').on('click', function (e) {
-
-            e.preventDefault();
-            let url = $(this).attr('href');
-
-            //ajax call to update page
-            updatePage(url);
-        });
-
-        function updatePage(url) {
-            $.ajax(
-                {
-                    type:'GET',
-                    url: url,
-                    datatype: "html",
-                }).done(function (data) {
-               $('#hide_mager_tab').hide();
-                $("#dynamic_content").empty().html(data);
-            }).fail(function (jqXHR, ajaxOptions, thrownError) {
-                console.log("Error: " + errorThrown);
-                console.log("Status: " + status);
-                console.dir(xhr);
-            });
-
-        }
-
-        $('#manager_nav').on('click',function () {
-
-            $('#hide_mager_tab').show();
-            $("#dynamic_content").empty();
-        });
-    </script>
+    {{-- Manager edit loading and tab toggles are handled by Alpine in resources/js/app-ui.js. --}}
 
 
     <!--for redirecting to specific tab-->

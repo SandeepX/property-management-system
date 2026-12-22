@@ -52,3 +52,5 @@
 <!-- Magnific Popup core CSS file -->
 <link rel="stylesheet" href="{{asset('frontend/css/magnific-popup.css')}}">
 
+@livewireStyles
+

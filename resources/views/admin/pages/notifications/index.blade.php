@@ -4,7 +4,7 @@
 
 @section('content')
     <!-- Site Content -->
-    <div class="dt-content">
+    <div class="dt-content" x-data="notificationReader">
 
         <!-- Grid breadcrumbs -->
         <div class="row dt-masonry">
@@ -71,7 +71,7 @@
 
                                     @foreach($unreadNotifications as $notification)
                                             <a href="{{isset($notification['data']['action']) ?$notification['data']['action'] : '' }}"
-                                               data-id="{{route('admin.notifications.markAllRead.single',$notification['id'])}}" class="unread_notification d-block m-b-10">
+                                               data-id="{{route('admin.notifications.markAllRead.single',$notification['id'])}}" class="unread_notification d-block m-b-10" x-on:click="markRead($el.dataset.id)">
                                                 <!-- Widget Item -->
                                                 <div class="dt-widget__item">
 
@@ -122,7 +122,7 @@
 
                                         @foreach($readNotifications as $notification)
                                             <a href="{{isset($notification['data']['action']) ?$notification['data']['action'] : '' }}"
-                                               class="unread_notification">
+                                               class="unread_notification" x-on:click="markRead($el.dataset.id)">
                                                 <!-- Widget Item -->
                                                 <div class="dt-widget__item">
 

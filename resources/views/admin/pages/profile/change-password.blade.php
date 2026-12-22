@@ -118,38 +118,7 @@
         $(document).ready(function() {
             $('.js-example-basic-single').select2();
 
-            //select password field
-            $('#current_password').on('keyup',function () {
-
-                let password=$(this).val();
-
-                if (password){
-                    checkPassword(password);
-                }
-
-            });
-
-            function checkPassword(password){
-                $.ajax(
-                    {
-                        type: 'GET',
-                        url: '/admin/check/password/'+ password,
-                    }).done(function (data) {
-
-                    if(data == 0){
-                        $('#error-tag').removeClass('d-none');
-                    }
-                    else {
-                        $('#error-tag').addClass('d-none');
-                    }
-                        //$('#error-tag').removeClass('d-none');
-
-                }).fail(function (jqXHR, ajaxOptions, thrownError) {
-                    console.log("Error: " + errorThrown);
-                    console.log("Status: " + status);
-                    console.dir(xhr);
-                });
-            }
+            // Current password check is handled by Alpine in resources/js/app-ui.js.
 
         });
     </script>
