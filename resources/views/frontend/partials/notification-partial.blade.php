@@ -1,8 +1,9 @@
-<li class="notification-bell">
+<li class="notification-bell" x-data="notificationReader">
     <div class="dropdown">
         <button class="btn dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown"
-                data-id="{{route('user.notifications.markAllRead')}}" aria-haspopup="true" aria-expanded="false">
-            <i class="far fa-bell"></i><span class="badge badge-light notification-bell-span">{{count($unReadNotifications) > 0 ? count($unReadNotifications) : ''}}</span>
+                data-id="{{route('user.notifications.markAllRead')}}" aria-haspopup="true" aria-expanded="false"
+                x-on:click="markRead($el.dataset.id); $refs.badge.textContent = ''">
+            <i class="far fa-bell"></i><span class="badge badge-light notification-bell-span" x-ref="badge">{{count($unReadNotifications) > 0 ? count($unReadNotifications) : ''}}</span>
         </button>
 
             @if($unReadNotifications)
@@ -16,7 +17,7 @@
 
                     @foreach($unReadNotifications as $notification)
                         <a class="dropdown-item unread_notification" href="{{isset($notification['data']['action']) ?$notification['data']['action'] : '' }}"
-                           data-id="{{route('user.notifications.markAllRead.single',$notification['id'])}}">
+                           data-id="{{route('user.notifications.markAllRead.single',$notification['id'])}}" x-on:click="markRead($el.dataset.id)">
                             <div class="row">
                                 <div class="col-lg-3">
                                     <figure class="notification-header-figure">

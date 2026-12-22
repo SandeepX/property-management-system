@@ -482,38 +482,7 @@
 
     @include('frontend.pages.partials.emi-result-scripts')
 
-    <!--favourite property scripts-->
-    <script>
-        $(document).ready(function () {
-
-            $('#fav_btn').on('click',function (e) {
-
-                e.preventDefault();
-
-                let url = $(this).attr('href');
-
-                toggleFav(url);
-
-               $(this).toggleClass('active');
-            });
-
-            function toggleFav(url) {
-                $.ajax(
-                    {
-                        type: 'GET',
-                        url: url,
-                        datatype: "html",
-                    }).done(function (data) {
-                    $("#partial_message").empty().html(data);
-                }).fail(function (jqXHR, ajaxOptions, thrownError) {
-                    console.log("Error: " + errorThrown);
-                    console.log("Status: " + status);
-                    console.dir(xhr);
-                });
-
-            }
-        });
-    </script>
+    {{-- Favourite toggle is handled by Alpine in resources/js/app-ui.js. --}}
 
     <!--map scripts-->
     <script>

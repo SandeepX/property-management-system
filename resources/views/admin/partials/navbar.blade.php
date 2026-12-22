@@ -33,7 +33,7 @@
 
 
                 <!-- Header Menu -->
-                <ul class="dt-nav">
+                <ul class="dt-nav" x-data="notificationReader">
                     <li class="dt-nav__item dt-notification dropdown">
 
                         <!-- Dropdown Link -->
@@ -63,7 +63,7 @@
                                         @foreach($unReadNotifications as $notification)
                                         <!-- Media -->
                                             <a href="{{isset($notification['data']['action']) ?$notification['data']['action'] : '' }}"
-                                               data-id="{{route('admin.notifications.markAllRead.single',$notification['id'])}}" class="media unread_notification">
+                                               data-id="{{route('admin.notifications.markAllRead.single',$notification['id'])}}" class="media unread_notification" x-on:click="markRead($el.dataset.id)">
 
 
                                                 @if(isset($notification['data']['user']) && isset($notification['data']['user']['user_image']))

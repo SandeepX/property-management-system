@@ -59,7 +59,7 @@
                         </table>
                     </div>
 
-                    <div id="dynamic-content">
+                    <div id="dynamic-content" data-alpine-edit>
 
                     </div>
                 </div>

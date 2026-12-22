@@ -114,30 +114,4 @@
 </script>
 
 
-{{--image preview scripts--}}
-<script>
-    //for image preview after upload
-    function preview_image() {
-
-        let imagePreview = $('.image_preview');
-
-        //for single image upload..remove older uploads
-        imagePreview.html('');
-
-        var total_file=document.getElementById("upload_file").files.length;
-        for(var i=0;i<total_file;i++)
-        {
-            imagePreview.append("<a class='parent_images'><i class='remove-img fa fa-times' ></i><img class='img' src='"+URL.createObjectURL(event.target.files[i])+"'></a>");
-        }
-    }
-
-    $('#upload_file').change(function () {
-        preview_image();
-    });
-
-    //script for removing not db image
-    $(document).on('click','.remove-img',function (e) {
-        e.preventDefault();
-        $(this).parent().remove();
-    });
-</script>
+{{-- Image preview and remove are handled by Alpine in resources/js/app-ui.js. --}}

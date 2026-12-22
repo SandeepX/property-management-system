@@ -9,10 +9,10 @@
                 <div class="my-prop-wrapper">
                     <h3>All Notifications</h3>
 
-                    <div class="notification-page-wrapper">
+                    <div class="notification-page-wrapper" x-data="notificationReader">
                         @foreach($unreadNotifications as $notification)
                             <a href="{{isset($notification['data']['action']) ?$notification['data']['action'] : '' }}" class="active unread_notification"
-                               data-id="{{route('user.notifications.markAllRead.single',$notification['id'])}}">
+                               data-id="{{route('user.notifications.markAllRead.single',$notification['id'])}}" x-on:click="markRead($el.dataset.id)">
                                 <div class="row">
                                     <div class="col-lg-1">
                                         <figure class="notification-figure">

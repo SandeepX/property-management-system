@@ -9,7 +9,7 @@
                         <div class="bod-bot-div"></div>
                     </div> 
                     <div class="col-lg-3 col-md-3">
-                        <a href="featured-property.php" class="btn view-more-btn-top">View More</a>
+                        <a href="{{ route('fe.testimonials') }}" class="btn view-more-btn-top">View More</a>
                     </div>  
 
                     <div class="col-lg-12">
@@ -39,7 +39,7 @@
                         <div class="bod-bot-div"></div>
                     </div>
                     <div class="col-lg-3 col-md-3">
-                        <a href="featured-property.php" class="btn view-more-btn-top">View More</a>
+                        <a href="{{ route('fe.blogs') }}" class="btn view-more-btn-top">View More</a>
                     </div> 
 
  

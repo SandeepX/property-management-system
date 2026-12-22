@@ -187,6 +187,9 @@ Route::get('/about', 'Frontend\PageController@getAbout')->name('fe.about');
 // faq page
 Route::get('/faqs', 'Frontend\PageController@getFaqs')->name('fe.faq');
 
+// testimonials page
+Route::get('/testimonials', 'Frontend\PageController@getTestimonials')->name('fe.testimonials');
+
 // contact page
 Route::get('/contact-us', 'Frontend\PageController@getContactPage')->name('fe.contact');
 Route::post('/contact-us', 'Frontend\PageController@postContactMessage')->name('fe.contact.store');

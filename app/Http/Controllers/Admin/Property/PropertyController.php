@@ -43,9 +43,7 @@ class PropertyController extends Controller
 
     public function index()
     {
-        $properties = Property::with(['category', 'subCategory', 'address'])->latest()->get();
-
-        return view('admin.pages.property.property.index', compact('properties'));
+        return view('admin.pages.property.property.index');
     }
 
     public function create()

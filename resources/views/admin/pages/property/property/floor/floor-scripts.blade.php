@@ -63,38 +63,4 @@
     });
 </script>
 
-
-{{--ajax edit scripts--}}
-<script>
-
-    $('.edit-button').on('click', function (e) {
-
-        e.preventDefault();
-        let url = $(this).attr('href');
-
-        //ajax call to update page
-        updatePage(url);
-    });
-
-    function updatePage(url) {
-        $.ajax(
-            {
-                type: 'GET',
-                url: url,
-                datatype: "html",
-            }).done(function (data) {
-                $('#floor-tab').hide();
-            $("#dynamic-content").empty().html(data);
-        }).fail(function (jqXHR, ajaxOptions, thrownError) {
-            console.log("Error: " + errorThrown);
-            console.log("Status: " + status);
-            console.dir(xhr);
-        });
-
-    }
-
-    $('#nav-all-floor').on('click',function () {
-        $('#floor-tab').show();
-        $("#dynamic-content").empty();
-    });
-</script>
+{{-- Floor edit loading and tab toggles are handled by Alpine in resources/js/app-ui.js. --}}
