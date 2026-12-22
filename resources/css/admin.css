@@ -1,0 +1,8 @@
+@import "tailwindcss" source(none);
+@import "./compat.css";
+@import "./admin-overrides.css";
+@import "./grid-compat.css";
+@import "./legacy/admin-theme.css";
+
+@source "../views";
+@source "../js";

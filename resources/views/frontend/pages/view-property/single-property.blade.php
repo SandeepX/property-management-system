@@ -1,6 +1,6 @@
 @extends('frontend.layouts.master')
 @section('title',$property->title)
-@section('og-des',str_limit(strip_tags($property->description),100))
+@section('og-des',\Illuminate\Support\Str::limit(strip_tags($property->description),100))
 @section('og-image',asset('common/images/'.$property->featured_image))
 @section('content')
 
@@ -175,8 +175,6 @@
                                 </div>
                                 <div class="tab-pane fade" id="location" role="tabpanel" aria-labelledby="single-location-tab">
                                     <div class="location-map-frame">
-                                      {{--  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3533.0227822892152!2d85.33243421438408!3d27.685690733051636!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19e21b62dc9b%3A0x90b4ce7f6bd8a20b!2sHeaven+Maker+Group%2C+kathmandu+Office!5e0!3m2!1sen!2snp!4v1563252245796!5m2!1sen!2snp" width="100%" height="350" frameborder="0" style="border:0" allowfullscreen>
-                                        </iframe>--}}
                                         <div id="map-location"></div>
                                     </div>
                                 </div>
@@ -447,7 +445,7 @@
                                 <div class="featured-prop-desc">
                                     <h4><a href="{{route('fe.singleProperty',$property->slug)}}">{{$property->title}}</a></h4>
                                     <p class="featured-prop-sub-title" title="{{$property->address ? $property->address->address : ''}}">
-                                        {{$property->address ? str_limit(strip_tags($property->address->address ),80) : ''}}
+                                        {{$property->address ? \Illuminate\Support\Str::limit(strip_tags($property->address->address ),80) : ''}}
                                     </p>
 
                                 </div>

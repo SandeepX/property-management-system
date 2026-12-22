@@ -6,7 +6,7 @@
     var $root = $('.dt-root');
 
     if ($loader.length) {
-        $loader.delay(300).fadeOut('noraml', function () {
+        $loader.delay(150).fadeOut(250, function () {
             $body.css('overflow', 'auto');
             $root.css('opacity', '1');
             $(document).trigger('loader-hide');
@@ -137,18 +137,20 @@
     });
     /* /Sidebar */
 
-    /*Popover*/
-    $('[data-toggle="popover"]').popover();
+    $(function () {
+        /*Popover*/
+        $('[data-toggle="popover"]').popover();
 
-    /*Tooltip*/
-    $('[data-toggle="tooltip"]').tooltip();
+        /*Tooltip*/
+        $('[data-toggle="tooltip"]').tooltip();
 
-    /*Scroll Spy*/
-    $('.scrollspy-horizontal').scrollspy({target: '#scrollspy-horizontal'});
+        /*Scroll Spy*/
+        $('.scrollspy-horizontal').scrollspy({target: '#scrollspy-horizontal'});
 
-    $('.scrollspy-vertical').scrollspy({target: '#scrollspy-vertical'});
+        $('.scrollspy-vertical').scrollspy({target: '#scrollspy-vertical'});
 
-    $('.scrollspy-list-group').scrollspy({target: '#scrollspy-list-group'});
+        $('.scrollspy-list-group').scrollspy({target: '#scrollspy-list-group'});
+    });
 
     // Displaying user info card on contact hover
     var $mailContacts = $('.contacts-list .dt-contact');

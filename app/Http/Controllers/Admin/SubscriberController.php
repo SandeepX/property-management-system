@@ -2,29 +2,28 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Subscriber;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-
+use App\Services\SubscriberService;
+use App\Subscriber;
 use Session;
 
 class SubscriberController extends Controller
 {
-    public function getSubscribers(){
+    public function __construct(protected SubscriberService $subscribers) {}
 
-        $subscribers=Subscriber::latest()->get();
+    public function getSubscribers()
+    {
+        $subscribers = Subscriber::latest()->get();
 
-        return view('admin.pages.subscriber.index')->with('subscribers',$subscribers);
-
+        return view('admin.pages.subscriber.index')->with('subscribers', $subscribers);
     }
 
-    public function deleteSubscriber($emailAd){
-
-        $subscriber = Subscriber::where('email',$emailAd)->firstOrFail();
-
-        $subscriber->delete();
+    public function deleteSubscriber($emailAd)
+    {
+        $this->subscribers->unsubscribe($emailAd);
 
         Session::flash('success', 'User Unsubscribed!');
+
         return redirect()->back();
     }
 }

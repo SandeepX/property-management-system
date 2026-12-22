@@ -1,7 +1,7 @@
 <div class="col-lg-2 p-l-r-0">
     <div class="user-dashboard-left">
         <figure>
-            <img src="{{asset('frontend/img/user-dashboard-left.jpg')}}" class="img-fluid" alt="">
+            <img src="{{asset('frontend/img/incognito-dashboard-cover.jpg')}}" class="img-fluid" alt="Incognito Property Dashboard">
         </figure>
         <div class="navbar-profile">
             @php( $user = \Illuminate\Support\Facades\Auth::user())
@@ -19,7 +19,7 @@
 
             </figure>
             <h4>{{$user->name}}</h4>
-            <p>User</p>
+            <p>{{ $user->getRoleNames()->first() ?? 'User' }}</p>
         </div>
         <div class="navbar-info">
             <ul>
@@ -30,7 +30,7 @@
                 @role('Manager')
                     <li class="{{request()->routeIs('manager.property.index')? "active" : ""}}"><a href="{{route('manager.property.index')}}"><i class="far fa-building"></i>My Managed Property</a></li>
                 @endrole
-                <li class="{{request()->routeIs('user.notifications')? "active" : ""}}"><a href="{{route('user.notifications')}}"><i class="far fa-heart"></i>Notifications</a></li>
+                <li class="{{request()->routeIs('user.notifications')? "active" : ""}}"><a href="{{route('user.notifications')}}"><i class="far fa-bell"></i>Notifications</a></li>
                 <li class="{{request()->routeIs('fe.user.property.favourites')? "active" : ""}}"><a href="{{route('fe.user.property.favourites')}}"><i class="far fa-heart"></i>Favourite Property</a></li>
 
                 @auth

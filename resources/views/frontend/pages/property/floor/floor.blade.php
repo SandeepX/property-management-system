@@ -27,7 +27,7 @@
 
                                     <td>{{$floor->floor_title}}</td>
                                     {{--  <td>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ac placerat lacus...</td>--}}
-                                    <td>{!! str_limit(strip_tags($floor->floor_description), 80) !!}</td>
+                                    <td>{!! \Illuminate\Support\Str::limit(strip_tags($floor->floor_description), 80) !!}</td>
 
                                     <td>
                                         <ul class="floor-user-edit-ul">

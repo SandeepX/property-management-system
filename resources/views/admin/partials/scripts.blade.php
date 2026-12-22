@@ -1,7 +1,6 @@
 <!-- Optional JavaScript -->
 <script src="{{asset('backend/node_modules/jquery/dist/jquery.min.js')}}"></script>
 <script src="{{asset('backend/node_modules/moment/moment.js')}}"></script>
-<script src="{{asset('backend/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js')}}"></script>
 <!-- Perfect Scrollbar jQuery -->
 <script src="{{asset('backend/node_modules/perfect-scrollbar/dist/perfect-scrollbar.min.js')}}"></script>
 <!-- /perfect scrollbar jQuery -->
@@ -21,6 +20,7 @@
 <!-- Custom JavaScript -->
 <script src="{{asset('backend/assets/js/script.js')}}"></script>
 <script src="{{asset('backend/assets/js/custom/maps/gmaps.js')}}"></script>
+@vite('resources/js/admin.js')
 
 <!--mark as read notification -->
 <script>

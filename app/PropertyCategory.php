@@ -2,14 +2,17 @@
 
 namespace App;
 
+use App\Traits\HasActiveStatus;
 use Illuminate\Database\Eloquent\Model;
 
 class PropertyCategory extends Model
 {
+    use HasActiveStatus;
+
     //
     public function propertySubCategories()
     {
-        return $this->belongsToMany('App\PropertySubCategory','category_subcategory','category_id', 'subcategory_id')->withTimestamps();
+        return $this->belongsToMany('App\PropertySubCategory', 'category_subcategory', 'category_id', 'subcategory_id')->withTimestamps();
     }
 
     /**
@@ -17,6 +20,6 @@ class PropertyCategory extends Model
      */
     public function properties()
     {
-        return $this->hasMany('App\Property','property_category_id');
+        return $this->hasMany('App\Property', 'property_category_id');
     }
 }

@@ -2,8 +2,8 @@
 
 namespace App;
 
+use App\Services\NotificationService;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Mail;
 
 class Subscriber extends Model
 {
@@ -11,27 +11,19 @@ class Subscriber extends Model
         'token',
     ];
 
-    public function sendConfirmationMail(Subscriber $subscriber){
-
-        $setting=SiteSetting::find(1);
-
-        $data = array(
-            'email' => $subscriber->email,
-            'route_link'=>route('fe.confirmSubscription',$subscriber->token),
-            'site_setting' =>$setting,
-
-        );
-
-        $mail=Mail::send('partials.mail-confirm-subscribe', $data, function($message) use ($data){
-            $setting=SiteSetting::find(1);
-            $message->from($setting->email);
-            $message->to($data['email']);
-            $message->subject('Confirm Subscription');
-        });
+    public function sendConfirmationMail(Subscriber $subscriber)
+    {
+        app(NotificationService::class)->sendSubscriberConfirmation($subscriber);
     }
 
-    public function verify(){
+    public function verify()
+    {
         $this->token = null;
-        $this->status =1;
+        $this->status = 1;
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('status', true);
     }
 }

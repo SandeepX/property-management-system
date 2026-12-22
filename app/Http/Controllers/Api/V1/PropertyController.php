@@ -2,200 +2,114 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use App\Repository\Api\V1\PropertyRepository;
-use App\Http\Resources\PropertyResource;
+use App\Http\Requests\Api\V1\FilterPropertyRequest;
+use App\Http\Requests\Api\V1\PropertyRequestDetailsRequest;
+use App\Http\Requests\Api\V1\RatePropertyRequest;
+use App\Http\Requests\Api\V1\StoreFloorRequest;
+use App\Http\Requests\Api\V1\StorePropertyRequest;
+use App\Http\Requests\Api\V1\UpdateFloorRequest;
+use App\Http\Requests\Api\V1\UpdatePropertyInformationRequest;
+use App\Http\Requests\Api\V1\UpdatePropertyRequest;
+use App\Http\Requests\Api\V1\UploadPropertyDocumentsRequest;
+use App\Services\PropertyService;
 
 class PropertyController extends Controller
 {
-    /**
-     * @var PropertyRepository
-     */
-    private $propertyRepo;
+    public function __construct(private readonly PropertyService $propertyService) {}
 
-    public function __construct(PropertyRepository $propertyRepo)
-    {
-        $this->propertyRepo = $propertyRepo;
-    }
-
-    /**
-     * Gets dashboard properties
-     *
-     * @return JsonResponse
-     */
     public function getDashboardProperties()
     {
-        return $this->propertyRepo->getDashboardProperties();
+        return $this->propertyService->getDashboardProperties();
     }
 
-    /**
-     * Gets property details
-     *
-     * @return JsonResponse
-     */
-    public function getPropertyDetail($id)
+    public function getPropertyDetail($property_id)
     {
-        return $this->propertyRepo->getPropertyDetail($id);
+        return $this->propertyService->getPropertyDetail($property_id, request()->bearerToken());
     }
 
-    /**
-     * Gets all properties
-     *
-     * @return MinimalPropertyCollection
-     */
     public function getAllProperties()
     {
-        return $this->propertyRepo->getAllProperties();
+        return $this->propertyService->getAllProperties(request()->bearerToken());
     }
 
-    /**
-     * Filters Property
-     *
-     * @return PropertyResource
-     */
-    public function filterProperty()
+    public function filterProperty(FilterPropertyRequest $request)
     {
-        return $this->propertyRepo->filterProperty();
+        return $this->propertyService->filterProperties($request->validated());
     }
 
-    /**
-     * Post property
-     *
-     * @return PropertyResource
-     */
-    public function postProperty()
+    public function postProperty(StorePropertyRequest $request)
     {
-        return $this->propertyRepo->postProperty();
+        return $this->propertyService->saveApiProperty($request->validated(), false);
     }
 
-    /**
-     * Gets property review by user
-     *
-     * @return PropertyReviewResource/JsonResponse
-     */
+    public function updateProperty(UpdatePropertyRequest $request)
+    {
+        return $this->propertyService->saveApiProperty($request->validated(), true);
+    }
+
     public function getUserRating($property_id)
     {
-        return $this->propertyRepo->getUserRating($property_id);
+        return $this->propertyService->getUserRating($property_id, auth()->user());
     }
 
-    /**
-     * Reviews property
-     *
-     * @return PropertyReviewResource
-     */
-    public function rateProperty()
+    public function rateProperty(RatePropertyRequest $request)
     {
-        return $this->propertyRepo->rateProperty();
+        return $this->propertyService->rateProperty($request->validated(), auth()->user());
     }
 
-    /**
-     * Deletes property gallery image
-     *
-     * @return JsonResponse
-     */
     public function deleteGalleryImage($image_id)
     {
-        return $this->propertyRepo->deleteGalleryImage($image_id);
+        return $this->propertyService->deleteGalleryImage($image_id);
     }
 
-    /**
-     * Gets property dependent details 
-     *
-     * @return JsonResponse
-     */
     public function getPropertyDetails()
     {
-        return $this->propertyRepo->getPropertyDetails();
+        return $this->propertyService->getPropertyDetails();
     }
 
-    /**
-     * Updates property more information.
-     *
-     * @return PropertyInfoResource/JsonResponse
-     */
-    public function updatePropertyInformation()
+    public function updatePropertyInformation(UpdatePropertyInformationRequest $request)
     {
-        return $this->propertyRepo->updatePropertyInformation();
+        return $this->propertyService->updatePropertyInformation($request->validated(), auth()->user());
     }
 
-    /**
-     * Gets floor from property
-     *
-     * @return PropertyFloorResource
-     */
     public function getFloor($property_id, $floor_id)
     {
-        return $this->propertyRepo->getFloor($property_id, $floor_id);
+        return $this->propertyService->getFloor($property_id, $floor_id);
     }
 
-    /**
-     * Adds new floor to property
-     *
-     * @return PropertyFloorResource
-     */
-    public function addNewFloor()
+    public function addNewFloor(StoreFloorRequest $request)
     {
-        return $this->propertyRepo->addNewFloor();
+        return $this->propertyService->addNewFloor($request->validated(), auth()->user());
     }
 
-    /**
-     * Deletes floor from property
-     *
-     * @return JsonResponse
-     */
     public function deleteFloor($property_id, $floor_id)
     {
-        return $this->propertyRepo->deleteFloor($property_id, $floor_id);
+        return $this->propertyService->deleteFloor($property_id, $floor_id);
     }
 
-    /**
-     * Updates existing floor to property
-     *
-     * @return PropertyFloorResource
-     */
-    public function updateFloor()
+    public function updateFloor(UpdateFloorRequest $request)
     {
-        return $this->propertyRepo->updateFloor();
+        return $this->propertyService->updateFloor($request->validated(), auth()->user());
     }
 
-    /**
-     * Requests for property details.
-     *
-     * @return JsonResponse
-     */
-    public function requestPropertyDetails()
+    public function requestPropertyDetails(PropertyRequestDetailsRequest $request)
     {
-        return $this->propertyRepo->requestPropertyDetails();
+        return $this->propertyService->requestPropertyDetails($request->validated());
     }
 
-    /**
-     * Gets property requests.
-     *
-     * @return JsonResponse
-     */
     public function getPropertyRequests($property_id)
     {
-        return $this->propertyRepo->getPropertyRequests($property_id);
+        return $this->propertyService->getPropertyRequests($property_id);
     }
 
-    /**
-     * Gets property documents.
-     *
-     * @return JsonResponse
-     */
-    public function uploadPropertyDocuments()
+    public function uploadPropertyDocuments(UploadPropertyDocumentsRequest $request)
     {
-        return $this->propertyRepo->uploadPropertyDocuments();
+        return $this->propertyService->uploadPropertyDocuments($request->validated());
     }
 
-    /**
-     * Gets property documents
-     *
-     * @return JSONRESPONSE
-     */
     public function getPropertyDocuments($property_id)
     {
-        return $this->propertyRepo->getPropertyDocuments($property_id);
+        return $this->propertyService->getPropertyDocuments($property_id);
     }
 }

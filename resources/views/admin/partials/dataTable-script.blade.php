@@ -37,30 +37,3 @@
         } );
     } );
 </script>
-
-{{--
-tag change ni garna milxa datatable
-<script>
-    $(document).ready(function() {
-        $('#data-table1').DataTable( {
-            dom: '<"html5buttons" B>lTfgitp',
-            select: {
-                style: 'multi'
-            },
-            buttons: [
-                {
-                    extend: 'excelHtml5',
-                    exportOptions: {
-                        columns: [ 1, 2, 3 ]
-                    },
-                    text: 'Copy to clipboard',
-                    tag: 'img',
-                    attr: {
-                        src:'{{asset('frontend/img/android.png')}}'
-                    },
-                },
-
-            ]
-        } );
-    } );
-</script>--}}

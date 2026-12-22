@@ -2,12 +2,10 @@
 
 namespace App\Http\Controllers\Frontend\Auth;
 
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-
+use App\Http\Requests\Frontend\Auth\LoginRequest;
+use App\Services\AuthService;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
-
-use Auth;
 
 class LoginController extends Controller
 {
@@ -15,50 +13,29 @@ class LoginController extends Controller
 
     protected $redirectTo = '/';
 
-    //
-    public function __construct()
+    public function __construct(protected AuthService $auth)
     {
         $this->middleware('guest')->except('logout');
     }
 
-    public function showLoginForm(){
-
+    public function showLoginForm()
+    {
         return view('frontend.auth.login');
     }
 
-    public function login(Request $request){
-
-        //validate the form data
-        $this->validate($request,[
-            'email' => 'required|email',
-            'password' => 'required|min:6',
-        ]);
-
-
-        //attempt to log the user in
-        if(Auth::attempt([
-            'email'=> $request->input('email'),
-            'password' =>$request->input('password'),
-            'status' =>1,
-        ],$request->remember)){
-
-            //if successfull redirect to intended location
-           /* return redirect()->guest(route('fe.home'));*/
+    public function login(LoginRequest $request)
+    {
+        if ($this->auth->attemptWebLogin($request->validated(), $request->boolean('remember'))) {
             return redirect()->intended(route('fe.home'));
         }
-        else{
-            return $this->sendFailedLoginResponse($request);
-            //if not successfull redirect to login page with the form data
-            //return redirect()->back()->withInput($request->only('email','remember'));
-        }
+
+        return $this->sendFailedLoginResponse($request);
     }
 
     public function logout()
     {
-        Auth::logout();
+        $this->auth->logoutWeb();
 
-        return  redirect()->route('fe.getLoginForm');
+        return redirect()->route('fe.getLoginForm');
     }
-
-    
 }

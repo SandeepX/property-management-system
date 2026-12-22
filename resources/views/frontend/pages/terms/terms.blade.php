@@ -49,7 +49,7 @@
                     </div>
                     <div class="faq-right" style="overflow: hidden;">
                         <div class="faq-contact" style="position: relative; padding: 0; margin: 0; width: 100%; height: 100%; overflow: hidden;">
-                            <img src="img/contact.jpg" alt="" class="imgfix_src_img" style="opacity: 1;">
+                            <img src="{{ asset('frontend/img/contact.jpg') }}" alt="" class="imgfix_src_img" style="opacity: 1;">
                             <div class="hovered align-self-center">
                                 <p>Contact us for more Query. </p>
                                 <button type="button" class="btn request-info-btn" data-toggle="modal" data-target="#privacy-contact-btn">

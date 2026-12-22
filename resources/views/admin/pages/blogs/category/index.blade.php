@@ -68,7 +68,7 @@
                                         <td>{{$loop->index +1}}</td>
                                         <td>{{$category->title}}</td>
                                         <td>
-                                            {{str_limit(strip_tags($category->description), 70) }}
+                                            {{\Illuminate\Support\Str::limit(strip_tags($category->description), 70) }}
                                         </td>
 
                                         <td>
@@ -117,7 +117,6 @@
 
     <!--for data table-->
     <script src="{{asset('backend/node_modules/datatables.net/js/jquery.dataTables.js')}}"></script>
-    <script src="{{asset('backend/node_modules/datatables.net-bs4/js/dataTables.bootstrap4.js')}}"></script>
     <script src="{{asset('backend/assets/js/custom/data-table.js')}}"></script>
 
 

@@ -39,10 +39,6 @@
 
 
 <header id="topheader">
-    <!--mobile-app-->
-    @include('frontend.partials.mobile-app-header')
-    <!--/mobile-app-->
-
     @include('frontend.partials.header')
 </header>
 

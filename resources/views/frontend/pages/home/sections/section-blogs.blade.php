@@ -16,12 +16,12 @@
                         <div class="testimonial-carousel owl-carousel owl-theme nav-arrow blog-test-nav">  
                         @foreach($testimonials as $testimonial)
                             <div class="index-testimonial ">
-                                <div class="text">{!! str_limit(strip_tags($testimonial->client_message), 400)  !!}</div> 
+                                <div class="text">{!! \Illuminate\Support\Str::limit(strip_tags($testimonial->client_message), 400)  !!}</div> 
                                 <div class="author"> 
                                     @if(!is_null($testimonial->client_image))
                                         <img data-src="{{asset('common/images/'.$testimonial->client_image)}}" alt="{{$testimonial->client_name}}" class="lazyload img-fluid">
                                     @else
-                                        <img data-src="{{asset('frontend/img/testimonial-user.png')}}" alt="{{$testimonial->client_name}}" class="lazyload img-fluid">
+                                        <img data-src="{{asset('common/images/default-user.png')}}" alt="{{$testimonial->client_name}}" class="lazyload img-fluid">
                                     @endif 
                                 </div> 
                                 <h5 class="name">{{$testimonial->client_name}}</h5>
@@ -66,7 +66,7 @@
                                 </div>
                                 <div class="blog-caption">
                                     <h5><a href="{{route('fe.blogs.single',$blog->slug)}}">{{$blog->title}}</a></h5>
-                                    <p> {!! str_limit(strip_tags($blog->description), 150)  !!}</p>
+                                    <p> {!! \Illuminate\Support\Str::limit(strip_tags($blog->description), 150)  !!}</p>
                                     <div class="blog-read-btn">
                                         <a href="{{route('fe.blogs.single',$blog->slug)}}" class="read-more">Read More...</a>
                                     </div>

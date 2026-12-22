@@ -42,7 +42,7 @@
 
 
                                         <td>
-                                            {{str_limit(strip_tags($request->message), 80) }}
+                                            {{\Illuminate\Support\Str::limit(strip_tags($request->message), 80) }}
 
                                         </td>
 

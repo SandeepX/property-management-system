@@ -3,7 +3,7 @@
         <div class="row second-parallax-row">
             <div class="col-lg-7 col-sm-12">
                 <h4>Subscribe us to get Daily newsletter</h4>
-                <p>Suscribe to get Daily Newsletter. Daily omlotstate updates, Realestate News and many more on your Email.</p>
+                <p>Suscribe to get Daily Newsletter. Daily incognito updates, Realestate News and many more on your Email.</p>
             </div>
             <div class="col-lg-5 parallax-subscribe-index">
                 <div class="row">

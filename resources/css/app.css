@@ -1,0 +1,6 @@
+@import "tailwindcss" source(none);
+@import "./compat.css";
+@import "./grid-compat.css";
+
+@source "../views";
+@source "../js";

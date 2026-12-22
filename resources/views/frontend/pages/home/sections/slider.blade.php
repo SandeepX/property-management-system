@@ -3,9 +3,9 @@
         <div class="row">
             <div class="col-lg-12 p-l-r-0">
                 <div class="owl-bannerSlider owl-carousel">
-                    <img class="lazyload img-fluid" src="{{asset('frontend/img/slider/banner2.jpg')}}" alt="">
-                    <img class="lazyload img-fluid" src="{{asset('frontend/img/slider/banner-8.png')}}" alt="">
-                    <img class="lazyload img-fluid" src="{{asset('frontend/img/slider/banner3.jpg')}}" alt="">
+                    <img class="lazyload img-fluid" src="{{asset('frontend/img/slider/incognito-banner-find.png')}}" alt="">
+                    <img class="lazyload img-fluid" src="{{asset('frontend/img/slider/incognito-banner-verified.png')}}" alt="">
+                    <img class="lazyload img-fluid" src="{{asset('frontend/img/slider/incognito-banner-list.png')}}" alt="">
                 </div>  
             </div>
             <div class="col-lg-12">

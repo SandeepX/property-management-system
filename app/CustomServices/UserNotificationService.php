@@ -1,25 +1,16 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: Prajwal
- * Date: 9/5/2019
- * Time: 11:09 AM
- */
 
 namespace App\CustomServices;
 
+use App\Services\NotificationService;
 
-use App\Notifications\UserNotification;
-use Illuminate\Support\Facades\Notification;
-
+/**
+ * @deprecated Use App\Services\NotificationService directly.
+ */
 class UserNotificationService
 {
-
-    public static function sendNotificationToUser($msg,$route,$image,$user,$androidMessage){
-
-        if (isset($user)){
-            Notification::send($user, new UserNotification($msg,$route,$image,$user,$androidMessage));
-        }
-
+    public static function sendNotificationToUser($msg, $route, $image, $user, $androidMessage = null)
+    {
+        app(NotificationService::class)->sendUserNotification($msg, $route, $image, $user, $androidMessage);
     }
 }

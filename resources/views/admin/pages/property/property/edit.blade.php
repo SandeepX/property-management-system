@@ -805,17 +805,18 @@
 
     <!--for data table-->
     <script src="{{asset('backend/node_modules/datatables.net/js/jquery.dataTables.js')}}"></script>
-    <script src="{{asset('backend/node_modules/datatables.net-bs4/js/dataTables.bootstrap4.js')}}"></script>
     <script src="{{asset('backend/assets/js/custom/data-table.js')}}"></script>
 
     <!--for redirecting to specific tab-->
     <script>
-         let tabName = "<?php echo session('tabName'); ?>";
-         //console.log(tabName);
-         if (tabName){
-             $('.nav-tabs li.nav-item a[href="#' +tabName+ '"]').tab('show');
-             $('.nav-tabs li.nav-item a[href="#' +tabName+ '"]').trigger('click');
-         }
+         $(function () {
+             let tabName = "<?php echo session('tabName'); ?>";
+             //console.log(tabName);
+             if (tabName){
+                 $('.nav-tabs li.nav-item a[href="#' +tabName+ '"]').tab('show');
+                 $('.nav-tabs li.nav-item a[href="#' +tabName+ '"]').trigger('click');
+             }
+         });
     </script>
 
 

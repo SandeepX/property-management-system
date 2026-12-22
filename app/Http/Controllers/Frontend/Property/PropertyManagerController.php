@@ -2,255 +2,121 @@
 
 namespace App\Http\Controllers\Frontend\Property;
 
-use App\ManagerRequest;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Frontend\Property\ManagerRequestRequest;
+use App\Http\Requests\Frontend\Property\UpdateManagerRequest;
 use App\Property;
 use App\PropertyMoreInformation;
+use App\Services\ManagerRequestService;
 use App\User;
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
-
-use Auth;
-use Illuminate\Support\Facades\Validator;
-
+use Illuminate\Support\Facades\Auth;
 use Session;
 
 class PropertyManagerController extends Controller
 {
+    public function __construct(protected ManagerRequestService $managers) {}
 
-    private $createRequestType = 'create_manager';
-    private $updateRequestType ='update_manager';
-    private $removeRequestType ='delete_manager';
-    //
-    public function listManagers(){
+    public function listManagers()
+    {
+        $userPropertiesWithOutManager = Property::ownedBy(Auth::id())
+            ->withoutManager()
+            ->verified()
+            ->latest()
+            ->get();
 
-         $userPropertiesWithOutManager = Property::whereHas('information', function ($query) {
-             $query->where('user_id',Auth::id())->where('manager_id',null);
-         })->verified()->latest()->get();
+        $userPropertiesWithManager = Property::ownedBy(Auth::id())
+            ->hasManager()
+            ->latest()
+            ->paginate(10);
 
-        $userPropertiesWithManager = Property::whereHas('information', function ($query) {
-            $query->where('user_id',Auth::id())->where('manager_id','!=',null);
-        })->latest()->paginate(10);
+        $managers = User::role('Manager')->latest()->get();
 
-
-        $managers = User::with([
-            'roles'=>function($query){
-                $query->where('id',1);
-            },
-        ])->whereHas('roles', function ($query) {
-            $query->where('id',1);
-        })->latest()->get();
-
-
-        return view('frontend.pages.property.managers.managers',compact('userPropertiesWithOutManager','managers',
-            'userPropertiesWithManager'));
+        return view('frontend.pages.property.managers.managers', compact(
+            'userPropertiesWithOutManager',
+            'managers',
+            'userPropertiesWithManager'
+        ));
     }
 
-    public function requestManager(Request $request){
+    public function requestManager(ManagerRequestRequest $request)
+    {
+        $property = Property::where('status', 1)
+            ->whereKey($request->property)
+            ->ownedBy(Auth::id())
+            ->firstOrFail();
 
-        $validator = Validator::make($request->all(), [
-            'property' =>'required',
-            'manager' =>'required|email',
+        $result = $this->managers->requestManagerForWeb($property, Auth::user(), $request->manager);
 
-        ]);
+        Session::flash($result['ok'] ? 'success' : 'danger', $result['message']);
 
-        if ($validator->fails()) {
-
-            return redirect()->back()
-                ->withErrors($validator)
-                ->withInput()
-                ->with('tabName','manager_nav');
-        }
-
-        $property= Property::where('status',1)->where('id',$request->property)->whereHas('information', function ($query){
-            $query->where('user_id',Auth::id());
-        })->firstOrFail();
-
-        $manager = User::where('email',$request->manager)->whereHas('roles', function ($query) {
-            $query->where('id',1);
-        })->first();
-
-        if (!$manager){
-            Session::flash('danger','Manager Not Found');
-            return redirect()->back();
-        }
-
-        $propertyInfo = PropertyMoreInformation::where('property_id',$property->id)->firstOrFail();
-
-        $propertyInfo->manager_id =$manager->id;
-
-        $propertyInfo->isApprovedManager = 0;
-
-        $propertyInfo->save();
-
-        $user= Auth::user();
-
-
-        $managerRequest = ManagerRequest::where('user_id',$user->id)->where('property_id',$property->id)->first();
-
-        if(is_null($managerRequest)){
-            $managerRequest = new ManagerRequest();
-        }
-
-        $managerRequest->property_id = $property->id;
-        $managerRequest->user_id = $user->id;
-        $managerRequest->manager_id = $manager->id;
-
-        $managerRequest->request_type =$this->createRequestType;
-        $managerRequest->isCompleted = 0;
-
-        $managerRequest->save();
-
-        $user->sendManagerRequestNotificationsToAdmin($user,$this->createRequestType,$property);
-
-        Session::flash('success', $manager->name.' Has Been Requested As A Manager');
         return redirect()->back();
     }
 
-    public function editManager(Request $request,$propertySlug){
+    public function editManager(Request $request, $propertySlug)
+    {
+        $property = Property::where('status', 1)
+            ->where('slug', $propertySlug)
+            ->ownedBy(Auth::id())
+            ->firstOrFail();
 
+        $propertyInfo = PropertyMoreInformation::where('property_id', $property->id)->firstOrFail();
 
-        $property= Property::where('status',1)->where('slug',$propertySlug)->whereHas('information', function ($query) {
-            $query->where('user_id',Auth::id());
-        })->firstOrFail();
+        $userPropertiesWithOutManager = Property::ownedBy(Auth::id())
+            ->withoutManager()
+            ->latest()
+            ->get();
 
-        $propertyInfo = PropertyMoreInformation::where('property_id',$property->id)->firstOrFail();
+        $manager = User::role('Manager')->whereKey($propertyInfo->manager_id)->first();
 
-
-        $userPropertiesWithOutManager = Property::whereHas('information', function ($query) {
-            $query->where('user_id',Auth::id())->where('manager_id',null);
-        })->latest()->get();
-
-
-        $manager = User::with([
-            'roles'=>function($query){
-                $query->where('id',1);
-            },
-        ])->whereHas('roles', function ($query) {
-            $query->where('id',1);
-        })->where('id',$propertyInfo->manager_id)->first();
-
-        //dd($property);
         if ($request->ajax()) {
-            //return $property;
-            return view('frontend.pages.property.managers.edit',compact('property','manager',
-                'propertyInfo','userPropertiesWithOutManager'))->render();
+            return view('frontend.pages.property.managers.edit', compact(
+                'property',
+                'manager',
+                'propertyInfo',
+                'userPropertiesWithOutManager'
+            ))->render();
         }
 
-        return view('frontend.pages.property.managers.edit',compact('property','manager',
-            'propertyInfo','userPropertiesWithOutManager'));
-
+        return view('frontend.pages.property.managers.edit', compact(
+            'property',
+            'manager',
+            'propertyInfo',
+            'userPropertiesWithOutManager'
+        ));
     }
 
-    public function updateManager(Request $request, $propertySlug){
+    public function updateManager(UpdateManagerRequest $request, $propertySlug)
+    {
+        $property = Property::where('status', 1)
+            ->where('slug', $propertySlug)
+            ->ownedBy(Auth::id())
+            ->firstOrFail();
 
-        $validator = Validator::make($request->all(), [
-            'property' =>'required',
-            'manager' =>'required',
+        $result = $this->managers->updateManagerForWeb($property, Auth::user(), $request->manager);
 
-        ]);
+        if (! $result['ok']) {
+            Session::flash('danger', $result['message']);
 
-        if ($validator->fails()) {
-
-            return redirect()->back()
-                ->withErrors($validator)
-                ->withInput();
-        }
-
-        $property= Property::where('status',1)->where('slug',$propertySlug)->whereHas('information', function ($query) {
-            $query->where('user_id',Auth::id());
-        })->firstOrFail();
-
-        $manager = User::where('email',$request->manager)->whereHas('roles', function ($query) {
-            $query->where('id',1);
-        })->first();
-
-        if (!$manager){
-            Session::flash('danger','Manager Not Found');
             return redirect()->back();
         }
 
-        $propertyInfo = PropertyMoreInformation::where('property_id',$property->id)->firstOrFail();
+        Session::flash('success', $result['message']);
 
-        $alreadyManager = User::with([
-            'roles'=>function($query){
-                $query->where('id',1);
-            },
-        ])->whereHas('roles', function ($query) {
-            $query->where('id',1);
-        })->where('id',$propertyInfo->manager_id)->first();
-
-        if($manager->email == $alreadyManager->email){
-
-            Session::flash('danger',$manager->name.' Is Already A Manager');
-            return redirect()->back();
-        }
-
-        $propertyInfo->manager_id =$manager->id;
-        $propertyInfo->isApprovedManager =0;
-
-        $propertyInfo->save();
-
-        $user= Auth::user();
-
-        $managerRequest = ManagerRequest::where('user_id',$user->id)->where('property_id',$property->id)->first();
-
-            if(is_null($managerRequest)){
-                $managerRequest = new ManagerRequest();
-            }
-
-            $managerRequest->property_id = $property->id;
-            $managerRequest->user_id = $user->id;
-            $managerRequest->manager_id = $manager->id;
-
-            $managerRequest->request_type =$this->updateRequestType;
-            $managerRequest->isCompleted = 0;
-
-            $managerRequest->save();
-
-
-
-        $user->sendManagerRequestNotificationsToAdmin($user,$this->updateRequestType,$property);
-
-
-        Session::flash('success', $manager->name.' Has Been Requested To Be New Manager.');
-        return redirect()->back()->with('tabName','manager_nav');
-
-
+        return redirect()->back()->with('tabName', 'manager_nav');
     }
 
-    public function deleteManager($propertySlug){
+    public function deleteManager($propertySlug)
+    {
+        $property = Property::where('status', 1)
+            ->where('slug', $propertySlug)
+            ->ownedBy(Auth::id())
+            ->firstOrFail();
 
-        $property= Property::where('status',1)->where('slug',$propertySlug)->whereHas('information', function ($query) {
-            $query->where('user_id',Auth::id());
-        })->firstOrFail();
+        $result = $this->managers->deleteManagerForWeb($property, Auth::user());
 
-        $propertyInfo = PropertyMoreInformation::where('property_id',$property->id)->firstOrFail();
+        Session::flash($result['ok'] ? 'success' : 'danger', $result['ok'] ? 'Manager Has Been Requested To Remove' : $result['message']);
 
-        $propertyInfo->isApprovedManager =0;
-
-        $propertyInfo->save();
-
-        $user= Auth::user();
-
-        $managerRequest = ManagerRequest::where('user_id',$user->id)->where('property_id',$property->id)->first();
-
-        if(is_null($managerRequest)){
-            $managerRequest = new ManagerRequest();
-        }
-
-            $managerRequest->property_id = $property->id;
-            $managerRequest->user_id = $user->id;
-            $managerRequest->manager_id = $propertyInfo->manager_id;
-
-            $managerRequest->request_type =$this->removeRequestType;
-            $managerRequest->isCompleted =0;
-
-            $managerRequest->save();
-
-        $user->sendManagerRequestNotificationsToAdmin($user,$this->removeRequestType,$property);
-
-
-        Session::flash('success', 'Manager Has Been Requested To Remove');
         return redirect()->back();
     }
 }

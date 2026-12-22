@@ -13,10 +13,6 @@
 </div>--}}
 
 <header id="topheader" class="fixed-header">
-
-    <!--mobile-app-->
-    @include('frontend.partials.mobile-app-header')
-    <!--/mobile-app-->
     @include('frontend.partials.header')
 </header>
 

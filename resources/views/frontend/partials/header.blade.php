@@ -124,6 +124,16 @@
                             </a>
                             <div class="dropdown-menu p-t-0" aria-labelledby="navbarDropdown">
                                 @auth
+                                @role('Super Admin')
+                                <a class="dropdown-item" href="{{route('admin.dashboard')}}"><i class="fas fa-tachometer-alt"></i>Admin Dashboard</a>
+                                @endrole
+                                @role('Manager')
+                                <a class="dropdown-item" href="{{route('manager.property.index')}}"><i class="fas fa-building"></i>Managed Properties</a>
+                                <a class="dropdown-item" href="{{route('user.property.index')}}"><i class="far fa-building"></i>My Properties</a>
+                                @endrole
+                                @role('User')
+                                <a class="dropdown-item" href="{{route('user.property.index')}}"><i class="far fa-building"></i>My Properties</a>
+                                @endrole
                                 <a class="dropdown-item" href="{{route('user.profile')}}"><i class="fas fa-list-ul"></i>Profile</a>
                                 <a class="dropdown-item" href="{{route('fe.user.property.favourites')}}"><i class="far fa-heart"></i>Favourites</a>
                                 <a  class="dropdown-item b-t-0" href="{{ route('fe.logout') }}"

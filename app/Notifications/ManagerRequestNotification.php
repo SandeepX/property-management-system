@@ -2,85 +2,46 @@
 
 namespace App\Notifications;
 
+use App\Enums\ManagerRequestType;
 use App\ManagerRequest;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Notifications\Messages\MailMessage;
 
 class ManagerRequestNotification extends Notification
 {
     use Queueable;
 
     public $normalUser;
+
     public $requestType;
+
     public $property;
 
-    /**
-     * Create a new notification instance.
-     *
-     * @return void
-     */
-    public function __construct($user,$requestType,$property)
+    public function __construct($user, ManagerRequestType|string $requestType, $property)
     {
         $this->normalUser = $user;
-        $this->requestType = $requestType;
+        $this->requestType = $requestType instanceof ManagerRequestType
+            ? $requestType
+            : ManagerRequestType::tryFrom((string) $requestType);
         $this->property = $property;
     }
 
-    /**
-     * Get the notification's delivery channels.
-     *
-     * @param  mixed  $notifiable
-     * @return array
-     */
     public function via($notifiable)
     {
         return ['database'];
     }
 
-    /**
-     * Get the mail representation of the notification.
-     *
-     * @param  mixed  $notifiable
-     * @return \Illuminate\Notifications\Messages\MailMessage
-     */
-    public function toMail($notifiable)
-    {
-        return (new MailMessage)
-                    ->line('The introduction to the notification.')
-                    ->action('Notification Action', url('/'))
-                    ->line('Thank you for using our application!');
-    }
-
-    /**
-     * Get the array representation of the notification.
-     *
-     * @param  mixed  $notifiable
-     * @return array
-     */
     public function toArray($notifiable)
     {
-       // $message=$this->normalUser['name'];
+        $managerRequest = ManagerRequest::where('property_id', $this->property['id'])->first();
 
-        $managerRequest = ManagerRequest::where('property_id',$this->property['id'])->first();
+        $route = $managerRequest ? route('admin.request.single', $managerRequest->id) : '#';
 
-        $route=route('admin.request.single',$managerRequest->id);
+        $message = $this->requestType
+            ? $this->requestType->message()
+            : 'has requested a manager change';
 
-        switch ($this->requestType){
-            case 'create_manager' :
-                $message= ' has requested a manager';
-                break;
-            case 'update_manager' :
-                $message=  ' has requested to update a manager';
-                break;
-            case 'delete_manager' :
-                $message= ' has requested to remove a manager';
-                break;
-
-        }
-
-        $message=$message.' for '.$this->property['title'].'.';
+        $message .= ' for '.$this->property['title'].'.';
 
         return [
             'message' => $message,

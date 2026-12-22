@@ -19,7 +19,7 @@
                 <div class="index-service-div">
                     <i class="flaticon-call-center-agent"></i>
                     <h5>Support 24/7</h5>
-                    <p> For contact; Email: info@omlotstate.com </p>
+                    <p> For contact; Email: info@incognito.com </p>
                 </div>
             </div>
             <div class="col-lg-3 index-service-col revealOnScroll" data-animation="flipInX">

@@ -88,7 +88,7 @@
                                     </div>
                                     <div class="featured-prop-desc">
                                         <h4><a href="{{route('fe.singleProperty',$property->slug)}}">{{$property->title}}</a></h4>
-                                        <p class="featured-prop-sub-title">{{$property->address ? str_limit(strip_tags($property->address->address ),80) : ''}}</p>
+                                        <p class="featured-prop-sub-title">{{$property->address ? \Illuminate\Support\Str::limit(strip_tags($property->address->address ),80) : ''}}</p>
 
                                     </div>
                                     <div class="featured-prop-icon index-property-feature">

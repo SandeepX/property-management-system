@@ -167,7 +167,7 @@
                                     <tr class="gradeX">
 
                                         <td>{{$floor->floor_title}}</td>
-                                        <td>{!! str_limit(strip_tags($floor->floor_description), 80) !!}</td>
+                                        <td>{!! \Illuminate\Support\Str::limit(strip_tags($floor->floor_description), 80) !!}</td>
 
                                         <td>
 

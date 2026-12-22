@@ -140,14 +140,16 @@
 
     <!--for redirecting to specific tab-->
     <script>
-        let tabName = "<?php echo session('tabName'); ?>";
-        console.log(tabName);
+        $(function () {
+            let tabName = "<?php echo session('tabName'); ?>";
+            console.log(tabName);
 
 
-        if (tabName){
-            $('.nav a[href="#' +tabName+ '"]').tab('show');
-            $('.nav a[href="#' +tabName+ '"]').trigger('click');
-        }
+            if (tabName){
+                $('.nav a[href="#' +tabName+ '"]').tab('show');
+                $('.nav a[href="#' +tabName+ '"]').trigger('click');
+            }
+        });
     </script>
 
 @endpush

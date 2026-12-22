@@ -15,8 +15,8 @@
             <!-- Brand logo -->
             <span class="dt-brand__logo">
         <a class="dt-brand__logo-link" href="{{route('admin.dashboard')}}">
-          <img class="dt-brand__logo-img d-none d-sm-inline-block" src="{{asset('common/images/'.$setting->site_logo)}}" alt="Drift">
-          <img class="dt-brand__logo-symbol d-sm-none" src="{{asset('common/images/'.$setting->site_logo)}}" alt="Drift">
+          <img class="dt-brand__logo-img d-none d-sm-inline-block" src="{{asset('common/images/'.$setting->site_logo)}}" alt="Incognito">
+          <img class="dt-brand__logo-symbol d-sm-none" src="{{asset('common/images/'.$setting->site_logo)}}" alt="Incognito">
         </a>
       </span>
             <!-- /brand logo -->

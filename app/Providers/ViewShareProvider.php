@@ -2,73 +2,99 @@
 
 namespace App\Providers;
 
-use App\CustomServices\UserAuthCheck;
 use App\Municipal;
+use App\Notifications\UserNotification;
 use App\PropertyStatus;
 use App\SiteSetting;
 use App\Sponser;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
-use View;
-use Spatie\Permission\Models\Role;
 
 class ViewShareProvider extends ServiceProvider
 {
     /**
-     * Register services.
-     *
-     * @return void
+     * Cached data shared with every view for the current request.
      */
-    //khaali nai chodney ho yo
-    public function register()
+    private ?array $shared = null;
+
+    /**
+     * Register any application services.
+     */
+    public function register(): void
     {
         //
-
     }
 
     /**
-     * Bootstrap services.
+     * Bootstrap any application services.
      *
-     * @return void
+     * The lookups are performed lazily inside view composers so console
+     * commands (migrate, queue:work, route:list, ...) never touch the
+     * database while booting the application.
      */
-
-    public function boot()
+    public function boot(): void
     {
-        //
+        View::composer('*', function ($view) {
+            $view->with($this->sharedData());
+        });
 
-        $this->shareSiteSetting();
-    }
+        View::composer('admin.partials.navbar', function ($view) {
+            $unReadNotifications = [];
 
-    public function shareSiteSetting(){
+            if (Auth::check()) {
+                $unReadNotifications = Auth::user()
+                    ->unreadNotifications()
+                    ->orderBy('created_at', 'desc')
+                    ->get()
+                    ->toArray();
+            }
 
-
-        $setting= SiteSetting::find(1);
-
-        $sponsers= Sponser::where('status',1)->get();
-
-        $sitePropertyStatuses = PropertyStatus::all();
-
-        $municipals = Municipal::get();
-
-
-        //compose all the views....
-
-        //pass data to only specific pages
-        View::composer(['admin.partials.navbar'],function ($view){
-            $unReadNotifications=Auth::user()->unreadNotifications()->orderBy('created_at','desc')->get()->toArray();
             $view->with('unReadNotifications', $unReadNotifications);
         });
 
-        //pass data to only specific pages
-        View::composer(['frontend.partials.notification-partial'],function ($view){
-            $unReadNotifications=Auth::user()->unreadNotifications()->where("type",'=',"App\Notifications\UserNotification")->orderBy('created_at','desc')->get()->toArray();
+        View::composer('frontend.partials.notification-partial', function ($view) {
+            $unReadNotifications = [];
+
+            if (Auth::check()) {
+                $unReadNotifications = Auth::user()
+                    ->unreadNotifications()
+                    ->where('type', '=', UserNotification::class)
+                    ->orderBy('created_at', 'desc')
+                    ->get()
+                    ->toArray();
+            }
+
             $view->with('unReadNotifications', $unReadNotifications);
         });
-
-        view()->share(['setting'=>$setting,'sponsers'=>$sponsers,'sitePropertyStatuses'=>$sitePropertyStatuses,
-            'municipals'=>$municipals]);
-
     }
 
+    /**
+     * Data historically shared with every Blade view.
+     */
+    private function sharedData(): array
+    {
+        if ($this->shared !== null) {
+            return $this->shared;
+        }
 
+        try {
+            $this->shared = [
+                'setting' => SiteSetting::find(1),
+                'sponsers' => Sponser::where('status', 1)->get(),
+                'sitePropertyStatuses' => PropertyStatus::all(),
+                'municipals' => Municipal::get(),
+            ];
+        } catch (\Throwable $e) {
+            // The database may not be migrated yet (e.g. during install).
+            $this->shared = [
+                'setting' => null,
+                'sponsers' => collect(),
+                'sitePropertyStatuses' => collect(),
+                'municipals' => collect(),
+            ];
+        }
+
+        return $this->shared;
+    }
 }
