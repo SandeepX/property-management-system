@@ -102,6 +102,13 @@ class PageController extends Controller
         return view('frontend.pages.faq.faq', compact('faqs', 'recentProperties'));
     }
 
+    public function getTestimonials()
+    {
+        $testimonials = Testimonial::where('status', 1)->latest()->get();
+
+        return view('frontend.pages.testimonials.testimonials', compact('testimonials'));
+    }
+
     public function getContactPage()
     {
         return view('frontend.pages.contact.contact');

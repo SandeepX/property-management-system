@@ -21,7 +21,7 @@
             <div class="col-xl-5">
 
                 <!-- Card -->
-                <div class="dt-card" id="dynamic-content">
+                <div class="dt-card" id="dynamic-content" data-alpine-edit>
 
                     <!-- Card Header -->
                     <div class="dt-card__header">
@@ -160,30 +160,7 @@
                 }
             });
 
-            $('.edit-button').on('click', function (e) {
-
-                e.preventDefault();
-                let url = $(this).attr('href');
-
-                //ajax call to update page
-                updatePage(url);
-            });
-
-            function updatePage(url) {
-                $.ajax(
-                    {
-                        type: 'GET',
-                        url: url,
-                        datatype: "html",
-                    }).done(function (data) {
-                    $("#dynamic-content").empty().html(data);
-                }).fail(function (jqXHR, ajaxOptions, thrownError) {
-                    console.log("Error: " + errorThrown);
-                    console.log("Status: " + status);
-                    console.dir(xhr);
-                });
-
-            }
+            // Edit loading is handled by Alpine in resources/js/app-ui.js.
         });
     </script>
 @endpush

@@ -30,6 +30,7 @@ This repository was upgraded from a legacy Laravel 5.8 codebase while preserving
 - [Report Repository](docs/reports-repository.md)
 - [API Reference](docs/api.md)
 - [Legacy Behavior and Upgrade Decisions](docs/legacy-behavior.md)
+- [Livewire and Alpine Migration](docs/livewire-alpine.md)
 - [Testing and Code Style](docs/testing-and-code-style.md)
 
 ## Docker Quick Start

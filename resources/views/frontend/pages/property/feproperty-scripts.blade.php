@@ -9,35 +9,6 @@
 <!--wysiwg scripts-->
 @include('admin.partials.summernote-scripts')
 
-<!-- adding dynamic fields scripts-->
-<script>
-    //for dynamic field add
-    $(document).on('click', '.btn-add', function(e)
-    {
-        e.preventDefault();
-
-        var controlForm = $('.fields:first'),
-            currentEntry = $(this).parents('.entry:first'),
-            newEntry = $(currentEntry.clone()).appendTo(controlForm);
-
-        newEntry.find('input').val('');
-        controlForm.find('.entry:not(:last) .btn-add')
-            .removeClass('btn-add').addClass('btn-remove')
-            .removeClass('btn-success').addClass('btn-danger')
-            .html('<span class="fa fa-minus"></span>');
-    }).on('click', '.btn-remove', function(e)
-    {
-        $(this).parents('.entry:first').remove();
-
-        e.preventDefault();
-        return false;
-    });
-
-
-
-
-</script>
-
 <!--map scripts-->
 <script>
 
@@ -186,21 +157,26 @@
         });
     }
 
-    $(".lat-long ").on('keyup',function () {
+    document.querySelectorAll(".lat-long").forEach(function (field) {
+        field.addEventListener('keyup', function () {
 
-        //getting input from lat & lang field
-        var latlng = new google.maps.LatLng(latitude.value, longitude.value);
+            //getting input from lat & lang field
+            var latlng = new google.maps.LatLng(latitude.value, longitude.value);
 
-        //setting marker position
-        cmarker.setPosition(latlng);
+            //setting marker position
+            cmarker.setPosition(latlng);
 
-        //adjusting and making map camera center
-        map.setCenter(cmarker.getPosition());
+            //adjusting and making map camera center
+            map.setCenter(cmarker.getPosition());
 
+        });
     });
 
     function bindSearchValueToAddressField(value) {
-        $('#address').val(value);
+        var address = document.getElementById('address');
+        if (address) {
+            address.value = value;
+        }
     }
 
 </script>
@@ -331,77 +307,4 @@
     });
 </script>
 
-<!--for image preview after upload property gallery-->
-<script>
-
-    $('.upload_img1').change(function (event) {
-
-        //preview_doc();
-        /* $('#img_preview').html("<a><i class='remove-img fa fa-times' ></i><span class='badge badge-secondary'>"+event.target.files[0].name+"</span> <hr></a> ");*/
-        $('#image_preview1').html("<a class='parent_images'><i class='remove-img fa fa-times' ></i><img class='img' src='"+URL.createObjectURL(event.target.files[0])+"'><hr></a>");
-    });
-
-    //for image preview after upload
-    function preview_image()
-    {
-        var total_file=document.getElementById("upload_file").files.length;
-        for(var i=0;i<total_file;i++)
-        {
-            $('.image_preview').append("<a class='parent_images'><i class='remove-img fa fa-times' ></i><img class='img' src='"+URL.createObjectURL(event.target.files[i])+"'></a>");
-        }
-        // $("#upload_file")[0].value = '';
-    }
-
-    $('#upload_file').change(function () {
-        preview_image();
-    });
-
-    //script for removing not db images
-    $(document).on('click','.remove-img',function (e) {
-        e.preventDefault();
-        $(this).parent().remove();
-    });
-
-    //script for removing db images
-    $(document).on('click','i.remove-db-img',function (e) {
-        e.preventDefault();
-
-        if (confirm('Are you sure you want to delete this item?')){
-
-            var url= $(this).data('url');
-
-            if(url){
-
-                let thisImage = $(this);
-
-
-                $.ajaxSetup({
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    }
-                });
-                $.ajax({
-                    url: url,
-                    type: "DELETE",
-
-                })
-                    .done(function( ) {
-                        thisImage.parent().remove();
-                        alert('Image Deleted');
-                    })
-                    .fail(function( xhr, status, errorThrown ) {
-                        alert( "Sorry, there was a problem!" );
-
-                        console.log( "Error: " + errorThrown );
-                        console.log( "Status: " + status );
-                        console.dir( xhr );
-                    });
-            }
-
-        }
-
-    });
-
-</script>
-
-
+{{-- Dynamic fields, image preview and stored image delete are handled by Alpine in resources/js/app-ui.js. --}}

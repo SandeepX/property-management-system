@@ -5,7 +5,11 @@
     @include('frontend.partials.head')
 </head>
 
-<body>
+<body x-data="appUI"
+      x-on:click="onClick($event)"
+      x-on:change="onChange($event)"
+      x-on:input="onInput($event)"
+      x-on:submit="onSubmit($event)">
 {{--<div id="preloader">
     <img class="loader-img" src="{{asset('frontend/img/pin-1.png')}}" alt="">
     <div id="loader">
@@ -30,8 +34,6 @@
 {{--contains select2 js and search script--}}
 @include('frontend.partials.header-search-scripts')
 
-{{--contains noitification script--}}
-@include('frontend.partials.notification-script')
 
 {{--gallery scripts--}}
 <script src="{{asset('frontend/js/jquery.magnific-popup.min.js')}}"></script>
@@ -50,6 +52,8 @@
 
 
 @stack('scripts')
+
+@livewireScripts
 
 </body>
 </html>

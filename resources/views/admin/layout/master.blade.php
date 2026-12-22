@@ -5,7 +5,12 @@
     @include('admin.partials.head')
 
 </head>
-<body class="dt-sidebar--fixed dt-header--fixed">
+<body class="dt-sidebar--fixed dt-header--fixed"
+      x-data="appUI"
+      x-on:click="onClick($event)"
+      x-on:change="onChange($event)"
+      x-on:input="onInput($event)"
+      x-on:submit="onSubmit($event)">
 
 <!-- Loader -->
 <div class="dt-loader-container">
@@ -61,6 +66,8 @@
 @include('admin.partials.scripts')
 
 @stack('scripts')
+
+@livewireScripts
 
 </body>
 </html>

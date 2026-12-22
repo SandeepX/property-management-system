@@ -48,4 +48,7 @@
 
 <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800&display=swap" rel="stylesheet">
 <!--drag and drop-->{{--
-<link rel="stylesheet" href="{{asset('backend/node_modules/dropzone/dist/min/dropzone.min.css')}}">--}}
+<link rel="stylesheet" href="{{asset('backend/node_modules/dropzone/dist/min/dropzone.min.css')}}">
+--}}
+
+@livewireStyles

@@ -19,7 +19,8 @@
                                 @include('partials.messages')
                             </div>
 
-                            <form id="registerForm" action="{{route('fe.registerUser')}}" method="post" class="register-form">
+                            <form id="registerForm" action="{{route('fe.registerUser')}}" method="post" class="register-form"
+                                  x-data="{ termsAccepted: {{ old('terms_accepted') ? 'true' : 'false' }} }">
 
                                 {{ csrf_field()}}
 
@@ -76,12 +77,12 @@
                                                 <input type="text" class="form-control m-t-10" name="address" value="{{old('address')}}" placeholder="Enter address" required>
                                                 <div class="remember-forgot">
                                                     <label>
-                                                        <input type="checkbox" id="terms_conditions_checkbox" name="terms_accepted" {{old('terms_accepted') ? 'checked' : ''}}>
+                                                        <input type="checkbox" id="terms_conditions_checkbox" name="terms_accepted" x-model="termsAccepted" {{old('terms_accepted') ? 'checked' : ''}}>
                                                         <a href="#termsandcondition" data-toggle="modal">Accept terms and conditions</a>
                                                     </label>
                                                 </div>
                                             </div>
-                                            <button id="btn-register" type="submit" name="login" class="btn register-btn" disabled="disabled">Register</button>
+                                            <button id="btn-register" type="submit" name="login" class="btn register-btn" x-bind:disabled="!termsAccepted" disabled>Register</button>
                                         </div>
                                     </div>
                                 </div>

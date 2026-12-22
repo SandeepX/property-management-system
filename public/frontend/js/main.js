@@ -35,13 +35,8 @@ $('#mapCanvas').on('click', function(){
         onFinish: function (data) {
             // Called then action is done and mouse is released
 
-            let min=data.from;
-            let max=data.to;
-
-           /* console.log(data.to);
-            console.log(data.from);*/
-            $('#property_min_price').val(555);
-            $('#property_max_price').val(888);
+            $('#property_min_price').val(data.from).trigger('input');
+            $('#property_max_price').val(data.to).trigger('input');
 
         },
 	});
@@ -52,11 +47,8 @@ $(".area_range").ionRangeSlider({
     onFinish: function (data) {
         // Called then action is done and mouse is released
 
-        let min=data.from;
-        let max=data.to;
-
-        $('#min_area').val(min);
-        $('#max_area').val(max);
+        $('#min_area').val(data.from).trigger('input');
+        $('#max_area').val(data.to).trigger('input');
 
     },
 });
