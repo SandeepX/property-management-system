@@ -23,10 +23,11 @@
                             <i class="fas fa-map-marker-alt"></i>{{$setting->address}}
                         </li>
                     </ul>
-                    <ul class="footer-social-list clear">
-                        <li><a href="{{$setting->facebook}}" target="_blank" class="facebook"><i class="fab fa-facebook-f"></i></a></li>
-                        <li><a href="{{$setting->twitter}}" target="_blank" class="twitter"><i class="fab fa-twitter"></i></a></li>
-                        <li><a href="{{$setting->linkedin}}" target="_blank" class="linkedin"><i class="fab fa-linkedin-in"></i></a></li>
+                    <ul class="footer-social-list clear" aria-label="Social media links">
+                        <li><a href="{{ $setting->facebook ?: '#' }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i><span>Facebook</span></a></li>
+                        <li><a href="{{ $setting->twitter ?: '#' }}" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i><span>Twitter</span></a></li>
+                        <li><a href="{{ $setting->linkedin ?: '#' }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i><span>LinkedIn</span></a></li>
+                        <li><a href="{{ $setting->instagram ?: '#' }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i><span>Instagram</span></a></li>
                     </ul>
                 </div>
             </div>
@@ -36,6 +37,7 @@
                     <ul class="footer-quick-link-ul">
                         <li><a href="{{route('fe.about')}}" target="_blank"><i class="fas fa-chevron-right"></i>About Us</a></li>
                         <li><a href="{{route('fe.contact')}}"><i class="fas fa-chevron-right"></i>Contact Us</a></li>
+                        <li><a href="{{route('fe.faq')}}"><i class="fas fa-chevron-right"></i>FAQ</a></li>
                         <li><a href="{{route('fe.blogs')}}"><i class="fas fa-chevron-right"></i>Blog</a></li>
                         <li><a href="{{route('fe.properties')}}"><i class="fas fa-chevron-right"></i>Properties</a></li>
                         <li><a href="{{route('fe.conditions')}}"><i class="fas fa-chevron-right"></i>Terms & Conditions</a></li>
@@ -46,8 +48,6 @@
             <div class="col-lg-4 col-sm-6">
                 <div class="footer-abt popular-posts">
                     <h5 class="footer-abt-h5">Our Location</h5>
-
-                    {{--<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1766.511429358472!2d85.33352855792481!3d27.685688370824085!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19e21b62dc9b%3A0x90b4ce7f6bd8a20b!2sHeaven+Maker+Group%2C+kathmandu+Office!5e0!3m2!1sen!2snp!4v1562329103393!5m2!1sen!2snp" width="100%" height="180" frameborder="0" style="border:0" allowfullscreen></iframe>--}}
 
                     {!! $setting->map_location!!}
                 </div>
@@ -60,25 +60,11 @@
 <section class="copyright-section">
     <div class="container">
         <div class="row copyright-row">
-            <div class="col-lg-4">
+            <div class="col-lg-8">
                 <p class="copy-right">{{$setting->copyright_text}} </p>
             </div>
-            <div class="col-lg-2 mbl-download-div">
-                <a href="https://play.google.com/store/apps/details?id=com.mrincognito.property&hl=en" class="footer-app-dowload">
-                    <figure>
-                        <img src="{{asset('frontend/img/android.png')}}" class="img-fluid" alt="">
-                    </figure>
-                </a>
-            </div>
-            <div class="col-lg-2 mbl-download-div"> 
-                <a href="https://play.google.com/store/apps/details?id=com.mrincognito.property&hl=en" class="footer-app-dowload">
-                    <figure>
-                        <img src="{{asset('frontend/img/ios.png')}}" class="img-fluid" alt="">
-                    </figure>
-                </a> 
-            </div>
             <div class="col-lg-4">
-                <p class="design-develop">Designed & Developed by: Mr Incognito</p>
+                <p class="design-develop">Mr Incognito</p>
             </div>
         </div>
     </div>

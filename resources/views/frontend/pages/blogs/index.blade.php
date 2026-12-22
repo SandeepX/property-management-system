@@ -47,7 +47,7 @@
                                     <div class="blog-caption">
                                         <h5><a href="{{route('fe.blogs.single',$blog->slug)}}">{{$blog->title}}</a></h5>
                                         <p>
-                                            {{str_limit(strip_tags($blog->description), 200) }}
+                                            {{\Illuminate\Support\Str::limit(strip_tags($blog->description), 200) }}
                                         </p>
                                         <div class="blog-read-btn">
                                             <a href="{{route('fe.blogs.single',$blog->slug)}}" class="read-more">Read More...</a>

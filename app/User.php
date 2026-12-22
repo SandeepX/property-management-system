@@ -2,22 +2,18 @@
 
 namespace App;
 
-use App\Notifications\ManagerRequestNotification;
+use App\Enums\UserManagerStatus;
 use App\Notifications\UserMailResetPasswordToken;
-use App\Notifications\UserRegisteredNotification;
+use App\Services\NotificationService;
 use Carbon\Carbon;
-use Illuminate\Notifications\Notifiable;
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-
-use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Notification;
+use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use Notifiable;
     use HasRoles;
+    use Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -25,7 +21,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'name', 'email', 'password','status'
+        'name', 'email', 'password', 'status',
     ];
 
     /**
@@ -44,114 +40,107 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'status' => 'boolean',
     ];
 
-
     /**
-     * Send a password reset email to the user
+     * Send a password reset email to the user.
      */
     public function sendPasswordResetNotification($token)
     {
         $this->notify(new UserMailResetPasswordToken($token));
     }
 
-    //get propertyInfos  for the user
-    public function propertyInformations(){
+    // get propertyInfos for the user
+    public function propertyInformations()
+    {
         return $this->hasMany('App\PropertyMoreInformation', 'user_id');
     }
 
-    //get manager requests  for the user
-    public function userRequests(){
-        return $this->hasMany('App\ManagerRequest','user_id');
+    // get manager requests for the user
+    public function userRequests()
+    {
+        return $this->hasMany('App\ManagerRequest', 'user_id');
     }
 
-    //get manager requests  for the manager
-    public function managerRequests(){
-        return $this->hasMany('App\ManagerRequest','manager_id');
+    // get manager requests for the manager
+    public function managerRequests()
+    {
+        return $this->hasMany('App\ManagerRequest', 'manager_id');
     }
 
-    //get property reviews  for the user
-    public function propertyReviews(){
-        return $this->hasMany('App\PropertyReview','user_id');
+    // get property reviews for the user
+    public function propertyReviews()
+    {
+        return $this->hasMany('App\PropertyReview', 'user_id');
     }
 
-    //get fav properties of the user
+    // get fav properties of the user
     public function favProperties()
     {
-        return $this->belongsToMany('App\Property','user_fav_properties',
+        return $this->belongsToMany('App\Property', 'user_fav_properties',
             'user_id', 'property_id')->withTimestamps();
     }
 
-    //get blog reviews  for the user
-    public function blogReviews(){
-        return $this->hasMany('App\BlogReview','user_id');
+    // get blog reviews for the user
+    public function blogReviews()
+    {
+        return $this->hasMany('App\BlogReview', 'user_id');
     }
 
-    public function sendConfirmationMail(User $user){
+    /* ---------------------------------------------------------------------
+     | Query scopes
+     | -------------------------------------------------------------------*/
 
-        $setting=SiteSetting::first();
-
-        $data = array(
-            'email' => $user->email,
-            'route_link'=>route('fe.confirmRegister',[$user->id,$user->token]),
-           /* 'site_setting' =>$setting,*/
-
-        );
-
-
-        $mail=Mail::send('partials.mail-confirm-userverify', $data, function($message) use ($data){
-            $setting=SiteSetting::first();
-            $message->from($setting->email);
-            $message->to($data['email']);
-            $message->subject('Confirm Registration');
-        });
+    public function scopeActive($query)
+    {
+        return $query->where('status', true);
     }
 
-    public function verify(){
+    public function scopeManagers($query)
+    {
+        return $query->role('Manager');
+    }
+
+    public function scopeSuperAdmins($query)
+    {
+        return $query->role('Super Admin');
+    }
+
+    public function scopePendingManagerRequests($query)
+    {
+        return $query->where('manager_status', UserManagerStatus::Pending->value);
+    }
+
+    /**
+     * Legacy convenience wrappers. Email and notification delivery is handled
+     * by App\Services\NotificationService so models stay free of transport logic.
+     */
+    public function sendConfirmationMail(User $user)
+    {
+        app(NotificationService::class)->sendRegistrationConfirmation($user);
+    }
+
+    public function sendWelcomeEmail(User $user)
+    {
+        app(NotificationService::class)->sendWelcomeEmail($user);
+    }
+
+    public function verify()
+    {
         $this->token = null;
-        $this->status =1;
+        $this->status = 1;
         $this->email_verified_at = Carbon::now();
     }
 
-    public function sendWelcomeEmail(User $user){
-
-        $setting=SiteSetting::first();
-
-        $data = array(
-            'email' => $user->email,
-            'user_name' => $user->name,
-            'route_link'=>route('fe.getLoginForm'),
-            /* 'site_setting' =>$setting,*/
-
-        );
-
-
-        $mail=Mail::send('partials.mail-welcomeuser', $data, function($message) use ($data){
-            $setting=SiteSetting::first();
-            $message->from($setting->email);
-            $message->to($data['email']);
-            $message->subject('Welcome To '.$setting->site_title);
-        });
+    public function sendNotificationsToAdmin($normalUser)
+    {
+        app(NotificationService::class)->notifyAdminsOfNewUser($normalUser);
     }
 
-    public function sendNotificationsToAdmin($normalUser){
-
-        $superAdmins = User::role('Super Admin')->get();
-
-        Notification::send($superAdmins, new UserRegisteredNotification($normalUser));
+    public function sendManagerRequestNotificationsToAdmin($normalUser, $requestType, $property)
+    {
+        app(NotificationService::class)
+            ->notifyAdminsOfManagerRequest($normalUser, $requestType, $property);
     }
-
-    public function sendManagerRequestNotificationsToAdmin($normalUser,$requestType,$property){
-
-        $superAdmins = User::role('Super Admin')->get();
-
-        Notification::send($superAdmins, new ManagerRequestNotification($normalUser,$requestType,$property));
-
-        // $superAdmins->notify(new ManagerRequestNotification($normalUser,$requestType,$property));
-
-    }
-
-
 }
-
-

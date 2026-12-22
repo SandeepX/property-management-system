@@ -3,59 +3,32 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
-use App\Repository\Api\V1\AuthRepository;
+use App\Http\Requests\Api\V1\LoginRequest;
+use App\Http\Requests\Api\V1\ProviderLoginRequest;
+use App\Http\Requests\Api\V1\RegisterUserRequest;
+use App\Services\AuthService;
 
 class AuthController extends Controller
 {
-    /**
-     * @var LoginRepository
-     */
-    private $authRepo;
+    public function __construct(private readonly AuthService $authService) {}
 
-    public function __construct(AuthRepository $authRepo)
+    public function login(LoginRequest $request)
     {
-        $this->authRepo = $authRepo;
+        return $this->authService->login($request->validated());
     }
 
-    /**
-     * Logs a user in
-     *
-     * @return UserResource
-     */
-    public function login()
+    public function registerUser(RegisterUserRequest $request)
     {
-        return $this->authRepo->login();
+        return $this->authService->registerUser($request->validated());
     }
 
-    /**
-     * Registers a user
-     *
-     * @return UserResource
-     */
-    public function registerUser()
+    public function providerLogin(ProviderLoginRequest $request)
     {
-        return $this->authRepo->registerUser();
+        return $this->authService->providerLogin($request->validated());
     }
-
-    /**
-     * Logs in through provider
-     *
-     * @return string
-     */
-
-    public function providerLogin()
-    {
-        return $this->authRepo->providerLogin();
-    }
-
-    /**
-     * Logs a user out of device
-     *
-     * @return string
-     */
 
     public function logout()
     {
-        return $this->authRepo->logout();
+        return $this->authService->logout();
     }
 }

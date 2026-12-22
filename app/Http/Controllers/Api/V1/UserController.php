@@ -2,193 +2,111 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use App\Repository\Api\V1\UserRepository;
+use App\Http\Requests\Api\V1\ChangePasswordRequest;
+use App\Http\Requests\Api\V1\ManagerRequestRequest;
+use App\Http\Requests\Api\V1\UpdateContactRequest;
+use App\Http\Requests\Api\V1\UpdateSocialLinksRequest;
+use App\Http\Requests\Api\V1\UpdateUserRequest;
+use App\Services\UserService;
 
 class UserController extends Controller
 {
-    /**
-     * @var UserRepository
-     */
-    private $userRepo;
+    public function __construct(private readonly UserService $userService) {}
 
-    public function __construct(UserRepository $userRepo)
-    {
-        $this->userRepo = $userRepo;
-    }
-
-    /**
-     * Get user details
-     *
-     * @return UserResource
-     */
     public function getUserDetails()
     {
-        return $this->userRepo->getUserDetails();
+        return $this->userService->getUserDetails();
     }
 
-    /**
-     * Requests for user to be a manager.
-     *
-     * @return response
-     */
     public function sendRequest()
     {
-        return $this->userRepo->sendRequest();
+        return $this->userService->sendRequest(auth()->user());
     }
 
-    /**
-     * Updates user details
-     *
-     * @return UserResource
-     */
-    public function updateUser()
+    public function updateUser(UpdateUserRequest $request)
     {
-        return $this->userRepo->updateUser();
+        return $this->userService->updateUser($request->validated(), auth()->user());
     }
 
-    /**
-     * Updates user details
-     *
-     * @return UserResource
-     */
-    public function updateSocialLinks()
+    public function updateUserContact(UpdateContactRequest $request)
     {
-        return $this->userRepo->updateSocialLinks();
+        return $this->userService->updateContact($request->validated('phone'), auth()->user());
     }
 
-    /**
-     * Changes Password.
-     *
-     * @return response
-     */
-    public function changePassword()
+    public function updateSocialLinks(UpdateSocialLinksRequest $request)
     {
-        return $this->userRepo->changePassword();
+        return $this->userService->updateSocialLinks($request->validated(), auth()->user());
     }
 
-    /**
-     * Gets user properties
-     *
-     * @return response
-     */
+    public function changePassword(ChangePasswordRequest $request)
+    {
+        $validated = $request->validated();
+
+        return $this->userService->changePassword(
+            $validated['old_password'],
+            $validated['new_password'],
+            auth()->user()
+        );
+    }
+
     public function getUserProperties()
     {
-        return $this->userRepo->getUserProperties();
+        return $this->userService->getUserProperties(auth()->user());
     }
 
-    /**
-     * Requests a manager
-     *
-     * @return response
-     */
-    public function requestManager()
+    public function requestManager(ManagerRequestRequest $request)
     {
-        return $this->userRepo->requestManager();
+        return $this->userService->requestManager($request->validated(), auth()->user());
     }
 
-    /**
-     * Gets list of managers
-     *
-     * @return response
-     */
     public function listManagersWithProperties()
     {
-        return $this->userRepo->listManagersWithProperties();
+        return $this->userService->listManagersWithProperties(auth()->user());
     }
 
-    /**
-     * Updates manager for the property
-     *
-     * @return response
-     */
-    public function editManager()
+    public function editManager(ManagerRequestRequest $request)
     {
-        return $this->userRepo->editManager();
+        return $this->userService->editManager($request->validated(), auth()->user());
     }
 
-    /**
-     * Deletes manager for the property
-     *
-     * @return response
-     */
     public function deleteManager($property_id)
     {
-        return $this->userRepo->deleteManager($property_id);
+        return $this->userService->deleteManager($property_id, auth()->user());
     }
 
-    /**
-     * Requests for users property verification
-     *
-     * @return UserResource
-     */
     public function requestVerification($property_id)
     {
-        return $this->userRepo->requestVerification($property_id);
+        return $this->userService->requestVerificationFromProperty($property_id, auth()->user());
     }
 
-    /**
-     * Requests for property featured verification
-     *
-     * @return UserResource
-     */
     public function requestFeaturing($property_id)
     {
-        return $this->userRepo->requestFeaturing($property_id);
+        return $this->userService->requestFeaturingFromProperty($property_id, auth()->user());
     }
 
-    /**
-     * Gets list of properties without managers
-     *
-     * @return response
-     */
     public function getPropertiesWithoutManager()
     {
-        return $this->userRepo->getPropertiesWithoutManager();
+        return $this->userService->getPropertiesWithoutManager(auth()->user());
     }
 
-    /**
-     * Gets my managed properties
-     * 
-     * @return MinimalPropertyCollection
-     */
     public function managedProperties()
     {
-        return $this->userRepo->managedProperties();
+        return $this->userService->managedProperties(auth()->user());
     }
 
-    /**
-     * Gets favourite properties.
-     *
-     * @return JsonResponse
-     */
     public function getAllFavProperties()
     {
-        return $this->userRepo->getAllFavProperties();
+        return $this->userService->getAllFavProperties(auth()->user());
     }
 
-    /**
-     * Toogle favourite properties.
-     *
-     * @return JsonResponse
-     */
     public function toggleFavourite($property_id)
     {
-        return $this->userRepo->toggleFavourite($property_id);
+        return $this->userService->toggleFavourite($property_id, auth()->user());
     }
 
-    /**
-     * Get user notifications.
-     *
-     * @return JsonResponse
-     */
     public function getNotifications()
     {
-        return $this->userRepo->getNotifications();
-    }
-
-    public function updateUserContact(){
-        return $this->userRepo->updateUserContact();
+        return $this->userService->getNotifications(auth()->user());
     }
 }

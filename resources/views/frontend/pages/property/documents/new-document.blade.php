@@ -112,7 +112,7 @@
 
 
                         <a>
-                            <i data-url="{{route('user.property.files.destroy',$propertyDocument->id)}}" class='remove-db-doc fa fa-times' ></i>
+                            <i data-url="{{route('user.property.files.destroy',[$propertyDocument->id,'blueprint'])}}" class='remove-db-doc fa fa-times' ></i>
                             <span class='badge badge-secondary'>{{$propertyDocument->blueprint}}</span>
                         </a>
                         <a href="{{asset('common/images/'.$propertyDocument->blueprint)}}" target="_blank">View</a>
@@ -143,7 +143,7 @@
 
 
                         <a>
-                            <i data-url="{{route('user.property.files.destroy',$propertyDocument->id)}}" class='remove-db-doc fa fa-times' ></i>
+                            <i data-url="{{route('user.property.files.destroy',[$propertyDocument->id,'charkilla'])}}" class='remove-db-doc fa fa-times' ></i>
                             <span class='badge badge-secondary'>{{$propertyDocument->charkilla}}</span>
                         </a>
 
@@ -173,7 +173,7 @@
                     <div class="db_docs">
 
                         <a>
-                            <i data-url="{{route('user.property.files.destroy',$propertyDocument->id)}}" class='remove-db-doc fa fa-times' ></i>
+                            <i data-url="{{route('user.property.files.destroy',[$propertyDocument->id,'tax_receipt'])}}" class='remove-db-doc fa fa-times' ></i>
                             <span class='badge badge-secondary'>{{$propertyDocument->tax_receipt}}</span>
                         </a>
                         <a href="{{asset('common/images/'.$propertyDocument->tax_receipt)}}" target="_blank">View</a>

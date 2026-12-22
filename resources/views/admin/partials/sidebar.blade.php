@@ -19,6 +19,12 @@
 
 
             </li>
+            <li class="dt-side-nav__item {{Request::is('admin/reports*')? "open" : ""}}">
+                <a href="{{route('admin.reports.index')}}" class="dt-side-nav__link" title="Reports">
+                    <i class="icon icon-chart-line icon-fw icon-lg"></i>
+                    <span class="dt-side-nav__text">Reports</span>
+                </a>
+            </li>
             <li class="dt-side-nav__item {{Request::is('admin/users*')? "open" : ""}}" >
                 <a href="javascript:void(0)" class=" dt-side-nav__link dt-side-nav__arrow">
                     <i class="icon icon-widgets icon-fw icon-lg"></i>

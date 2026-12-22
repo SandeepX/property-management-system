@@ -2,69 +2,42 @@
 
 namespace App\Http\Controllers\Api\V1;
 
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use App\Repository\Api\V1\SiteHelperRepository;
+use App\Http\Requests\Api\V1\ContactUsRequest;
+use App\Services\ContactMessageService;
+use App\Services\SiteHelperService;
 
 class SiteHelperController extends Controller
 {
-    /**
-     * @var SiteHelperRepository
-     */
-    private $siteHelperRepo;
+    public function __construct(
+        private readonly SiteHelperService $siteHelperService,
+        private readonly ContactMessageService $contactMessageService
+    ) {}
 
-    public function __construct(SiteHelperRepository $siteHelperRepo)
-    {
-        $this->siteHelperRepo = $siteHelperRepo;
-    }
-
-    /**
-     * Gets about us
-     *
-     * @return JsonResponse
-     */
     public function getAboutUs()
     {
-        return $this->siteHelperRepo->getAboutUs();
+        return $this->siteHelperService->getAboutUs();
     }
 
-    /**
-     * Gets terms and conditions
-     *
-     * @return JsonResponse
-     */
     public function getTermsAndConditions()
     {
-        return $this->siteHelperRepo->getTermsAndConditions();
+        return $this->siteHelperService->getTermsAndConditions();
     }
 
-    /**
-     * Gets privacy policy
-     *
-     * @return TermConditionCollection
-     */
     public function getPrivacyPolicy()
     {
-        return $this->siteHelperRepo->getPrivacyPolicy();
+        return $this->siteHelperService->getPrivacyPolicy();
     }
 
-    /**
-     * Saves user contact queries
-     *
-     * @return JSON_RESPONSE
-     */
-    public function contactUs()
+    public function contactUs(ContactUsRequest $request)
     {
-        return $this->siteHelperRepo->contactUs();
+        $this->contactMessageService->store($request->validated());
+
+        return sendResponse('We have received your details and will contact you as soon as possible.');
     }
 
-    /**
-     * Gets faqs
-     *
-     * @return TermConditionCollection
-     */
     public function getFaqs()
     {
-        return $this->siteHelperRepo->getFaqs();
+        return $this->siteHelperService->getFaqs();
     }
 }

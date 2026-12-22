@@ -3,37 +3,24 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
-use App\Repository\Api\V1\AddressRepository;
+use App\Services\AddressService;
+use Illuminate\Http\JsonResponse;
 
 class AddressController extends Controller
 {
-    /**
-     * @var AddressRepository
-     */
-    private $addressRepo;
+    public function __construct(private readonly AddressService $addressService) {}
 
-    public function __construct(AddressRepository $addressRepo)
+    public function getAddressDetails(): JsonResponse
     {
-        $this->addressRepo = $addressRepo;
+        return response()->json([
+            'data' => $this->addressService->getProvinces(),
+            'error' => false,
+            'code' => 200,
+        ]);
     }
 
-    /**
-     * Gets all address
-     *
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function getAddressDetails()
-    {
-        return $this->addressRepo->getAddressDetails();
-    }
-
-    /**
-     * Gets all municipality
-     *
-     * @return MunicipalityResource|\Illuminate\Http\JsonResponse
-     */
     public function getMunicipality()
     {
-        return $this->addressRepo->getMunicipality();
+        return $this->addressService->getMunicipalities();
     }
 }

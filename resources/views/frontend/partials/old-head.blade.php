@@ -24,8 +24,9 @@
     gtag('config', 'UA-147742282-1');
 </script>
 
-<link rel="apple-touch-icon" href="{{$setting->site_favicon}}">
-<link rel="stylesheet" href="{{asset('frontend/css/bootstrap.min.css')}}" crossorigin="anonymous">
+<link rel="icon" type="image/png" href="{{ asset('common/images/'.($setting->site_favicon ?: 'incognito-favicon.png')) }}">
+<link rel="apple-touch-icon" href="{{ asset('common/images/'.($setting->site_favicon ?: 'incognito-favicon.png')) }}">
+@vite('resources/css/frontend.css')
 <link rel="stylesheet" href="{{asset('frontend/css/jquery-ui.css')}}">
 <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{asset('frontend/css/owl.carousel.min.css')}}">
@@ -39,7 +40,7 @@
 <link rel="stylesheet" href="{{asset('frontend/css/ionskin.css')}}">
 <link rel="stylesheet" href="{{asset('frontend/css/range.css')}}">
 <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">
-<link rel="stylesheet" href="{{asset('frontend/css/main.css')}}">
+@vite('resources/css/frontend-theme.css')
 
 
 <!-- multiple select CSS -->

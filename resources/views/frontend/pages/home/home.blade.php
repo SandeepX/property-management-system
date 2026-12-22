@@ -1,7 +1,7 @@
 @extends('frontend.layouts.master')
 @section('title','Home')
 
-@section('og-des',str_limit(strip_tags($setting->description),100))
+@section('og-des',\Illuminate\Support\Str::limit(strip_tags($setting->description),100))
 @section('og-image',asset('frontend/img/real-state-logo.png'))
 @section('content')
 

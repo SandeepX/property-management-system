@@ -51,30 +51,11 @@
                 <div class="col-lg-4">
                     <div class="recent-prop recent-prop-page">
                         <h4>Recent Properties</h4>
-                        @foreach($recentProperties as $property)
-                            <div class="media page-media-wrapper">
-                                <div class="media-left">
-                                    @if($property->featured_image)
-                                        <img class="media-object" src="{{asset('common/images/small/'.$property->featured_image)}}" alt="{{$property->title}}">
-                                    @else
-                                        <img class="media-object" src="{{asset('common/images/no-photo.png')}}" alt="{{$property->title}}">
-                                    @endif
-                                </div>
-                                <div class="media-body page-media-body">
-                                    <h6 class="media-heading">
-                                        <a href="{{route('fe.singleProperty',$property->slug)}}">{{$property->title}}</a>
-                                    </h6>
-                                    <p>{{date('M j,Y',strtotime($property->created_at))}}</p>
-                                    <div class="price">
-                                       Rs.{{$property->price}}
-                                    </div>
-                                </div>
-                            </div>
-                        @endforeach
+                        @include('frontend.pages.partials.recent-properties')
                     </div>
                     <div class="faq-right" style="overflow: hidden;">
                         <div class="faq-contact" style="position: relative; padding: 0; margin: 0; width: 100%; height: 100%; overflow: hidden;">
-                            <img src="img/contact.jpg" alt="" class="imgfix_src_img" style="opacity: 1;">
+                            <img src="{{ asset('frontend/img/contact.jpg') }}" alt="" class="imgfix_src_img" style="opacity: 1;">
                             <div class="hovered align-self-center">
                                 <p>Contact us for more Query. </p>
                                 <button type="button" class="btn request-info-btn" data-toggle="modal" data-target="#faq-contact-btn">

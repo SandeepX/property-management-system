@@ -6,118 +6,96 @@ use App\Blog;
 use App\BlogCategory;
 use App\BlogReview;
 use App\BlogTag;
-use App\Property;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-
+use App\Http\Requests\Frontend\BlogReviewRequest;
+use App\Property;
+use App\Services\BlogService;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Validator;
 use Session;
 
 class BlogListingController extends Controller
 {
-    //
-    public function getAllBlogs(){
+    public function __construct(protected BlogService $blogs) {}
 
-        $blogs = Blog::where('isPublished',1)->latest()->paginate(8);
+    public function getAllBlogs()
+    {
+        $blogs = Blog::published()->latest()->paginate(8);
+        $recentProperties = Property::active()->verified()->recent()->take(5)->get();
+        $blogCategories = BlogCategory::active()->latest()->take(5)->get();
+        $tags = BlogTag::active()->latest()->take(10)->get();
 
-        $recentProperties = Property::where('status',1)->latest()->take(5)->get();
-
-        $blogCategories = BlogCategory::where('status',1)->latest()->take(5)->get();
-
-        $tags = BlogTag::where('status',1)->latest()->take(10)->get();
-
-        return view('frontend.pages.blogs.index',compact('blogs','recentProperties',
-            'blogCategories','tags'));
+        return view('frontend.pages.blogs.index', compact(
+            'blogs',
+            'recentProperties',
+            'blogCategories',
+            'tags'
+        ));
     }
 
-    public function getSingleBlog($slug){
+    public function getSingleBlog($slug)
+    {
+        $blog = Blog::published()->where('slug', $slug)->firstOrFail();
+        $blogTags = $blog->tags;
+        $recentProperties = Property::active()->verified()->recent()->take(5)->get();
+        $blogCategories = BlogCategory::active()->latest()->take(5)->get();
+        $tags = BlogTag::active()->latest()->take(10)->get();
+        $blogReviews = BlogReview::where('blog_id', $blog->id)->get();
 
-        $blog = Blog::where('isPublished',1)->where('slug',$slug)->first();
-
-        $blogTags =$blog->tags;
-
-        $recentProperties = Property::where('status',1)->latest()->take(5)->get();
-
-        $blogCategories = BlogCategory::where('status',1)->latest()->take(5)->get();
-
-        $tags = BlogTag::where('status',1)->latest()->take(10)->get();
-
-        $blogReviews = BlogReview::where('blog_id',$blog->id)->get();
-
-       return view('frontend.pages.blogs.single',compact('blog','blogTags',
-           'recentProperties','blogCategories','tags','blogReviews'));
+        return view('frontend.pages.blogs.single', compact(
+            'blog',
+            'blogTags',
+            'recentProperties',
+            'blogCategories',
+            'tags',
+            'blogReviews'
+        ));
     }
 
-    public function getBlogsByCategory($slug){
+    public function getBlogsByCategory($slug)
+    {
+        $category = BlogCategory::active()->where('slug', $slug)->firstOrFail();
+        $blogs = Blog::published()->where('category_id', $category->id)->latest()->paginate(8);
+        $recentProperties = Property::active()->verified()->recent()->take(5)->get();
+        $blogCategories = BlogCategory::active()->latest()->take(5)->get();
+        $tags = BlogTag::active()->latest()->take(10)->get();
 
-        $category = BlogCategory::where('status',1)->where('slug',$slug)->firstOrFail();
-
-        $blogs = Blog::where('isPublished',1)->where('category_id',$category->id)->latest()->paginate(8);
-
-        $recentProperties = Property::where('status',1)->latest()->take(5)->get();
-
-        $blogCategories = BlogCategory::where('status',1)->latest()->take(5)->get();
-
-        $tags = BlogTag::where('status',1)->latest()->take(10)->get();
-
-        return view('frontend.pages.blogs.index',compact('blogs','recentProperties',
-            'blogCategories','tags'));
-
+        return view('frontend.pages.blogs.index', compact(
+            'blogs',
+            'recentProperties',
+            'blogCategories',
+            'tags'
+        ));
     }
 
-    public function getBlogsByTag($slug){
+    public function getBlogsByTag($slug)
+    {
+        $tag = BlogTag::active()->where('slug', $slug)->firstOrFail();
+        $blogs = Blog::published()
+            ->whereHas('tags', function ($query) use ($tag) {
+                $query->where('id', $tag->id);
+            })
+            ->latest()
+            ->paginate(8);
+        $recentProperties = Property::active()->verified()->recent()->take(5)->get();
+        $blogCategories = BlogCategory::active()->latest()->take(5)->get();
+        $tags = BlogTag::active()->latest()->take(10)->get();
 
-        $tag = BlogTag::where('status',1)->where('slug',$slug)->firstOrFail();
-
-        $blogs = Blog::where('isPublished',1)->whereHas('tags',function ($query) use ($tag){
-            $query->where('id',$tag->id);
-        })->latest()->paginate(8);
-
-        $recentProperties = Property::where('status',1)->latest()->take(5)->get();
-
-        $blogCategories = BlogCategory::where('status',1)->latest()->take(5)->get();
-
-        $tags = BlogTag::where('status',1)->latest()->take(10)->get();
-
-        return view('frontend.pages.blogs.index',compact('blogs','recentProperties',
-            'blogCategories','tags'));
-
+        return view('frontend.pages.blogs.index', compact(
+            'blogs',
+            'recentProperties',
+            'blogCategories',
+            'tags'
+        ));
     }
 
-    public function storeBlogReview(Request $request,$slug){
+    public function storeBlogReview(BlogReviewRequest $request, $slug)
+    {
+        $blog = Blog::where('slug', $slug)->firstOrFail();
 
-        $blog = Blog::where('slug',$slug)->firstOrfail();
-
-        $validator = Validator::make($request->all(), [
-            'client_message'=>'required',
-        ]);
-
-        if ($validator->fails()) {
-
-            return redirect()->back()
-                ->withErrors($validator)
-                ->withInput()
-                ->with('review','review');
-        }
-
-        $review = new BlogReview();
-
-        $review->blog_id = $blog->id;
-
-        $user = Auth::user();
-
-        $review->user_id = $user->id;
-
-        $review->client_message = strip_tags($request->client_message);
-        $review->client_rating = $request->rating;
-
-        $review->status =0;
-
-        $review->save();
-
+        $this->blogs->storeReview($blog, $request->validated(), Auth::user());
 
         Session::flash('success', 'Thank You For Your Comment');
-        return redirect()->back()->with('review','review');
+
+        return redirect()->back()->with('review', 'review');
     }
 }

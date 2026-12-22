@@ -2,8 +2,8 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="description" content="Drift - A fully responsive, HTML5 based admin template">
-<meta name="keywords" content="Responsive, HTML5, admin theme, business, professional, jQuery, web design, CSS3, sass">
+<meta name="description" content="Incognito property management admin dashboard">
+<meta name="keywords" content="Incognito, property management, real estate, admin dashboard">
 
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <!-- /meta tags -->
@@ -24,7 +24,7 @@
 <!-- /perfect scrollbar stylesheet -->
 
 <!-- Load Styles -->
-<link rel="stylesheet" href="{{asset('backend/assets/css/semidark-style-1.min.css')}}">
+@vite('resources/css/admin.css')
 <!-- /load styles -->
 
 <!-- multiple select CSS -->
@@ -34,13 +34,13 @@
 <link href="{{asset('backend/node_modules/summernote/dist/summernote-bs4.css')}}" rel="stylesheet">
 
 <!--custom css-->
-<link href="{{asset('backend/assets/css/custom/custom.css')}}" rel="stylesheet">
+@vite('resources/css/admin-custom.css')
 
 <!--font-awesome-->
 <link href="{{asset('common/css/font-awesome-4.7.0/css/font-awesome.min.css')}}" rel="stylesheet">
 
 <!-- Load Styles -->    <!-- Data table stylesheet -->
-<link href="{{asset('backend/node_modules/datatables.net-bs4/css/dataTables.bootstrap4.css')}}" rel="stylesheet">
+@vite('resources/css/admin-datatables.css')
 
 <link href="https://cdn.datatables.net/select/1.3.0/css/select.dataTables.min.css" rel="stylesheet">
 <!-- /data table stylesheet -->

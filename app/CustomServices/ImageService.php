@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: MY PC
@@ -8,25 +9,27 @@
 
 namespace App\CustomServices;
 
-use Storage;
-use Image;
+use Illuminate\Support\Facades\Storage;
+use Intervention\Image\Drivers\Gd\Driver as GdDriver;
+use Intervention\Image\ImageManager;
 
 class ImageService
 {
-    //save Images
-    public static function saveImage($image){
+    // save Images
+    public static function saveImage($image)
+    {
 
-        //get filename with extension
+        // get filename with extension
         $filenameWithExt = $image->getClientOriginalName();
 
-        //get just filename
+        // get just filename
         $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
 
-        //get extension
+        // get extension
         $extension = $image->getClientOriginalExtension();
 
         // create new filename
-        $filenameToStore = $filename . '_' . time() . '.' . $extension;
+        $filenameToStore = $filename.'_'.time().'.'.$extension;
 
         $location = public_path('common/images/');
         $image->move($location, $filenameToStore);
@@ -34,43 +37,47 @@ class ImageService
         return $filenameToStore;
     }
 
-    //delete Image
-    public static function deleteImage($oldFileName){
+    // delete Image
+    public static function deleteImage($oldFileName)
+    {
 
         Storage::disk('customDisk')->delete('common/images/'.$oldFileName);
 
     }
 
-    public static function saveMultipleSizeImage($image){
+    public static function saveMultipleSizeImage($image)
+    {
 
-        //get filename with extension
+        // get filename with extension
         $filenameWithExt = $image->getClientOriginalName();
 
-        //get just filename
+        // get just filename
         $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
 
-        //get extension
+        // get extension
         $extension = $image->getClientOriginalExtension();
 
         // create new filename
-        $filenameToStore = $filename . '_' . time() . '.' . $extension;
+        $filenameToStore = $filename.'_'.time().'.'.$extension;
 
+        $smallLocation = public_path('common/images/small/'.$filenameToStore);
+        $mediumLocation = public_path('common/images/medium/'.$filenameToStore);
 
-        $smallLocation =public_path('common/images/small/'.$filenameToStore);
-        $mediumLocation =public_path('common/images/medium/'.$filenameToStore);
+        $manager = ImageManager::usingDriver(GdDriver::class);
+        $sourcePath = $image->getRealPath();
 
-        Image::make($image)->resize(150,100)->save($smallLocation);
-        Image::make($image)->resize(360,240)->save($mediumLocation);
+        $manager->decodePath($sourcePath)->resize(150, 100)->save($smallLocation);
+        $manager->decodePath($sourcePath)->resize(360, 240)->save($mediumLocation);
 
         $location = public_path('common/images/');
         $image->move($location, $filenameToStore);
 
-
         return $filenameToStore;
     }
 
-    //delete Image
-    public static function deleteMultipleSizeImage($oldFileName){
+    // delete Image
+    public static function deleteMultipleSizeImage($oldFileName)
+    {
 
         Storage::disk('customDisk')->delete('common/images/'.$oldFileName);
         Storage::disk('customDisk')->delete('common/images/small/'.$oldFileName);

@@ -65,7 +65,7 @@
                                     </h3>
                                     <div class="location">
                                         <i class="flaticon-facebook-placeholder-for-locate-places-on-maps"></i>
-                                        {{$property->address ? str_limit(strip_tags($property->address->address ),80) : ''}}
+                                        {{$property->address ? \Illuminate\Support\Str::limit(strip_tags($property->address->address ),80) : ''}}
                                     </div>
                                 </div>
 

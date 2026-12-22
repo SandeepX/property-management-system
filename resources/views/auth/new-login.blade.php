@@ -35,15 +35,15 @@
                         <h1 class="dt-login__title">Login</h1>
                         <!-- /login title -->
 
-                        <p class="f-16">Sign in and explore in-built apps of Drift.</p>
+                        <p class="f-16">Sign in to manage properties, users, and reports with Incognito.</p>
                     </div>
 
 
 
                     <!-- Brand logo -->
                     <div class="dt-login__logo">
-                        <a class="dt-brand__logo-link" href="index.html">
-                            <img class="dt-brand__logo-img" src="{{asset('backend/assets/images/logo-white.png')}}" alt="Drift">
+                        <a class="dt-brand__logo-link" href="{{ route('fe.home') }}">
+                            <img class="dt-brand__logo-img" src="{{asset('backend/assets/images/incognito-logo-white.png')}}" alt="Incognito">
                         </a>
                     </div>
                     <!-- /brand logo -->

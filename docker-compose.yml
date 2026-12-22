@@ -1,0 +1,150 @@
+name: property-management-system
+
+x-app-service: &app-service
+  image: property-management-system-app:${APP_DOCKER_TARGET:-development}
+  build:
+    context: .
+    dockerfile: Dockerfile
+    target: ${APP_DOCKER_TARGET:-development}
+
+x-app-environment: &app-environment
+  APP_NAME: "${APP_NAME:-Property Management System}"
+  APP_ENV: "${APP_ENV:-local}"
+  # Development-only fallback key. Always provide your own APP_KEY for production.
+  APP_KEY: "${APP_KEY:-base64:PcAIWpdAw5EDmvUieUUenkfZEP1n23UqG1wkJ015/40=}"
+  APP_DEBUG: "${APP_DEBUG:-true}"
+  APP_URL: "${APP_URL:-http://localhost:8000}"
+  APP_LOCALE: "${APP_LOCALE:-en}"
+  APP_FALLBACK_LOCALE: "${APP_FALLBACK_LOCALE:-en}"
+  APP_FAKER_LOCALE: "${APP_FAKER_LOCALE:-en_US}"
+  APP_MAINTENANCE_DRIVER: "${APP_MAINTENANCE_DRIVER:-file}"
+  BCRYPT_ROUNDS: "${BCRYPT_ROUNDS:-12}"
+  LOG_CHANNEL: "${LOG_CHANNEL:-stack}"
+  LOG_STACK: "${LOG_STACK:-single}"
+  LOG_LEVEL: "${LOG_LEVEL:-debug}"
+  DB_CONNECTION: pgsql
+  DB_HOST: db
+  DB_PORT: 5432
+  DB_DATABASE: "${DB_DATABASE:-property_management}"
+  DB_USERNAME: "${DB_USERNAME:-property_app}"
+  DB_PASSWORD: "${DB_PASSWORD:-secret}"
+  DB_SSLMODE: "${DB_SSLMODE:-prefer}"
+  SESSION_DRIVER: "${SESSION_DRIVER:-database}"
+  SESSION_LIFETIME: "${SESSION_LIFETIME:-120}"
+  SESSION_ENCRYPT: "${SESSION_ENCRYPT:-false}"
+  BROADCAST_CONNECTION: "${BROADCAST_CONNECTION:-log}"
+  FILESYSTEM_DISK: "${FILESYSTEM_DISK:-local}"
+  QUEUE_CONNECTION: database
+  CACHE_STORE: "${CACHE_STORE:-database}"
+  # Docker Compose always points local development mail at Mailpit.
+  MAIL_MAILER: "${DOCKER_MAIL_MAILER:-smtp}"
+  MAIL_HOST: "${DOCKER_MAIL_HOST:-mailpit}"
+  MAIL_PORT: "${DOCKER_MAIL_PORT:-1025}"
+  MAIL_FROM_ADDRESS: "${MAIL_FROM_ADDRESS:-hello@example.com}"
+  MAIL_FROM_NAME: "${MAIL_FROM_NAME:-Property Management System}"
+  FACEBOOK_CLIENT_ID: "${FACEBOOK_CLIENT_ID:-}"
+  FACEBOOK_CLIENT_SECRET: "${FACEBOOK_CLIENT_SECRET:-}"
+  GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}"
+  GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET:-}"
+  FIREBASE_KEY: "${FIREBASE_KEY:-}"
+  DYNAMIC_DOMAIN_NAME: "${DYNAMIC_DOMAIN_NAME:-}"
+
+services:
+  app:
+    <<: *app-service
+    restart: unless-stopped
+    environment:
+      <<: *app-environment
+      RUN_MIGRATIONS: "true"
+      RUN_SEEDERS: "true"
+    volumes:
+      - public_uploads:/var/www/html/public/common/images
+      - storage_logs:/var/www/html/storage/logs
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "php -r 'exit(@fsockopen(\"127.0.0.1\", 9000) ? 0 : 1);'"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8000}:80"
+    volumes:
+      - public_uploads:/var/www/html/public/common/images:ro
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/up || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  queue:
+    <<: *app-service
+    restart: unless-stopped
+    stop_grace_period: 30s
+    command: ["php", "artisan", "queue:work", "--sleep=3", "--tries=3", "--max-time=3600"]
+    environment:
+      <<: *app-environment
+      RUN_MIGRATIONS: "false"
+      RUN_SEEDERS: "false"
+      WAIT_FOR_DB: "false"
+    volumes:
+      - storage_logs:/var/www/html/storage/logs
+    depends_on:
+      app:
+        condition: service_healthy
+
+  scheduler:
+    <<: *app-service
+    restart: unless-stopped
+    command: ["php", "artisan", "schedule:work"]
+    environment:
+      <<: *app-environment
+      RUN_MIGRATIONS: "false"
+      RUN_SEEDERS: "false"
+      WAIT_FOR_DB: "false"
+    volumes:
+      - storage_logs:/var/www/html/storage/logs
+    depends_on:
+      app:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: "${DB_DATABASE:-property_management}"
+      POSTGRES_USER: "${DB_USERNAME:-property_app}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:-secret}"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    restart: unless-stopped
+    ports:
+      - "${MAILPIT_PORT:-8025}:8025"
+
+volumes:
+  postgres_data:
+  public_uploads:
+  storage_logs:

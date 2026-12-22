@@ -99,7 +99,7 @@
     <!--wysiwg scripts-->
     <script src="{{asset('backend/node_modules/summernote/dist/summernote-bs4.js')}}"></script>
     <script>
-        (function ($) {
+        jQuery(function ($) {
             "use strict";
 
             $('#summernote').summernote({
@@ -107,6 +107,6 @@
                 height: 200
             });
 
-        })(jQuery);
+        });
     </script>
 @endpush

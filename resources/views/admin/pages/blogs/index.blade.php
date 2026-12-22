@@ -79,7 +79,7 @@
                                             {{$blog->category_id ? $blog->category->title : 'Undefined'}}
                                         </td>
                                         <td>
-                                            {{str_limit(strip_tags($blog->description), 300) }}
+                                            {{\Illuminate\Support\Str::limit(strip_tags($blog->description), 300) }}
                                         </td>
 
                                         <td>
@@ -128,7 +128,6 @@
 
     <!--for data table-->
     <script src="{{asset('backend/node_modules/datatables.net/js/jquery.dataTables.js')}}"></script>
-    <script src="{{asset('backend/node_modules/datatables.net-bs4/js/dataTables.bootstrap4.js')}}"></script>
     <script src="{{asset('backend/assets/js/custom/data-table.js')}}"></script>
 
 

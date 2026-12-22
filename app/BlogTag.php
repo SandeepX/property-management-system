@@ -6,12 +6,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class BlogTag extends Model
 {
-
-    //get the blogs of the tag
     public function blogs()
     {
-        return $this->belongsToMany('App\BlogTag','blogs-tags',
-            'tag_id`', 'blog_id')->withTimestamps();
+        return $this->belongsToMany('App\Blog', 'blogs-tags',
+            'tag_id', 'blog_id')->withTimestamps();
     }
 
+    public function scopeActive($query)
+    {
+        return $query->where('status', true);
+    }
 }

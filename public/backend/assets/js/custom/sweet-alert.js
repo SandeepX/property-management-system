@@ -31,7 +31,7 @@
 
     $('.img-content-alert').on("click", function () {
         swal({
-            imageUrl: 'assets/images/card/coffee-cookies.jpeg',
+            imageUrl: '../../../common/images/incognito-logo.png',
             imageAlt: 'Coffee',
             title: "Breakfast",
             text: "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas cupiditate non provident."

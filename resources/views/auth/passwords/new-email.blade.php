@@ -33,8 +33,8 @@
 
                         <!-- Brand logo -->
                         <span class="dt-login__logo">
-              <a class="dt-brand__logo-link" href="index.html">
-                  <img class="dt-brand__logo-img" src="{{asset('backend/assets/images/logo-white.png')}}" alt="Drift">
+              <a class="dt-brand__logo-link" href="{{ route('fe.home') }}">
+                  <img class="dt-brand__logo-img" src="{{asset('backend/assets/images/incognito-logo-white.png')}}" alt="Incognito">
               </a>
             </span>
                         <!-- /brand logo -->

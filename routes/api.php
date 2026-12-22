@@ -1,7 +1,5 @@
 <?php
 
-use Illuminate\Http\Request;
-
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -46,7 +44,7 @@ Route::middleware('auth:api')->group(function () {
     Route::post('property', 'PropertyController@postProperty');
     Route::get('property/documents/{property_id}', 'PropertyController@getPropertyDocuments');
     Route::post('property/documents', 'PropertyController@uploadPropertyDocuments');
-    Route::match(['put', 'patch'], 'property', 'PropertyController@postProperty');
+    Route::match(['put', 'patch'], 'property', 'PropertyController@updateProperty');
     Route::get('property/rate/{property_id}', 'PropertyController@getUserRating');
     Route::post('property/rate', 'PropertyController@rateProperty');
     Route::delete('property/image/{image_id}', 'PropertyController@deleteGalleryImage');

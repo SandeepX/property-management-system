@@ -11,13 +11,13 @@
 
 <section style="height: 100%; width: 75%; margin: 0px auto; padding-bottom: 20px;">
     <div style="background-color: #c8e8ff; height: 180px; padding: 20px;   text-align: center;">
-        <a href="https://mrincognito.com">
+        <a href="https://incognito.com">
             <img src="{{asset('common/images/'.$setting->site_logo)}}" alt="Logo"  style="max-width: 100%; height: auto; margin: 0px auto; display: block;">
         </a>
         <h1 style="color: #003574; text-align: center; letter-spacing: 2px; font-weight: 600; text-transform: uppercase; margin-bottom: 10px; margin-top: 10px;">
             WELCOME TO {{$setting->site_title}}
         </h1>
-        <a href="https://mrincognito.com" onMouseOver="this.style.color='#53ac53'" onMouseOut="this.style.color='#fff'" style="background-color: #0d578d; color: #fff; padding: 5px 20px; width: 150px; height: 30px; line-height: 30px; font-size: 15px; text-decoration: none; display: block; text-transform: uppercase; margin: 0px auto; font-weight: 500;letter-spacing: 0.6px;">
+        <a href="https://incognito.com" onMouseOver="this.style.color='#53ac53'" onMouseOut="this.style.color='#fff'" style="background-color: #0d578d; color: #fff; padding: 5px 20px; width: 150px; height: 30px; line-height: 30px; font-size: 15px; text-decoration: none; display: block; text-transform: uppercase; margin: 0px auto; font-weight: 500;letter-spacing: 0.6px;">
             View our website
         </a>
     </div>
@@ -65,27 +65,27 @@
         <div style="height: auto; background-color: #0d578d; padding: 20px; text-align: center; padding-top: 0px;">
             <ul style="padding-left: 0px; margin-bottom: 0px; margin-top: 0px;">
                 <li style="list-style: none; display: inline-block; margin-right: 5px;">
-                    <a href="https://mrincognito.com" onMouseOver="this.style.color='#53ac53'" onMouseOut="this.style.color='#fff'" style="color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; text-transform: uppercase; margin-right: 10px;">
+                    <a href="https://incognito.com" onMouseOver="this.style.color='#53ac53'" onMouseOut="this.style.color='#fff'" style="color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; text-transform: uppercase; margin-right: 10px;">
                         Home
                     </a>
                 </li>
                 <li style="list-style: none; display: inline-block; margin-right: 5px;">
-                    <a href="https://mrincognito.com/contact-us" onMouseOver="this.style.color='#53ac53'" onMouseOut="this.style.color='#fff'" style="color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; text-transform: uppercase; margin-right: 10px;">
+                    <a href="https://incognito.com/contact-us" onMouseOver="this.style.color='#53ac53'" onMouseOut="this.style.color='#fff'" style="color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; text-transform: uppercase; margin-right: 10px;">
                         Contact Us
                     </a>
                 </li>
                 <li style="list-style: none; display: inline-block; margin-right: 5px;">
-                    <a href="https://mrincognito.com/about" onMouseOver="this.style.color='#53ac53'" onMouseOut="this.style.color='#fff'" style="color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; text-transform: uppercase; margin-right: 10px;">
+                    <a href="https://incognito.com/about" onMouseOver="this.style.color='#53ac53'" onMouseOut="this.style.color='#fff'" style="color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; text-transform: uppercase; margin-right: 10px;">
                         About Us
                     </a>
                 </li>
                 <li style="list-style: none; display: inline-block; margin-right: 5px;">
-                    <a href="https://mrincognito.com/all/properties" onMouseOver="this.style.color='#53ac53'" onMouseOut="this.style.color='#fff'" style="color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; text-transform: uppercase; margin-right: 10px;">
+                    <a href="https://incognito.com/all/properties" onMouseOver="this.style.color='#53ac53'" onMouseOut="this.style.color='#fff'" style="color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; text-transform: uppercase; margin-right: 10px;">
                         Property
                     </a>
                 </li>
                 <li style="list-style: none; display: inline-block; margin-right: 5px;">
-                    <a href="https://mrincognito.com/blogs" onMouseOver="this.style.color='#53ac53'" onMouseOut="this.style.color='#fff'" style="color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; text-transform: uppercase; margin-right: 10px;">
+                    <a href="https://incognito.com/blogs" onMouseOver="this.style.color='#53ac53'" onMouseOut="this.style.color='#fff'" style="color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; text-transform: uppercase; margin-right: 10px;">
                         Blog
                     </a>
                 </li>

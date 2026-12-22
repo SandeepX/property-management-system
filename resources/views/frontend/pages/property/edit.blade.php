@@ -86,12 +86,14 @@
 
     <!--for redirecting to specific tab-->
     <script>
-        let tabName = "<?php echo session('tabName'); ?>";
-        //console.log(tabName);
-        if (tabName){
-            $('.nav-pills a[href="#' +tabName+ '"]').tab('show');
-            $('.nav-pills a[href="#' +tabName+ '"]').trigger('click');
-        }
+        $(function () {
+            let tabName = "<?php echo session('tabName'); ?>";
+            //console.log(tabName);
+            if (tabName){
+                $('.nav-pills a[href="#' +tabName+ '"]').tab('show');
+                $('.nav-pills a[href="#' +tabName+ '"]').trigger('click');
+            }
+        });
     </script>
 
 @endpush
