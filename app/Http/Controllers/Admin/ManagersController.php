@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Services\UserService;
-use App\User;
+use App\Models\User;
 use Session;
 
 class ManagersController extends Controller

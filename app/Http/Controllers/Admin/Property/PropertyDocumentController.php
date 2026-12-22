@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin\Property;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Property\StoreDocumentRequest;
-use App\Property;
-use App\PropertyDocument;
+use App\Models\Property;
+use App\Models\PropertyDocument;
 use App\Services\PropertyService;
 use Illuminate\Http\Request;
 use Session;

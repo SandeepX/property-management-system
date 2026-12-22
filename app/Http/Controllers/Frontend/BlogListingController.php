@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\Frontend;
 
-use App\Blog;
-use App\BlogCategory;
-use App\BlogReview;
-use App\BlogTag;
+use App\Models\Blog;
+use App\Models\BlogCategory;
+use App\Models\BlogReview;
+use App\Models\BlogTag;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\BlogReviewRequest;
-use App\Property;
+use App\Models\Property;
 use App\Services\BlogService;
 use Illuminate\Support\Facades\Auth;
 use Session;

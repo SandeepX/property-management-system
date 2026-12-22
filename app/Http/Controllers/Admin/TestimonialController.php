@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreTestimonialRequest;
 use App\Http\Requests\Admin\UpdateTestimonialRequest;
 use App\Services\SiteContentService;
-use App\Testimonial;
+use App\Models\Testimonial;
 use Illuminate\Http\Request;
 use Session;
 

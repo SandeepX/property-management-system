@@ -2,13 +2,13 @@
 
 namespace App\Services;
 
-use App\AboutUs;
-use App\Faq;
+use App\Models\AboutUs;
+use App\Models\Faq;
 use App\Http\Resources\AboutUsResource;
 use App\Http\Resources\Collection\FaqCollection;
 use App\Http\Resources\Collection\TermConditionCollection;
-use App\PrivacyPolicy;
-use App\TermCondition;
+use App\Models\PrivacyPolicy;
+use App\Models\TermCondition;
 
 class SiteHelperService
 {

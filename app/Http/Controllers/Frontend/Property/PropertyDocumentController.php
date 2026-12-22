@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Frontend\Property;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\Property\PropertyDocumentRequest;
-use App\Property;
-use App\PropertyDocument;
+use App\Models\Property;
+use App\Models\PropertyDocument;
 use App\Services\PropertyService;
 use Illuminate\Http\Request;
 use Session;

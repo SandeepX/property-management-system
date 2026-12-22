@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Frontend\Property;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\Property\UpdatePropertyInformationRequest;
-use App\Property;
+use App\Models\Property;
 use App\Services\PropertyService;
 use Illuminate\Support\Facades\Auth;
 use Session;

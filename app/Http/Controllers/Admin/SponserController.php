@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreSponserRequest;
 use App\Http\Requests\Admin\UpdateSponserRequest;
 use App\Services\SiteContentService;
-use App\Sponser;
+use App\Models\Sponser;
 use Illuminate\Http\Request;
 use Session;
 

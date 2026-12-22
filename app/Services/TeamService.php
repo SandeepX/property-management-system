@@ -3,8 +3,8 @@
 namespace App\Services;
 
 use App\CustomServices\ImageService;
-use App\TeamDesignation;
-use App\TeamMember;
+use App\Models\TeamDesignation;
+use App\Models\TeamMember;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
 

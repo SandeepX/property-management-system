@@ -2,25 +2,25 @@
 
 namespace App\Http\Controllers\Frontend;
 
-use App\AboutUs;
-use App\Blog;
-use App\Faq;
+use App\Models\AboutUs;
+use App\Models\Blog;
+use App\Models\Faq;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\CalculateEmiRequest;
 use App\Http\Requests\Frontend\ContactMessageRequest;
 use App\Http\Requests\Frontend\SubscriberRequest;
-use App\PricingPlan;
-use App\PrivacyPolicy;
-use App\Property;
-use App\PropertyFeature;
-use App\PropertyStatus;
-use App\PropertySubCategory;
+use App\Models\PricingPlan;
+use App\Models\PrivacyPolicy;
+use App\Models\Property;
+use App\Models\PropertyFeature;
+use App\Models\PropertyStatus;
+use App\Models\PropertySubCategory;
 use App\Services\ContactMessageService;
 use App\Services\PropertyService;
 use App\Services\SubscriberService;
-use App\TeamMember;
-use App\TermCondition;
-use App\Testimonial;
+use App\Models\TeamMember;
+use App\Models\TermCondition;
+use App\Models\Testimonial;
 use Session;
 
 class PageController extends Controller

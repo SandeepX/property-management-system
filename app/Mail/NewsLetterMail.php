@@ -2,7 +2,7 @@
 
 namespace App\Mail;
 
-use App\SiteSetting;
+use App\Models\SiteSetting;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;

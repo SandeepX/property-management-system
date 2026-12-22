@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Admin\Property;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Property\UpdatePropertyInformationRequest;
-use App\Property;
+use App\Models\Property;
 use App\Services\PropertyService;
-use App\User;
+use App\Models\User;
 use Session;
 
 class PropertyInformationController extends Controller

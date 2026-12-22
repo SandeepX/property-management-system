@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreUserRequest;
 use App\Http\Requests\Admin\UpdateUserRequest;
 use App\Services\UserService;
-use App\User;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Session;
 use Spatie\Permission\Models\Role;

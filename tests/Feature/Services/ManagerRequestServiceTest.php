@@ -1,8 +1,8 @@
 <?php
 
-use App\ManagerRequest;
+use App\Models\ManagerRequest;
 use App\Notifications\ManagerRequestNotification;
-use App\PropertyMoreInformation;
+use App\Models\PropertyMoreInformation;
 use App\Services\ManagerRequestService;
 use Illuminate\Support\Facades\Notification;
 

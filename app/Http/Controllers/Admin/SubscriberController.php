@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Services\SubscriberService;
-use App\Subscriber;
+use App\Models\Subscriber;
 use Session;
 
 class SubscriberController extends Controller

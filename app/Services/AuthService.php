@@ -4,7 +4,7 @@ namespace App\Services;
 
 use App\CustomServices\ImageService;
 use App\Http\Resources\UserResource;
-use App\User;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;

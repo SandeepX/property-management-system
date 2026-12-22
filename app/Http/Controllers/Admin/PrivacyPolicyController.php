@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StorePrivacyPolicyRequest;
 use App\Http\Requests\Admin\UpdatePrivacyPolicyRequest;
-use App\PrivacyPolicy;
+use App\Models\PrivacyPolicy;
 use App\Services\SiteContentService;
 use Session;
 

@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Admin\Property;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Property\StorePropertySubCategoryRequest;
 use App\Http\Requests\Admin\Property\UpdatePropertySubCategoryRequest;
-use App\PropertyCategory;
-use App\PropertySubCategory;
+use App\Models\PropertyCategory;
+use App\Models\PropertySubCategory;
 use App\Services\PropertyTaxonomyService;
 use Session;
 

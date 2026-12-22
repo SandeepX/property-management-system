@@ -1,13 +1,13 @@
 <?php
 
-use App\Blog;
+use App\Models\Blog;
 use App\Enums\ManagerRequestType;
-use App\ManagerRequest;
-use App\NewsLetter;
-use App\Property;
-use App\PropertyAddress;
-use App\PropertyFeature;
-use App\User;
+use App\Models\ManagerRequest;
+use App\Models\NewsLetter;
+use App\Models\Property;
+use App\Models\PropertyAddress;
+use App\Models\PropertyFeature;
+use App\Models\User;
 
 beforeEach(function () {
     $this->seedRoles();

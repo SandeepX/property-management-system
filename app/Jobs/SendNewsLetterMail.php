@@ -3,7 +3,7 @@
 namespace App\Jobs;
 
 use App\Mail\NewsLetterMail;
-use App\SiteSetting;
+use App\Models\SiteSetting;
 use Illuminate\Bus\Queueable;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Queue\InteractsWithQueue;

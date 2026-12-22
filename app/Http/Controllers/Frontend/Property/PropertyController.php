@@ -2,21 +2,21 @@
 
 namespace App\Http\Controllers\Frontend\Property;
 
-use App\District;
+use App\Models\District;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\Property\StorePropertyRequest;
 use App\Http\Requests\Frontend\Property\UpdatePropertyRequest;
-use App\Municipal;
-use App\Property;
-use App\PropertyAddress;
-use App\PropertyCategory;
-use App\PropertyDocument;
-use App\PropertyFeature;
-use App\PropertyFloorPlan;
-use App\PropertyGallery;
-use App\PropertyMoreInformation;
-use App\PropertyStatus;
-use App\Province;
+use App\Models\Municipal;
+use App\Models\Property;
+use App\Models\PropertyAddress;
+use App\Models\PropertyCategory;
+use App\Models\PropertyDocument;
+use App\Models\PropertyFeature;
+use App\Models\PropertyFloorPlan;
+use App\Models\PropertyGallery;
+use App\Models\PropertyMoreInformation;
+use App\Models\PropertyStatus;
+use App\Models\Province;
 use App\Services\PropertyService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;

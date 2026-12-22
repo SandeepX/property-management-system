@@ -2,7 +2,7 @@
 
 namespace Database\Seeders\Concerns;
 
-use App\User;
+use App\Models\User;
 use Database\Seeders\DemoLocationSeeder;
 use Database\Seeders\DemoUserSeeder;
 use Database\Seeders\RoleSeeder;

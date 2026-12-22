@@ -2,11 +2,11 @@
 
 namespace App\Services;
 
-use App\Property;
-use App\PropertyCategory;
-use App\PropertyFeature;
-use App\PropertyStatus;
-use App\PropertySubCategory;
+use App\Models\Property;
+use App\Models\PropertyCategory;
+use App\Models\PropertyFeature;
+use App\Models\PropertyStatus;
+use App\Models\PropertySubCategory;
 use Illuminate\Support\Str;
 
 class PropertyTaxonomyService

@@ -1,6 +1,6 @@
 <?php
 
-use App\User;
+use App\Models\User;
 use Database\Seeders\AdminLoginSeeder;
 use Database\Seeders\BloggerLoginSeeder;
 use Database\Seeders\DemoUserSeeder;

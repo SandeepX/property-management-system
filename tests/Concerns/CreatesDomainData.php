@@ -2,18 +2,18 @@
 
 namespace Tests\Concerns;
 
-use App\Blog;
-use App\BlogCategory;
-use App\District;
-use App\ManagerRequest;
-use App\Municipal;
-use App\Property;
-use App\PropertyCategory;
-use App\PropertyMoreInformation;
-use App\PropertyStatus;
-use App\PropertySubCategory;
-use App\Province;
-use App\User;
+use App\Models\Blog;
+use App\Models\BlogCategory;
+use App\Models\District;
+use App\Models\ManagerRequest;
+use App\Models\Municipal;
+use App\Models\Property;
+use App\Models\PropertyCategory;
+use App\Models\PropertyMoreInformation;
+use App\Models\PropertyStatus;
+use App\Models\PropertySubCategory;
+use App\Models\Province;
+use App\Models\User;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
