@@ -8,14 +8,15 @@
 
             <option selected disabled>Select Property User</option>
 
-            @foreach($users as $user)
+            @forelse($users as $user)
 
                 <option value="{{$user->id}}"  {{ \App\CustomServices\ViewOldDataHelper::getData('user_id',isset($propertyInfo) ? $propertyInfo : [])  == $user->id? 'selected' : '' }}> {{$user->name}} - {{$user->email}}</option>
 
-                <p class="text-center">Zero Users</p>
+            @empty
 
+                <option disabled>Zero Users</option>
 
-            @endforeach
+            @endforelse
         </select>
     </div>
 
@@ -107,7 +108,7 @@
 
     <div class="form-group">
         <label for="message">Message To Reviewer (Optional)</label>
-        <textarea class="form-control" id="summernote" rows="3" name="message" placeholder="Message To Reviewer">{{ \App\CustomServices\ViewOldDataHelper::getData('message',isset($propertyInfo) ? $propertyInfo : []) }}</textarea>
+        <textarea class="form-control summernote" rows="3" name="message" placeholder="Message To Reviewer">{{ \App\CustomServices\ViewOldDataHelper::getData('message',isset($propertyInfo) ? $propertyInfo : []) }}</textarea>
     </div>
 
 

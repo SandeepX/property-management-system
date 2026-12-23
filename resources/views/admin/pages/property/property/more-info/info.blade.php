@@ -111,7 +111,7 @@
 
         <div class="form-group">
             <label for="message">Message To Reviewer (Optional)</label>
-            <textarea class="form-control" id="summernote" rows="3" name="message" placeholder="Message To Reviewer">{{ \App\CustomServices\ViewOldDataHelper::getData('message',$propertyInfo ? $propertyInfo : []) }}</textarea>
+            <textarea class="form-control summernote" rows="3" name="message" placeholder="Message To Reviewer">{{ \App\CustomServices\ViewOldDataHelper::getData('message',$propertyInfo ? $propertyInfo : []) }}</textarea>
         </div>
 
 

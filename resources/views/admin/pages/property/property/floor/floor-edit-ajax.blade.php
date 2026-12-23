@@ -13,7 +13,7 @@
 
     <div class="form-group">
         <label for="floor_description">Description</label>
-        <textarea class="form-control" id="summernote" rows="3" name="floor_description" placeholder="Short Description">{{ $floor->floor_description}}</textarea>
+        <textarea class="form-control summernote" rows="3" name="floor_description" placeholder="Short Description">{{ $floor->floor_description}}</textarea>
     </div>
 
     <div class="row">

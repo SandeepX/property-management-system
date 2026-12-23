@@ -3,27 +3,22 @@
     jQuery(function ($) {
         "use strict";
 
-        $('#summernote').summernote({
+        $('.summernote, #summernote').each(function () {
+            var $editor = $(this);
 
-            tabsize: 2,
-            height: 200,
-            fontNames: ['Arial', 'Arial Black', 'Comic Sans MS', 'Courier New',
-                'Helvetica', 'Impact', 'Tahoma', 'Times New Roman', 'Verdana', 'Roboto','Poppins'],
-            fontNamesIgnoreCheck: ['Poppins','Roboto'],
+            if ($editor.data('summernote')) {
+                return;
+            }
+
+            $editor.summernote({
+                tabsize: 2,
+                height: 200,
+                fontNames: ['Poppins', 'Arial', 'Arial Black', 'Comic Sans MS', 'Courier New',
+                    'Helvetica', 'Impact', 'Tahoma', 'Times New Roman', 'Verdana', 'Roboto'],
+                fontNamesIgnoreCheck: ['Poppins', 'Roboto'],
+            });
+
+            $editor.summernote('fontName', 'Poppins');
         });
-
-        $('#summernote').summernote('fontName', 'Poppins');
-
-        $('.summernote').summernote({
-
-            tabsize: 2,
-            height: 200,
-            fontNames: ['Poppins','Arial', 'Arial Black', 'Comic Sans MS', 'Courier New',
-                'Helvetica', 'Impact', 'Tahoma', 'Times New Roman', 'Verdana', 'Roboto','Poppins'],
-            fontNamesIgnoreCheck: ['Poppins','Roboto'],
-        });
-
-        $('.summernote').summernote('fontName', 'Poppins');
-
     });
 </script>

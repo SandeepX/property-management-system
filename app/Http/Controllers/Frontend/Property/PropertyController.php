@@ -127,7 +127,10 @@ class PropertyController extends Controller
         $provinces = Province::get();
         $districts = District::get();
         $municipals = Municipal::get();
-        $areaPostfix = ['Sq Ft', 'Aana', 'Ropani', 'Dhur', 'Kattha', 'Bigha'];
+        $areaPostfix = array_values(array_unique(array_merge(
+            $property->area_size_postfix ? [$property->area_size_postfix] : [],
+            ['Sq Ft', 'Aana', 'Ropani', 'Dhur', 'Kattha', 'Bigha']
+        )));
 
         return view('frontend.pages.property.edit', compact(
             'property',

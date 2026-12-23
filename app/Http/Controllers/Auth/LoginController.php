@@ -12,11 +12,16 @@ class LoginController extends Controller
 
     use AuthenticatesUsers;
 
-    protected $redirectTo = '/admin';
-
     public function __construct()
     {
         $this->middleware('guest')->except('logout');
+    }
+
+    protected function redirectTo()
+    {
+        return auth()->check() && auth()->user()->hasRole('Super Admin')
+            ? '/admin'
+            : route('fe.home');
     }
 
     public function showLoginForm()

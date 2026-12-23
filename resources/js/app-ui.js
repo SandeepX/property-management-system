@@ -206,6 +206,9 @@ export function registerAppUI() {
                     const file = target.files?.[0];
                     if (!file) return;
 
+                    const label = target.parentElement?.querySelector('.custom-file-label');
+                    if (label) label.textContent = file.name;
+
                     const previewId = target.classList.contains('upload_img1')
                         ? 'image_preview1'
                         : 'image_preview';

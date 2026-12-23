@@ -16,7 +16,7 @@
         <div class="col-lg-12">
             <div class="form-group">
                 <label for="summernote">Description</label>
-                <textarea class="summernote form-control" id="summernote" rows="3" name="floor_description" placeholder="Short Description">{{$floor->floor_description}}</textarea>
+                <textarea class="summernote form-control" rows="3" name="floor_description" placeholder="Short Description">{{$floor->floor_description}}</textarea>
             </div>
         </div>
         <div class="col-lg-6">

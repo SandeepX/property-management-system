@@ -277,7 +277,7 @@
                                                             <span class="input-group-text">Upload</span>
                                                         </div>
                                                         <div class="custom-file">
-                                                            <input type="file" class="custom-file-input upload_img1" name="featured_image upload_img" id="inputGroupFile01">
+                                                            <input type="file" class="custom-file-input upload_img1" name="featured_image" id="inputGroupFile01" accept="image/*">
                                                             <label class="custom-file-label" for="inputGroupFile01">Choose featured image</label>
                                                         </div>
                                                     </div>
