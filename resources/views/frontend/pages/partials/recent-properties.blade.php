@@ -4,9 +4,9 @@
             <div class="media-left recent-property-thumb">
                 <a href="{{ route('fe.singleProperty', $property->slug) }}">
                     @if($property->featured_image && file_exists(public_path('common/images/small/'.$property->featured_image)))
-                        <img class="media-object" src="{{ asset('common/images/small/'.$property->featured_image) }}" alt="{{ $property->title }}" loading="lazy">
+                        <img class="media-object" src="{{ file_url('small/'.$property->featured_image) }}" alt="{{ $property->title }}" loading="lazy">
                     @elseif($property->featured_image && file_exists(public_path('common/images/'.$property->featured_image)))
-                        <img class="media-object" src="{{ asset('common/images/'.$property->featured_image) }}" alt="{{ $property->title }}" loading="lazy">
+                        <img class="media-object" src="{{ file_url($property->featured_image) }}" alt="{{ $property->title }}" loading="lazy">
                     @else
                         <img class="media-object" src="{{ asset('common/images/no-photo.png') }}" alt="{{ $property->title }}" loading="lazy">
                     @endif

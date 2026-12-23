@@ -54,7 +54,7 @@
         for( i = 0; i < markers.length; i++ ) {
             var position = new google.maps.LatLng(markers[i]['address']['latitude'], markers[i]['address']['longitude']);
 
-            let imageSource= "{{asset('common/images/small')}}"+'/'+markers[i]['featured_image'];
+            let imageSource= "{{file_url('small')}}"+'/'+markers[i]['featured_image'];
             let singleRoute = "{{url('show-property')}}"+'/'+markers[i]['slug'];
 
             let categoryRoute = "{{route('fe.cat.properties',':slug')}}";

@@ -52,7 +52,7 @@
                     <div class="col-lg-2">
                         <figure>
                             @if($review->user->user_image)
-                                <img class="img-fluid" src="{{asset('common/images/'.$review->user->user_image)}}" alt="{{$review->user_image}}">
+                                <img class="img-fluid" src="{{file_url($review->user->user_image)}}" alt="{{$review->user_image}}">
                             @else
                                 <img class="img-fluid" src="{{asset('common/images/default-user.png')}}" alt="{{$review->user->name}}">
                             @endif

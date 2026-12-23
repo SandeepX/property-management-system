@@ -35,7 +35,7 @@
                                     <div class="text">{!! \Illuminate\Support\Str::limit(strip_tags($testimonial->client_message), 400) !!}</div>
                                     <div class="author">
                                         @if(!is_null($testimonial->client_image))
-                                            <img src="{{asset('common/images/'.$testimonial->client_image)}}" alt="{{$testimonial->client_name}}" class="img-fluid">
+                                            <img src="{{file_url($testimonial->client_image)}}" alt="{{$testimonial->client_name}}" class="img-fluid">
                                         @else
                                             <img src="{{asset('common/images/default-user.png')}}" alt="{{$testimonial->client_name}}" class="img-fluid">
                                         @endif

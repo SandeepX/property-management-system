@@ -70,7 +70,7 @@
 
                                         <td>
                                             @if($testi->client_image)
-                                                <img class="size-60 dt-avatar mb-6 mb-sm-0 mr-sm-10" src="{{asset('common/images/'.$testi->client_image)}}">
+                                                <img class="size-60 dt-avatar mb-6 mb-sm-0 mr-sm-10" src="{{file_url($testi->client_image)}}">
                                             @else
                                                 <img class="size-60 dt-avatar mb-6 mb-sm-0 mr-sm-10" src="{{asset('common/images/default-user.png')}}">
                                             @endif

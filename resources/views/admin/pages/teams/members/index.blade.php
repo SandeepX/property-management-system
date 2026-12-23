@@ -69,7 +69,7 @@
                                         <td>{{$loop->index +1}}</td>
                                         <td>
                                             @if($member->image)
-                                                <img class="size-60 dt-avatar mb-6 mb-sm-0 mr-sm-10" src="{{asset('common/images/'.$member->image)}}">
+                                                <img class="size-60 dt-avatar mb-6 mb-sm-0 mr-sm-10" src="{{file_url($member->image)}}">
                                             @else
                                                 <img class="size-60 dt-avatar mb-6 mb-sm-0 mr-sm-10" src="{{asset('common/images/default-user.png')}}">
                                             @endif

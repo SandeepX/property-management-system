@@ -31,7 +31,7 @@
                 </div>
                 <div class="col-lg-5">
                     <figure class="ceo-img">
-                        <img src="{{asset('common/images/'.$aboutUs->ceo_image)}}" alt="CEO Image" class="img-fluid">
+                        <img src="{{file_url($aboutUs->ceo_image)}}" alt="CEO Image" class="img-fluid">
                     </figure>
                 </div>
             </div>
@@ -87,7 +87,7 @@
                             <div class="team-photo">
                                 <a href="#">
                                     @if($member->image)
-                                        <img class="img-fluid" src="{{asset('common/images/'.$member->image)}}" alt="{{$member->name}}">
+                                        <img class="img-fluid" src="{{file_url($member->image)}}" alt="{{$member->name}}">
                                     @else
                                         <img class="img-fluid" src="{{asset('common/images/default-user.png')}}" alt="{{$member->name}}">
                                     @endif
@@ -119,7 +119,7 @@
                             <div class="team-photo">
                                 <a href="#">
                                     @if($member->image)
-                                        <img class="img-fluid" src="{{asset('common/images/'.$member->image)}}" alt="{{$member->name}}">
+                                        <img class="img-fluid" src="{{file_url($member->image)}}" alt="{{$member->name}}">
                                     @else
                                         <img class="img-fluid" src="{{asset('common/images/default-user.png')}}" alt="{{$member->name}}">
                                     @endif

@@ -24,6 +24,7 @@ This repository was upgraded from a legacy Laravel 5.8 codebase while preserving
 - [Architecture](docs/architecture.md)
 - [PostgreSQL Setup and Migrations](docs/setup-postgresql.md)
 - [Service Layer](docs/services.md)
+- [File and Image Storage](docs/file-storage.md)
 - [Enums](docs/enums.md)
 - [Models and Query Scopes](docs/models-and-scopes.md)
 - [Form Requests and Validation](docs/validation.md)

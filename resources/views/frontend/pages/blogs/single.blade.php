@@ -27,7 +27,7 @@
                     <div class="single-blog-wrapper">
                         <figure class="blog-single-img">
                             @if($blog->blog_image)
-                                <img class="img-fluid" src="{{asset('common/images/'.$blog->blog_image)}}" alt="{{$blog->title}}">
+                                <img class="img-fluid" src="{{file_url($blog->blog_image)}}" alt="{{$blog->title}}">
                             @else
                                 <img class="img-fluid" src="{{asset('common/images/no-image.png')}}" alt="{{$blog->title}}">
                             @endif
@@ -125,7 +125,7 @@
                                             <div class="col-lg-2">
                                                 <figure>
                                                     @if($review->user->user_image)
-                                                        <img class="img-fluid" src="{{asset('common/images/'.$review->user->user_image)}}" alt="{{$review->user_image}}">
+                                                        <img class="img-fluid" src="{{file_url($review->user->user_image)}}" alt="{{$review->user_image}}">
                                                     @else
                                                         <img class="img-fluid" src="{{asset('common/images/default-user.png')}}" alt="{{$review->user->name}}">
                                                     @endif

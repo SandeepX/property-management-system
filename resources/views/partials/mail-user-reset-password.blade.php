@@ -19,7 +19,7 @@
 		    text-transform: uppercase;
 		    margin-bottom: 20px;
 		    margin-top: 0px;">WELCOME TO {{$setting->site_title}}</h1>
-        <figure><img src="{{asset('common/images/'.$setting->site_logo)}}" style="max-width: 100%;
+        <figure><img src="{{file_url($setting->site_logo)}}" style="max-width: 100%;
 		    height: auto; margin: 0px auto;
 			display: block;" alt=""></figure>
         <h2 style="color: #fff;

@@ -80,7 +80,7 @@
                                                         <!-- Avatar -->
 
                                                         @if(isset($notification['data']['user']) && isset($notification['data']['user']['user_image']))
-                                                            <img class="dt-avatar size-35" src="{{asset('common/images/'.$notification['data']['user']['user_image'])}}" alt="User">
+                                                            <img class="dt-avatar size-35" src="{{file_url($notification['data']['user']['user_image'])}}" alt="User">
 
                                                         @else
                                                             <img class="dt-avatar size-35" src="{{asset('common/images/default-user.png')}}" alt="User">
@@ -131,7 +131,7 @@
                                                         <!-- Avatar -->
 
                                                         @if(isset($notification['data']['user']) && isset($notification['data']['user']['user_image']))
-                                                            <img class="dt-avatar size-35" src="{{asset('common/images/'.$notification['data']['user']['user_image'])}}" alt="User">
+                                                            <img class="dt-avatar size-35" src="{{file_url($notification['data']['user']['user_image'])}}" alt="User">
 
                                                         @else
                                                             <img class="dt-avatar size-35" src="{{asset('common/images/default-user.png')}}" alt="User">

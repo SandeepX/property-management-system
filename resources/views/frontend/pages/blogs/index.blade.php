@@ -30,7 +30,7 @@
                                     <div class="blog-photo">
 
                                         @if($blog->blog_image)
-                                            <img class="img-fluid" src="{{asset('common/images/'.$blog->blog_image)}}" alt="{{$blog->title}}">
+                                            <img class="img-fluid" src="{{file_url($blog->blog_image)}}" alt="{{$blog->title}}">
                                         @else
                                             <img class="img-fluid" src="{{asset('common/images/no-image.png')}}" alt="{{$blog->title}}">
                                         @endif
