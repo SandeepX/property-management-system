@@ -19,7 +19,7 @@
                                 <div class="text">{!! \Illuminate\Support\Str::limit(strip_tags($testimonial->client_message), 400)  !!}</div> 
                                 <div class="author"> 
                                     @if(!is_null($testimonial->client_image))
-                                        <img data-src="{{asset('common/images/'.$testimonial->client_image)}}" alt="{{$testimonial->client_name}}" class="lazyload img-fluid">
+                                        <img data-src="{{file_url($testimonial->client_image)}}" alt="{{$testimonial->client_name}}" class="lazyload img-fluid">
                                     @else
                                         <img data-src="{{asset('common/images/default-user.png')}}" alt="{{$testimonial->client_name}}" class="lazyload img-fluid">
                                     @endif 
@@ -49,7 +49,7 @@
                             <div class="blog-box clear">
                                 <div class="blog-photo">
                                     @if(!is_null($blog->blog_image))
-                                        <img data-src="{{asset('common/images/'.$blog->blog_image)}}" alt="{{$blog->title}}" class="lazyload img-fluid">
+                                        <img data-src="{{file_url($blog->blog_image)}}" alt="{{$blog->title}}" class="lazyload img-fluid">
                                     @else
                                         <img data-src="{{asset('common/images/no-image.png')}}" alt="{{$blog->title}}" class="lazyload img-fluid">
                                     @endif

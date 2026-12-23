@@ -17,6 +17,24 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Upload Disk
+    |--------------------------------------------------------------------------
+    |
+    | Images and files go to this disk. Use "uploads" for local files under
+    | public/ and "minio" or "s3" to store them in a bucket.
+    |
+    */
+
+    'uploads_disk' => env('UPLOADS_DISK', 'uploads'),
+
+    'uploads' => [
+        'folder' => env('UPLOADS_FOLDER', 'common/images'),
+        'signed_urls' => env('UPLOADS_SIGNED_URLS', false),
+        'signed_url_ttl' => env('UPLOADS_SIGNED_URL_TTL', 60),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
     |
@@ -38,7 +56,17 @@ return [
             'report' => false,
         ],
 
-        // Legacy disk used by ImageService to delete uploaded images from public/.
+        // Local upload disk: files land in public/ so they are served directly.
+        'uploads' => [
+            'driver' => 'local',
+            'root' => public_path(),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/'),
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
+        // Legacy disk used by old ImageService calls to delete uploaded images from public/.
         'customDisk' => [
             'driver' => 'local',
             'root' => public_path(),
@@ -51,6 +79,21 @@ return [
             'driver' => 'local',
             'root' => storage_path('app/public'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
+        // MinIO (S3 compatible). Point UPLOADS_DISK=minio to use it.
+        'minio' => [
+            'driver' => 's3',
+            'key' => env('MINIO_ACCESS_KEY_ID', env('AWS_ACCESS_KEY_ID')),
+            'secret' => env('MINIO_SECRET_ACCESS_KEY', env('AWS_SECRET_ACCESS_KEY')),
+            'region' => env('MINIO_DEFAULT_REGION', 'us-east-1'),
+            'bucket' => env('MINIO_BUCKET', 'property-management'),
+            'endpoint' => env('MINIO_ENDPOINT', 'http://127.0.0.1:9000'),
+            'use_path_style_endpoint' => env('MINIO_USE_PATH_STYLE_ENDPOINT', true),
+            'url' => env('MINIO_URL'),
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

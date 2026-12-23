@@ -17,7 +17,7 @@
 			padding: 20px;
 			text-align: center;">
         <a href="index.php">
-            <img src="{{asset('common/images/'.$setting->site_logo)}}" alt="Logo" class="img-fluid"  style="max-width: 100%;
+            <img src="{{file_url($setting->site_logo)}}" alt="Logo" class="img-fluid"  style="max-width: 100%;
 		    height: auto; margin: 0px auto;
 			display: block;">
         </a>

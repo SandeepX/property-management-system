@@ -1,5 +1,6 @@
 <?php
 
+use App\CustomServices\ImageService;
 use GuzzleHttp\Client;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
@@ -33,19 +34,23 @@ function sendResponse($message, $error = false, $code = 200, ?array $parameters 
 }
 
 /**
+ * Public URL of an uploaded image or file on the current upload disk.
+ *
+ * @return string
+ */
+function file_url($path, ?string $default = null)
+{
+    return ImageService::url($path, $default);
+}
+
+/**
  * Convert url to proper path
  *
  * @return string
  */
-function photoToUrl($path, $directory_path)
+function photoToUrl($path, $directory_path = '/common/images/')
 {
-    if (filter_var($path, FILTER_VALIDATE_URL)) {
-        $photo = $path;
-    } else {
-        $photo = $path ? url('/').$directory_path.$path : '';
-    }
-
-    return $photo;
+    return file_url($path);
 }
 
 /**

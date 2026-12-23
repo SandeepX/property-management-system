@@ -158,7 +158,7 @@
 
                                         <a class='parent_images'>
                                             <i data-url="{{route('blog.images.destroy',$blog->id)}}" class='remove-db-img fa fa-times' ></i>
-                                            <img class='img'  src="{{asset('common/images/'.$blog->blog_image)}}">
+                                            <img class='img'  src="{{file_url($blog->blog_image)}}">
                                         </a>
 
                                     </div>

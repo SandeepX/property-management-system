@@ -8,11 +8,10 @@ use App\Http\Resources\Collection\ManagerCollection;
 use App\Http\Resources\Collection\MinimalPropertyCollection;
 use App\Http\Resources\Collection\UserNotificationCollections;
 use App\Http\Resources\UserResource;
-use App\Notifications\UserNotification;
 use App\Models\Property;
 use App\Models\User;
+use App\Notifications\UserNotification;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Role;
 
@@ -491,10 +490,7 @@ class UserService
 
     protected function storeBase64Image(string $base64): string
     {
-        $destination = public_path('common/images/');
-        File::ensureDirectoryExists($destination);
-
-        return base64_to_jpeg($base64, $destination);
+        return ImageService::saveBase64Image($base64);
     }
 
     protected function deleteUserImageFile(?string $fileName): void

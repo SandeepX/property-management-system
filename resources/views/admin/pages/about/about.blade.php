@@ -131,7 +131,7 @@
 
                                             <a class='parent_images'>
                                                 <i data-url="{{route('about.images.destroy','ceo_image')}}" class='remove-db-img fa fa-times' ></i>
-                                                <img class='img'  src="{{asset('common/images/'.$about->ceo_image)}}">
+                                                <img class='img'  src="{{file_url($about->ceo_image)}}">
                                             </a>
 
                                         </div>
@@ -161,7 +161,7 @@
 
                                             <a class='parent_images'>
                                                 <i data-url="{{route('about.images.destroy','bg_image')}}" class='remove-db-img fa fa-times' ></i>
-                                                <img class='img'  src="{{asset('common/images/'.$about->bg_image)}}">
+                                                <img class='img'  src="{{file_url($about->bg_image)}}">
                                             </a>
 
                                         </div>

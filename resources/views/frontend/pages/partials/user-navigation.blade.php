@@ -9,10 +9,10 @@
             <figure>
 
                 @if(Auth::user()->user_image)
-                    <img src="{{asset('common/images/'.Auth::user()->user_image)}}" alt="" class="img-fluid">
+                    <img src="{{file_url(Auth::user()->user_image)}}" alt="" class="img-fluid">
 
                 @elseif(Auth::user()->provider_image)
-                    <img src="{{asset('common/images/'.Auth::user()->provider_image)}}" alt="" class="img-fluid">
+                    <img src="{{file_url(Auth::user()->provider_image)}}" alt="" class="img-fluid">
                 @else
                     <img src="{{asset('common/images/default-user.png')}}" alt="" class="img-fluid">
                 @endif

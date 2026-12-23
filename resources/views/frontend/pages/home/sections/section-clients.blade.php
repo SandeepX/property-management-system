@@ -12,7 +12,7 @@
                         @if($sponser->company_logo)
                             <div class="partner-item">
                                 <a href="{{$sponser->company_website}}" target="_blank">
-                                    <img src="{{asset('common/images/'.$sponser->company_logo)}}" alt="partner" class="img-fluid">
+                                    <img src="{{file_url($sponser->company_logo)}}" alt="partner" class="img-fluid">
                                 </a>
                             </div>
                         @endif

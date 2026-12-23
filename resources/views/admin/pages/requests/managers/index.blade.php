@@ -68,7 +68,7 @@
                                         <td>
 
                                             @if($request->user_id && $request->user->user_image)
-                                                <img class="size-60 dt-avatar mb-6 mb-sm-0 mr-sm-10" src="{{asset('common/images/'.$request->user->user_image)}}">
+                                                <img class="size-60 dt-avatar mb-6 mb-sm-0 mr-sm-10" src="{{file_url($request->user->user_image)}}">
                                             @else
                                                 <img class="size-60 dt-avatar mb-6 mb-sm-0 mr-sm-10" src="{{asset('common/images/default-user.png')}}">
                                             @endif
@@ -81,7 +81,7 @@
                                         <td>
 
                                             @if($request->manager_id && $request->manager->user_image)
-                                                <img class="size-60 dt-avatar mb-6 mb-sm-0 mr-sm-10" src="{{asset('common/images/'.$request->manager->user_image)}}">
+                                                <img class="size-60 dt-avatar mb-6 mb-sm-0 mr-sm-10" src="{{file_url($request->manager->user_image)}}">
                                             @else
                                                 <img class="size-60 dt-avatar mb-6 mb-sm-0 mr-sm-10" src="{{asset('common/images/default-user.png')}}">
                                             @endif

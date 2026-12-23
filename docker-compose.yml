@@ -34,6 +34,20 @@ x-app-environment: &app-environment
   SESSION_ENCRYPT: "${SESSION_ENCRYPT:-false}"
   BROADCAST_CONNECTION: "${BROADCAST_CONNECTION:-log}"
   FILESYSTEM_DISK: "${FILESYSTEM_DISK:-local}"
+  # Inside Docker the app talks to the MinIO service, so the default is a bucket.
+  UPLOADS_DISK: "${UPLOADS_DISK:-minio}"
+  UPLOADS_FOLDER: "${UPLOADS_FOLDER:-common/images}"
+  UPLOADS_SIGNED_URLS: "${UPLOADS_SIGNED_URLS:-false}"
+  UPLOADS_SIGNED_URL_TTL: "${UPLOADS_SIGNED_URL_TTL:-60}"
+  MINIO_ACCESS_KEY_ID: "${MINIO_ROOT_USER:-minioadmin}"
+  MINIO_SECRET_ACCESS_KEY: "${MINIO_ROOT_PASSWORD:-minioadmin}"
+  MINIO_DEFAULT_REGION: "${MINIO_DEFAULT_REGION:-us-east-1}"
+  MINIO_BUCKET: "${MINIO_BUCKET:-property-management}"
+  # Inside the Docker network the bucket is reached by its service name.
+  MINIO_ENDPOINT: "${MINIO_DOCKER_ENDPOINT:-http://minio:9000}"
+  MINIO_USE_PATH_STYLE_ENDPOINT: "${MINIO_USE_PATH_STYLE_ENDPOINT:-true}"
+  # Browser-facing URL of the bucket. Keep the host port, not the minio service name.
+  MINIO_URL: "${MINIO_URL:-http://localhost:9100/property-management}"
   QUEUE_CONNECTION: database
   CACHE_STORE: "${CACHE_STORE:-database}"
   # Docker Compose always points local development mail at Mailpit.
@@ -65,6 +79,10 @@ services:
         condition: service_healthy
       mailpit:
         condition: service_started
+      minio:
+        condition: service_started
+      minio-init:
+        condition: service_completed_successfully
     healthcheck:
       test: ["CMD-SHELL", "php -r 'exit(@fsockopen(\"127.0.0.1\", 9000) ? 0 : 1);'"]
       interval: 10s
@@ -144,7 +162,52 @@ services:
     ports:
       - "${MAILPIT_PORT:-8025}:8025"
 
+  # S3 compatible bucket for uploads. Console: http://localhost:9101
+  # MinIO removed its free Docker Hub and Quay images in 2026, so this is the
+  # maintained Chainguard build of the same server.
+  minio:
+    image: cgr.dev/chainguard/minio:${MINIO_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    # The image runs as a non-root user, the named volume is root owned.
+    user: "0:0"
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: "${MINIO_ROOT_USER:-minioadmin}"
+      MINIO_ROOT_PASSWORD: "${MINIO_ROOT_PASSWORD:-minioadmin}"
+    ports:
+      - "${MINIO_PORT:-9100}:9000"
+      - "${MINIO_CONSOLE_PORT:-9101}:9001"
+    volumes:
+      - minio_data:/data
+
+  # Makes the bucket once, then exits. Anonymous read keeps UPLOADS_SIGNED_URLS=false working.
+  minio-init:
+    image: public.ecr.aws/aws-cli/aws-cli:latest
+    restart: "no"
+    depends_on:
+      minio:
+        condition: service_started
+    environment:
+      AWS_ACCESS_KEY_ID: "${MINIO_ROOT_USER:-minioadmin}"
+      AWS_SECRET_ACCESS_KEY: "${MINIO_ROOT_PASSWORD:-minioadmin}"
+      AWS_DEFAULT_REGION: "${MINIO_DEFAULT_REGION:-us-east-1}"
+      MINIO_BUCKET: "${MINIO_BUCKET:-property-management}"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        endpoint=http://minio:9000
+        i=0
+        until aws --endpoint-url "$$endpoint" s3api head-bucket --bucket "$$MINIO_BUCKET" 2>/dev/null; do
+          i=$$((i + 1))
+          if [ "$$i" -ge 60 ]; then echo "MinIO did not start in time"; exit 1; fi
+          aws --endpoint-url "$$endpoint" s3 mb "s3://$$MINIO_BUCKET" 2>/dev/null || sleep 2
+        done
+        aws --endpoint-url "$$endpoint" s3api put-bucket-policy --bucket "$$MINIO_BUCKET" --policy '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"AWS":["*"]},"Action":["s3:GetObject"],"Resource":["arn:aws:s3:::'"$$MINIO_BUCKET"'/*"]}]}'
+        echo "Bucket $$MINIO_BUCKET is ready"
+
 volumes:
   postgres_data:
   public_uploads:
   storage_logs:
+  minio_data:

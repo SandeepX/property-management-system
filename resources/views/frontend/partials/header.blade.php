@@ -32,7 +32,7 @@
         <div class="row">
             <div class="col-lg-2 col-md-2">
                 <a class="logo-img-a" href="{{route('fe.home')}}">
-                    <img src="{{asset('common/images/'.$setting->site_logo)}}" alt="Logo" class="img-fluid">
+                    <img src="{{file_url($setting->site_logo)}}" alt="Logo" class="img-fluid">
                 </a>
             </div>
             <div class="col-lg-7 col-md-7">
@@ -64,7 +64,7 @@
                 </div>
                 <div class="col-lg-12">
                     <a class="responsive-menu-logo" href="{{route('fe.home')}}">
-                        <img src="{{asset('common/images/'.$setting->site_logo)}}" alt="Logo" class="img-fluid">
+                        <img src="{{file_url($setting->site_logo)}}" alt="Logo" class="img-fluid">
                     </a>
                     <button class="navbar-toggler nav-btn-res" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon">
@@ -111,9 +111,9 @@
                                 <figure>
                                     @auth
                                     @if(Auth::user()->user_image)
-                                    <img src="{{asset('common/images/'.Auth::user()->user_image)}}" alt="" class="img-fluid">
+                                    <img src="{{file_url(Auth::user()->user_image)}}" alt="" class="img-fluid">
                                     @elseif(Auth::user()->provider_image)
-                                    <img src="{{asset('common/images/'.Auth::user()->provider_image)}}" alt="" class="img-fluid">
+                                    <img src="{{file_url(Auth::user()->provider_image)}}" alt="" class="img-fluid">
                                     @else
                                     <img src="{{asset('common/images/default-user.png')}}" alt="" class="img-fluid">
                                     @endif

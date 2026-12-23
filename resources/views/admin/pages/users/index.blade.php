@@ -43,7 +43,7 @@
                                     <tr class="gradeX">
                                         <td>
                                             @if($user->user_image)
-                                                <img width="60" height="60" class="img-responsive" src="{{asset('common/images/'.$user->user_image)}}">
+                                                <img width="60" height="60" class="img-responsive" src="{{file_url($user->user_image)}}">
                                             @else
                                                 <img width="60" height="60" class="img-responsive" src="{{asset('common/images/default-user.png')}}">
                                             @endif

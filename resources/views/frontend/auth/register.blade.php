@@ -12,7 +12,7 @@
                         </div>
                         <div class="login-desc">
                             <figure>
-                                <img src="{{asset('common/images/'.$setting->site_logo)}}" class="img-fluid" alt="logo">
+                                <img src="{{file_url($setting->site_logo)}}" class="img-fluid" alt="logo">
                             </figure>
                             <p>Welcome to Real Estate<span>please Register here!!</span></p>
                             <div class="login-register-msg">

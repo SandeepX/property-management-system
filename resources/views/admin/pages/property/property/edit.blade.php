@@ -354,7 +354,7 @@
 
                                                                     <a class='parent_images'>
                                                                         <i data-url="{{route('property.single.images.destroy',$property->id)}}" class='remove-db-img fa fa-times' ></i>
-                                                                        <img class='img'  src="{{asset('common/images/'.$property->featured_image)}}">
+                                                                        <img class='img'  src="{{file_url($property->featured_image)}}">
                                                                     </a>
 
                                                                 </div>
@@ -573,7 +573,7 @@
                                                                 @foreach($propertyImages as $image)
                                                                     <a class='parent_images'>
                                                                         <i data-url="{{route('property.images.destroy',$image->id)}}" class='remove-db-img fa fa-times' ></i>
-                                                                        <img class='img'  src="{{asset('common/images/'.$image->image)}}">
+                                                                        <img class='img'  src="{{file_url($image->image)}}">
                                                                     </a>
                                                                 @endforeach
                                                             </div>

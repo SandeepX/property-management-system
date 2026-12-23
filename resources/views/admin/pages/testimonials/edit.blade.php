@@ -125,7 +125,7 @@
 
                                             <a class='parent_images'>
                                                 <i data-url="{{route('testimonial.images.destroy',$testimonial->id)}}" class='remove-db-img fa fa-times' ></i>
-                                                <img class='img'  src="{{asset('common/images/'.$testimonial->client_image)}}">
+                                                <img class='img'  src="{{file_url($testimonial->client_image)}}">
                                             </a>
 
                                         </div>

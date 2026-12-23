@@ -20,7 +20,7 @@
                     @foreach($propertyDocuments as $document)
                       {{--  <a class='parent_images'>
                             <i data-url="{{route('property.images.destroy',$image->id)}}" class='remove-db-img fa fa-times' ></i>
-                            <img class='img'  src="{{asset('common/images/'.$image->image)}}">
+                            <img class='img'  src="{{file_url($image->image)}}">
                         </a>--}}
                         <a>
                             <i data-url="{{route('property.files.destroy',$document->id)}}" class='remove-db-doc fa fa-times' ></i>

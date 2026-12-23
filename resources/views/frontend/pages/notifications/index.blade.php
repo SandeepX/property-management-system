@@ -19,7 +19,7 @@
 
                                             @if(isset($notification['data']['image']))
 
-                                                <img src="{{asset('common/images/'.$notification['data']['image'])}}" class="img-fluid" alt="{{$notification['data']['image']}}">
+                                                <img src="{{file_url($notification['data']['image'])}}" class="img-fluid" alt="{{$notification['data']['image']}}">
 
                                             @else
                                                 <img src="{{asset('common/images/default-user.png')}}" class="img-fluid" alt="image">
@@ -48,7 +48,7 @@
 
                                                 @if(isset($notification['data']['image']))
 
-                                                    <img src="{{asset('common/images/'.$notification['data']['image'])}}" class="img-fluid" alt="{{$notification['data']['image']}}">
+                                                    <img src="{{file_url($notification['data']['image'])}}" class="img-fluid" alt="{{$notification['data']['image']}}">
 
                                                 @else
                                                     <img src="{{asset('common/images/default-user.png')}}" class="img-fluid" alt="image">

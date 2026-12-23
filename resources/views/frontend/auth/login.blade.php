@@ -12,7 +12,7 @@
                         </div>
                         <div class="login-desc">
                             <figure>
-                                <img src="{{asset('common/images/'.$setting->site_logo)}}" class="img-fluid" alt="">
+                                <img src="{{file_url($setting->site_logo)}}" class="img-fluid" alt="">
                             </figure>
                             <p>Welcome to {{$setting->site_title}}<span>please Login here!!</span></p>
 

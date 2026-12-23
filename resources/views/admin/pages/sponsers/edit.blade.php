@@ -109,7 +109,7 @@
 
                                             <a class='parent_images'>
                                                 <i data-url="{{route('sponsers.images.destroy',$sponser->id)}}" class='remove-db-img fa fa-times' ></i>
-                                                <img class='img'  src="{{asset('common/images/'.$sponser->company_logo)}}">
+                                                <img class='img'  src="{{file_url($sponser->company_logo)}}">
                                             </a>
 
                                         </div>
