@@ -15,7 +15,7 @@
                         <div class="property-box-trend">
                             <div class="property-photo ">
                                 @if($property->featured_image)
-                                    <img class="lazyload img-fluid" data-src="{{asset('common/images/medium/'.$property->featured_image)}}" alt="{{$property->title}}">
+                                    <img class="lazyload img-fluid" data-src="{{file_url('medium/'.$property->featured_image)}}" alt="{{$property->title}}">
                                 @else
                                     <img class="lazyload img-fluid" data-src="{{asset('common/images/no-photo.png')}}" alt="{{$property->title}}">
                                 @endif
@@ -33,13 +33,13 @@
 
                                     <div class="property-magnify-gallery">
                                         @if($property->featured_image)
-                                            <a href="{{asset('common/images/'.$property->featured_image)}}" class="overlay-link">
+                                            <a href="{{file_url($property->featured_image)}}" class="overlay-link">
                                                 <i class="far fa-images"></i>
                                             </a>
                                         @endif
 
                                         @foreach($property->images as $image)
-                                            <a href="{{asset('common/images/'.$image->image)}}" class="hidden"></a>
+                                            <a href="{{file_url($image->image)}}" class="hidden"></a>
                                         @endforeach
 
                                     </div>

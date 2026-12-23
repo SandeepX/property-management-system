@@ -40,7 +40,7 @@
                             <div class="featured-slider-item">
                                 <div class="property-photo feature-img-index">
                                     @if($property->featured_image)
-                                        <img class="img-fluid" src="{{asset('common/images/medium/'.$property->featured_image)}}" alt="{{$property->title}}">
+                                        <img class="img-fluid" src="{{file_url('medium/'.$property->featured_image)}}" alt="{{$property->title}}">
                                     @else
                                         <img class="img-fluid" src="{{asset('common/images/no-photo.png')}}" alt="{{$property->title}}">
                                     @endif
@@ -51,12 +51,12 @@
                                         </a>
                                         <a href="https://www.youtube.com/embed/0xwCqBxa56I" class="overlay-link" data-rel="lightcase"><i class="far fa-play-circle"></i></a>
                                         <div class="property-magnify-gallery">
-                                            <a href="{{asset('common/images/'.$property->featured_image)}}" class="overlay-link">
+                                            <a href="{{file_url($property->featured_image)}}" class="overlay-link">
                                                 <i class="far fa-images"></i>
                                             </a>
 
                                             @foreach($property->images as $image)
-                                                <a href="{{asset('common/images/'.$image->image)}}" class="hidden"></a>
+                                                <a href="{{file_url($image->image)}}" class="hidden"></a>
                                             @endforeach
 
                                         </div>

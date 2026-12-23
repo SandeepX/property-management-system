@@ -69,7 +69,7 @@
 
                                         <td>
                                             @if($sponser->company_logo)
-                                                <img class="size-60 dt-avatar mb-6 mb-sm-0 mr-sm-10" src="{{asset('common/images/'.$sponser->company_logo)}}">
+                                                <img class="size-60 dt-avatar mb-6 mb-sm-0 mr-sm-10" src="{{file_url($sponser->company_logo)}}">
                                             @else
                                                 <img class="size-60 dt-avatar mb-6 mb-sm-0 mr-sm-10" src="{{asset('common/images/no-photo.png')}}">
                                             @endif

@@ -15,8 +15,8 @@
             <!-- Brand logo -->
             <span class="dt-brand__logo">
         <a class="dt-brand__logo-link" href="{{route('admin.dashboard')}}">
-          <img class="dt-brand__logo-img d-none d-sm-inline-block" src="{{asset('common/images/'.$setting->site_logo)}}" alt="Incognito">
-          <img class="dt-brand__logo-symbol d-sm-none" src="{{asset('common/images/'.$setting->site_logo)}}" alt="Incognito">
+          <img class="dt-brand__logo-img d-none d-sm-inline-block" src="{{file_url($setting->site_logo)}}" alt="Incognito">
+          <img class="dt-brand__logo-symbol d-sm-none" src="{{file_url($setting->site_logo)}}" alt="Incognito">
         </a>
       </span>
             <!-- /brand logo -->
@@ -67,7 +67,7 @@
 
 
                                                 @if(isset($notification['data']['user']) && isset($notification['data']['user']['user_image']))
-                                                    <img class="dt-avatar mr-3" src="{{asset('common/images/'.$notification['data']['user']['user_image'])}}" alt="User">
+                                                    <img class="dt-avatar mr-3" src="{{file_url($notification['data']['user']['user_image'])}}" alt="User">
 
                                                 @else
                                                     <img class="dt-avatar mr-3" src="{{asset('common/images/default-user.png')}}" alt="User">
@@ -122,7 +122,7 @@
                         <!-- Dropdown Link -->
                         <a href="dashboard-real-estate.html#" class="dt-nav__link dropdown-toggle no-arrow dt-avatar-wrapper"
                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <img class="dt-avatar size-30" src="{{asset('common/images/'.Auth::user()->user_image)}}" alt="{{auth()->user()->name}}">
+                            <img class="dt-avatar size-30" src="{{file_url(Auth::user()->user_image)}}" alt="{{auth()->user()->name}}">
                             <span class="dt-avatar-info d-none d-sm-block">
                 <span class="dt-avatar-name">{{auth()->user()->name}}</span>
               </span> </a>
@@ -131,7 +131,7 @@
                         <!-- Dropdown Option -->
                         <div class="dropdown-menu dropdown-menu-right">
                             <div class="dt-avatar-wrapper flex-nowrap p-6 mt-n2 bg-gradient-purple text-white rounded-top">
-                                <img class="dt-avatar" src="{{asset('common/images/'.Auth::user()->user_image)}}" alt="{{auth()->user()->name}}">
+                                <img class="dt-avatar" src="{{file_url(Auth::user()->user_image)}}" alt="{{auth()->user()->name}}">
                                 <span class="dt-avatar-info">
                   <span class="dt-avatar-name">{{auth()->user()->name}}</span>
                   <span class="f-12">Administrator</span>

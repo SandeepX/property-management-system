@@ -23,7 +23,7 @@
                             <span class='badge badge-secondary'>{{$propertyDocument->lal_purja}}</span>
                         </a>
 
-                        <a href="{{asset('common/images/'.$propertyDocument->lal_purja)}}" target="_blank">View</a>
+                        <a href="{{file_url($propertyDocument->lal_purja)}}" target="_blank">View</a>
 
                     </div>
 
@@ -54,7 +54,7 @@
                             <i data-url="{{route('user.property.files.destroy',[$propertyDocument->id,'ghar_naksa'])}}" class='remove-db-doc fa fa-times' ></i>
                             <span class='badge badge-secondary'>{{$propertyDocument->ghar_naksa}}</span>
                         </a>
-                        <a href="{{asset('common/images/'.$propertyDocument->ghar_naksa)}}" target="_blank">View</a>
+                        <a href="{{file_url($propertyDocument->ghar_naksa)}}" target="_blank">View</a>
                     </div>
 
                 @endif
@@ -85,7 +85,7 @@
                             <span class='badge badge-secondary'>{{$propertyDocument->trace_naksa}}</span>
                         </a>
 
-                        <a href="{{asset('common/images/'.$propertyDocument->trace_naksa)}}" target="_blank">View</a>
+                        <a href="{{file_url($propertyDocument->trace_naksa)}}" target="_blank">View</a>
 
                     </div>
 
@@ -115,7 +115,7 @@
                             <i data-url="{{route('user.property.files.destroy',[$propertyDocument->id,'blueprint'])}}" class='remove-db-doc fa fa-times' ></i>
                             <span class='badge badge-secondary'>{{$propertyDocument->blueprint}}</span>
                         </a>
-                        <a href="{{asset('common/images/'.$propertyDocument->blueprint)}}" target="_blank">View</a>
+                        <a href="{{file_url($propertyDocument->blueprint)}}" target="_blank">View</a>
 
                     </div>
 
@@ -147,7 +147,7 @@
                             <span class='badge badge-secondary'>{{$propertyDocument->charkilla}}</span>
                         </a>
 
-                        <a href="{{asset('common/images/'.$propertyDocument->charkilla)}}" target="_blank">View</a>
+                        <a href="{{file_url($propertyDocument->charkilla)}}" target="_blank">View</a>
 
                     </div>
 
@@ -176,7 +176,7 @@
                             <i data-url="{{route('user.property.files.destroy',[$propertyDocument->id,'tax_receipt'])}}" class='remove-db-doc fa fa-times' ></i>
                             <span class='badge badge-secondary'>{{$propertyDocument->tax_receipt}}</span>
                         </a>
-                        <a href="{{asset('common/images/'.$propertyDocument->tax_receipt)}}" target="_blank">View</a>
+                        <a href="{{file_url($propertyDocument->tax_receipt)}}" target="_blank">View</a>
 
                     </div>
 

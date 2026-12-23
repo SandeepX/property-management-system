@@ -12,7 +12,7 @@
 <section style="height: 100%; width: 75%; margin: 0px auto; padding-bottom: 20px;">
     <div style="background-color: #c8e8ff; height: 180px; padding: 20px;   text-align: center;">
         <a href="https://incognito.com">
-            <img src="{{asset('common/images/'.$setting->site_logo)}}" alt="Logo"  style="max-width: 100%; height: auto; margin: 0px auto; display: block;">
+            <img src="{{file_url($setting->site_logo)}}" alt="Logo"  style="max-width: 100%; height: auto; margin: 0px auto; display: block;">
         </a>
         <h1 style="color: #003574; text-align: center; letter-spacing: 2px; font-weight: 600; text-transform: uppercase; margin-bottom: 10px; margin-top: 10px;">
             WELCOME TO {{$setting->site_title}}
@@ -26,7 +26,7 @@
 
         @if($mailData['image'])
             <figure style="margin: 0px; padding: 0px;">
-                <img src="{{asset('common/images/'.$mailData['image'])}}" alt="" style="width: 500px; display: block; margin: 0px auto;">
+                <img src="{{file_url($mailData['image'])}}" alt="" style="width: 500px; display: block; margin: 0px auto;">
             </figure>
         @endif
         <h4 style="color: #fff; font-weight: 500; margin: 0px; margin-top: 10px; text-transform: capitalize; font-size: 17px;">

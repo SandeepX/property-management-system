@@ -18,7 +18,7 @@
                     <tr>
                         <td class="manger-tbl-td">
                             @if($property->featured_image)
-                                <img src="{{asset('common/images/'.$property->featured_image)}}" alt="listing-photo" class="img-fluid">
+                                <img src="{{file_url($property->featured_image)}}" alt="listing-photo" class="img-fluid">
                             @else
                                 <img src="{{asset('common/images/no-photo.png')}}" alt="listing-photo" class="img-fluid">
                             @endif

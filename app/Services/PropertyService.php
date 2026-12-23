@@ -29,7 +29,6 @@ use App\Models\PropertyStatus;
 use App\Models\PropertySubCategory;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 
 class PropertyService
@@ -192,16 +191,7 @@ class PropertyService
                 ImageService::deleteImage($property->featured_image);
             }
 
-            $destination = $this->imagesDirectory();
-            $filename = base64_to_jpeg($data['featured_image'], $destination);
-
-            File::ensureDirectoryExists($destination.'small');
-            File::ensureDirectoryExists($destination.'medium');
-            $raw = $this->decodeBase64($data['featured_image']);
-            file_put_contents($destination.'small/'.$filename, $raw);
-            file_put_contents($destination.'medium/'.$filename, $raw);
-
-            $property->featured_image = $filename;
+            $property->featured_image = ImageService::saveBase64Image($data['featured_image'], true);
         }
 
         // Existing compatibility behaviour: API-created properties are
@@ -232,12 +222,9 @@ class PropertyService
         }
 
         if (! empty($data['gallery_images']) && is_array($data['gallery_images'])) {
-            $destination = $this->imagesDirectory();
-
             foreach ($data['gallery_images'] as $galleryImage) {
-                $filename = base64_to_jpeg($galleryImage, $destination);
                 $gallery = new PropertyGallery;
-                $gallery->image = $filename;
+                $gallery->image = ImageService::saveBase64Image($galleryImage);
                 $property->images()->save($gallery);
             }
         }
@@ -451,7 +438,7 @@ class PropertyService
         $this->fillFloor($floor, $data);
 
         if (! empty($data['floor_image'])) {
-            $floor->floor_image = base64_to_jpeg($data['floor_image'], $this->imagesDirectory());
+            $floor->floor_image = ImageService::saveBase64Image($data['floor_image']);
         }
 
         $property->floors()->save($floor);
@@ -479,7 +466,7 @@ class PropertyService
                 ImageService::deleteImage($floor->floor_image);
             }
 
-            $floor->floor_image = base64_to_jpeg($data['floor_image'], $this->imagesDirectory());
+            $floor->floor_image = ImageService::saveBase64Image($data['floor_image']);
         }
 
         $property->floors()->save($floor);
@@ -542,7 +529,7 @@ class PropertyService
                 ImageService::deleteImage($propertyDocument->{$field});
             }
 
-            $propertyDocument->{$field} = base64_to_jpeg($data[$field], $this->imagesDirectory());
+            $propertyDocument->{$field} = ImageService::saveBase64Image($data[$field]);
         }
 
         $propertyDocument->save();
@@ -1343,20 +1330,5 @@ class PropertyService
         $floor->floor_area_size_postfix = $data['floor_area_size_postfix'];
         $floor->floor_bedrooms = $data['floor_bedrooms'];
         $floor->floor_bathrooms = $data['floor_bathrooms'];
-    }
-
-    protected function imagesDirectory(): string
-    {
-        $directory = public_path('common/images/');
-        File::ensureDirectoryExists($directory);
-
-        return $directory;
-    }
-
-    protected function decodeBase64(string $base64): string
-    {
-        $parts = explode(',', $base64);
-
-        return base64_decode(end($parts));
     }
 }

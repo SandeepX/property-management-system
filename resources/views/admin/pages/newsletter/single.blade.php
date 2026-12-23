@@ -79,7 +79,7 @@
                                 <a href="#" target="_blank">
 
                                     @if($newsLetter->image)
-                                        <img src="{{asset('common/images/'.$newsLetter->image)}}" height="400" width="500">
+                                        <img src="{{file_url($newsLetter->image)}}" height="400" width="500">
                                     @else
                                         <p>No Image</p>
                                     @endif

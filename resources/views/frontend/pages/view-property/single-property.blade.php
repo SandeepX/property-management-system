@@ -1,7 +1,7 @@
 @extends('frontend.layouts.master')
 @section('title',$property->title)
 @section('og-des',\Illuminate\Support\Str::limit(strip_tags($property->description),100))
-@section('og-image',asset('common/images/'.$property->featured_image))
+@section('og-image',file_url($property->featured_image))
 @section('content')
 
     <section class="breadcrumb-section">
@@ -63,11 +63,11 @@
 
                                     @forelse($propertyGallery as $gallery)
                                         <div class="carousel-item {{$loop->first ? 'active' : ''}}">
-                                            <img class="d-block w-100 img-fluid" src="{{asset('common/images/'.$gallery->image)}}" alt="{{$property->title}}">
+                                            <img class="d-block w-100 img-fluid" src="{{file_url($gallery->image)}}" alt="{{$property->title}}">
                                         </div>
                                     @empty
                                         <div class="carousel-item active">
-                                            <img class="d-block w-100 img-fluid" src="{{asset('common/images/'.$property->featured_image)}}" alt="{{$property->title}}">
+                                            <img class="d-block w-100 img-fluid" src="{{file_url($property->featured_image)}}" alt="{{$property->title}}">
                                         </div>
                                     @endforelse
 
@@ -76,7 +76,7 @@
 
                                     @forelse($propertyGallery as $gallery)
                                         <li data-target="#carouselExampleIndicators" data-slide-to="{{$loop->index}}" class="{{$loop->first ? 'active' : ''}}">
-                                            <img src="{{asset('common/images/'.$gallery->image)}}" alt="">
+                                            <img src="{{file_url($gallery->image)}}" alt="">
                                         </li>
                                     @empty
 
@@ -165,7 +165,7 @@
 
                                                 @if($floor->floor_image)
                                                     <figure>
-                                                        <img src="{{asset('common/images/'.$floor->floor_image)}}" alt="floor-plans" class="img-fluid">
+                                                        <img src="{{file_url($floor->floor_image)}}" alt="floor-plans" class="img-fluid">
                                                     </figure>
                                                 @endif
                                             </div>
@@ -395,7 +395,7 @@
                                 <div class="property-photo">
 
                                     @if($property->featured_image)
-                                        <img class="img-fluid" src="{{asset('common/images/medium/'.$property->featured_image)}}" alt="{{$property->title}}">
+                                        <img class="img-fluid" src="{{file_url('medium/'.$property->featured_image)}}" alt="{{$property->title}}">
                                     @else
                                         <img class="img-fluid" src="{{asset('common/images/no-photo.png')}}" alt="{{$property->title}}">
                                     @endif
@@ -413,13 +413,13 @@
 
                                         <div class="property-magnify-gallery">
                                             @if($property->featured_image)
-                                                <a href="{{asset('common/images/'.$property->featured_image)}}" class="overlay-link">
+                                                <a href="{{file_url($property->featured_image)}}" class="overlay-link">
                                                     <i class="far fa-images"></i>
                                                 </a>
                                             @endif
 
                                             @foreach($property->images as $image)
-                                                <a href="{{asset('common/images/'.$image->image)}}" class="hidden"></a>
+                                                <a href="{{file_url($image->image)}}" class="hidden"></a>
                                             @endforeach
 
                                         </div>

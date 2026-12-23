@@ -98,7 +98,7 @@
                                         <td>
                                             <div class="d-flex align-items-center">
                                                 @if ($property->featured_image)
-                                                    <img class="dashboard-property-thumb mr-3" src="{{ asset('common/images/medium/'.$property->featured_image) }}" alt="{{ $property->title }}">
+                                                    <img class="dashboard-property-thumb mr-3" src="{{ file_url('medium/'.$property->featured_image) }}" alt="{{ $property->title }}">
                                                 @else
                                                     <img class="dashboard-property-thumb mr-3" src="{{ asset('common/images/no-photo.png') }}" alt="{{ $property->title }}">
                                                 @endif
@@ -337,7 +337,7 @@
                                     <tr>
                                         <td>
                                             <div class="d-flex align-items-center">
-                                                <img class="dashboard-user-avatar mr-2" src="{{ asset('common/images/'.($user->user_image ?: 'default-user.png')) }}" alt="{{ $user->name }}">
+                                                <img class="dashboard-user-avatar mr-2" src="{{ file_url($user->user_image, 'common/images/default-user.png') }}" alt="{{ $user->name }}">
                                                 <div>
                                                     <a class="font-weight-500" href="{{ route('users.edit', $user->id) }}">{{ $user->name }}</a>
                                                     <div class="f-12 text-muted">{{ $user->email }}</div>
