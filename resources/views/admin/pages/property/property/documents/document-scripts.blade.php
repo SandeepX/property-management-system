@@ -1,15 +1,12 @@
-{{--validation scripts--}}
 <script>
 
     $(document).ready(function () {
 
-        $('#document_form').validate({ // initialize the plugin
+        $('#document_form').validate({ 
             rules: {
                 document:{
                     required: true,
-                   /* accept:'doc/docx/odt/pdf/rtf/txt/7z/rar/z/zip',
 
-                    extension: "doc,docx,odt,pdf,rtf,txt,7z,rar,z,zip",*/
                 },
 
             },
@@ -31,4 +28,3 @@
     });
 </script>
 
-{{-- Document preview and delete are handled by Alpine in resources/js/app-ui.js. --}}

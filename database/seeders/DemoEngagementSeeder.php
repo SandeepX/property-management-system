@@ -11,10 +11,6 @@ class DemoEngagementSeeder extends Seeder
 {
     use SeedsDemoData;
 
-    /**
-     * Seed demo contact messages, subscribers, favourites, property requests,
-     * and manager requests.
-     */
     public function run(): void
     {
         $this->seedContactMessages();

@@ -9,5 +9,4 @@ class PrivacyPolicy extends Model
 {
     use HasActiveStatus;
 
-    //
 }

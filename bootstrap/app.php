@@ -17,8 +17,6 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
         then: function () {
-            // Web routes keep their original "App\Http\Controllers" namespace
-            // resolution (routes reference controllers as "Admin\...", etc.).
             Route::middleware('web')
                 ->namespace('App\\Http\\Controllers')
                 ->group(base_path('routes/web.php'));

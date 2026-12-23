@@ -1,5 +1,4 @@
 
-{{--script for data tables--}}
 <script src="https://cdn.datatables.net/buttons/1.5.6/js/dataTables.buttons.min.js"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
@@ -11,7 +10,6 @@
 
 <script src="https://cdn.datatables.net/select/1.3.0/js/dataTables.select.min.js"></script>
 
-<!--data table to excel-->
 <script>
     $(document).ready(function() {
         $('#data-table1').DataTable( {

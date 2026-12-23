@@ -6,14 +6,8 @@ use Illuminate\Database\Migrations\Migration;
 
 class CreateCategorySubcategoryTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
     public function up()
     {
-        //table category,subcategory for the property
         Schema::create('category_subcategory', function (Blueprint $table) {
 
             $table->unsignedBigInteger('category_id');
@@ -30,11 +24,6 @@ class CreateCategorySubcategoryTable extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
     public function down()
     {
         Schema::dropIfExists('category_subcategory');

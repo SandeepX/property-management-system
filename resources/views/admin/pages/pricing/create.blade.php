@@ -3,67 +3,48 @@
 @section('title','Add Pricing Plan')
 
 @section('content')
-    <!-- Site Content -->
     <div class="dt-content">
 
-        <!-- Grid breadcrumbs -->
         <div class="row dt-masonry">
 
-            <!-- Grid Item -->
             <div class="col-md-12 dt-masonry__item">
 
-                <!-- Breadcrumbs -->
 
                 <ol class="mb-0 breadcrumb">
                     <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Dashboard</a></li>
                     <li class="active breadcrumb-item"><a href="{{route('pricing.index')}}">Pricing Plans</a> </li>
                     <li class="active breadcrumb-item"><a href="{{route('pricing.create')}}">Create</a> </li>
                 </ol>
-                <!-- /breadcrumbs -->
 
             </div>
-            <!-- /grid item -->
 
         </div>
-        <!-- /grid breadcrumbs -->
 
-        <!-- Page Header -->
         <div class="dt-page__header">
             <h1 class="dt-page__title"></h1>
         </div>
-        <!-- /page header -->
 
     @include('partials.messages')
 
-    <!-- Grid -->
         <div class="row dt-masonry">
 
-            <!-- Grid Item ,form-->
             <div class="col-md-12 dt-masonry__item ">
-                <!-- Card -->
                 <div class="dt-card">
 
-                    <!-- Card Header -->
                     <div class="dt-card__header">
 
-                        <!-- Card Heading -->
                         <div class="dt-card__heading">
                             <h3 class="dt-card__title">Add Pricing Plan</h3>
                         </div>
-                        <!-- /card heading -->
 
                     </div>
-                    <!-- /card header -->
 
-                    <!-- Card Body -->
                     <div class="dt-card__body">
 
-                        <!-- Form -->
                         <form id="form" method="post" action="{{route('pricing.store')}}" >
 
                         {{ csrf_field()}}
 
-                        <!-- Form Group -->
                             <div class="form-group">
                                 <label for="plan_name">Plan Name</label>
                                 <input type="text" class="form-control" id="plan_name" name="plan_name" value="{{ old('plan_name') }}"
@@ -71,7 +52,6 @@
                                        placeholder="Enter Plan Name">
                                 <span class="text-danger">{{ $errors->first('plan_name') }}</span>
                             </div>
-                            <!-- /form group -->
 
                             <div class="row">
                                 <div class="col-xl-6">
@@ -129,25 +109,20 @@
                                 </div>
                             </div>
 
-                            <!-- /form group -->
                             <div class="form-group">
 
-                                <!-- Checkbox -->
                                 <div class="custom-control custom-checkbox mb-3">
                                     <input type="checkbox" name="isFeatured"  id="isFeatured"
                                            class="custom-control-input" {{old('isFeatured')  ? 'checked' : ''}}>
                                     <label class="custom-control-label" for="isFeatured">Featured</label>
                                 </div>
-                                <!-- /checkbox -->
 
-                                <!-- Checkbox -->
                                 <div class="custom-control custom-checkbox mb-3">
                                     <input type="checkbox" id="customcheckboxInline5"
                                            name="status"
                                            class="custom-control-input"  {{old('status') ? 'checked' : ''}}>
                                     <label class="custom-control-label" for="customcheckboxInline5">Active</label>
                                 </div>
-                                <!-- /checkbox -->
 
                             </div>
 
@@ -155,10 +130,8 @@
 
 
                         </form>
-                        <!-- /form -->
 
                     </div>
-                    <!-- /card body -->
                 </div>
             </div>
 

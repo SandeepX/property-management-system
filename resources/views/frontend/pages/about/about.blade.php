@@ -143,13 +143,9 @@
 
 
 
-    <!--section-subscribe-->
     @include('frontend.pages.home.sections.section-subscribe')
-    <!--/section-subscribe-->
 
 
-    <!--section-7-->
     @include('frontend.pages.home.sections.section-clients')
-    <!--/section-7-->
 
 @endsection

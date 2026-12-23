@@ -10,7 +10,6 @@ use App\Http\Controllers\Controller;
 
 class ProvinceDistrictController extends Controller
 {
-    //from ajax register form
 
     public function getProvinceDistricts($provinceId){
 

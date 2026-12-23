@@ -6,11 +6,6 @@ use Illuminate\Database\Migrations\Migration;
 
 class CreateMunicipalsTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
     public function up()
     {
         Schema::create('municipals', function (Blueprint $table) {
@@ -24,11 +19,6 @@ class CreateMunicipalsTable extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
     public function down()
     {
         Schema::dropIfExists('municipals');

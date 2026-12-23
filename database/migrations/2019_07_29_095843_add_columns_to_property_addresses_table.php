@@ -6,11 +6,6 @@ use Illuminate\Database\Migrations\Migration;
 
 class AddColumnsToPropertyAddressesTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
     public function up()
     {
         Schema::table('property_addresses', function (Blueprint $table) {
@@ -27,15 +22,9 @@ class AddColumnsToPropertyAddressesTable extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
     public function down()
     {
         Schema::table('property_addresses', function (Blueprint $table) {
-            //
             $table->dropColumn([
                 'province_id',
                 'district_id',

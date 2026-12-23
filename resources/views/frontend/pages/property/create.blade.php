@@ -33,7 +33,6 @@
                                 <div class="col-lg-9 p-l-0">
 
                                 @include('partials.messages')
-                                <!-- Form -->
                                     <form id="property_form" method="post" action="{{route('user.property.store')}}"
                                           enctype="multipart/form-data">
 
@@ -164,24 +163,7 @@
                                                         </div>
                                                     </div>
 
-                                                    {{--<div class="col-lg-6 col-md-6 col-sm-12">
-                                                        <div class="form-group">
-                                                            <label for="lot_size">Lot Size (Only digits)</label>
-                                                            <input type="number" min="1" class="form-control" id="lot_size" name="lot_size" value="{{old('lot_size')}}"
-                                                                   placeholder="Enter lot size">
-                                                            <small  class="form-text">
-                                                                Example Value: 3000
-                                                            </small>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-lg-6 col-md-6 col-sm-12">
-                                                        <div class="form-group">
-                                                            <label for="lot_size_postfix">Lot Size Postfix</label>
 
-                                                            <input id="lot_size_postfix" type="text" value="{{old('lot_size_postfix')}}" class="form-control" name="lot_size_postfix"
-                                                                   placeholder="Example: sq ft">
-                                                        </div>
-                                                    </div>--}}
 
                                                     <div class="col-lg-6 col-md-6 col-sm-12 land_hide">
                                                         <div class="form-group">
@@ -284,7 +266,6 @@
 
                                                         @foreach($propertyFeatures as $propertyFeature)
 
-                                                            <!-- Checkbox -->
                                                                 <div class="col-lg-3 col-md-6 col-sm-6 land_hide">
                                                                     <div class="custom-control custom-checkbox feature-label">
                                                                         <input type="checkbox" class="custom-control-input"
@@ -297,7 +278,6 @@
                                                                                for="{{$propertyFeature->title}}">{{$propertyFeature->title}}</label>
                                                                     </div>
                                                                 </div>
-                                                                <!-- /checkbox -->
                                                             @endforeach
 
                                                     @endif
@@ -341,20 +321,8 @@
                                                         </div>
                                                     </div>
 
-                                                    {{--<div class="col-lg-6">
-                                                        <div class="form-group">
-                                                            <label for="garage_num">Status</label>
-                                                            <div class="custom-control custom-checkbox feature-label">
-                                                                <input type="checkbox" id="status" name="status" class="custom-control-input" {{old('status') ? 'checked' : ''}}>
-                                                                <label class="custom-control-label" for="status">Active</label>
-                                                            </div>
-                                                        </div>
-                                                    </div>--}}
 
                                                     <div class="col-lg-12">
-                                                        {{-- <a href="#user-location-id" class="btn post-prop-btn" data-toggle="pill" href="#user-location-id" role="tab">
-                                                             NEXT
-                                                         </a>--}}
                                                         <button class="btn post-prop-btn btn-back-next"
                                                                 data-btn-type="next" href="#user-more-info-id">Next
                                                         </button>
@@ -373,7 +341,6 @@
                                                  aria-labelledby="user-location-info">
                                                 <div class="dashboard-map">
                                                     <div class="row">
-                                                        <!-- <div class="col-lg-12"><h6>Locations</h6></div> -->
                                                         <div class="col-lg-12">
                                                             <div class="google-map-div">
                                                                 <input id="pac-input"

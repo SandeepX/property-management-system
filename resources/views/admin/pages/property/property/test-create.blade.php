@@ -3,49 +3,36 @@
 @section('title','Add Property')
 
 @section('content')
-    <!-- Site Content -->
     <div class="dt-content">
 
 
-        <!-- Grid breadcrumbs -->
         <div class="row dt-masonry">
 
-            <!-- Grid Item -->
             <div class="col-md-12 dt-masonry__item">
 
-                <!-- Breadcrumbs -->
 
                 <ol class="mb-0 breadcrumb">
                     <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Dashboard</a></li>
                     <li class="breadcrumb-item"><a href="javascript:void(0)">Property</a></li>
                     <li class="active breadcrumb-item">Create</li>
                 </ol>
-                <!-- /breadcrumbs -->
 
             </div>
-            <!-- /grid item -->
 
         </div>
-        <!-- /grid breadcrumbs -->
 
-        <!-- Page Header -->
         <div class="dt-page__header">
             <h1 class="dt-page__title"></h1>
         </div>
-        <!-- /page header -->
 
     @include('partials.messages')
 
-    <!-- Grid -->
         <div class="row dt-masonry">
 
-            <!-- Grid Item -->
             <div class="col-md-12 dt-masonry__item">
 
-                    <!-- Card Body -->
                     <div class="tabs-container">
 
-                        <!-- Tab Navigation -->
                         <ul class="nav nav-tabs" role="tablist">
                             <li class="nav-item">
                                 <a class="nav-link active" data-toggle="tab" href="#home" role="tab" aria-controls="home" aria-selected="true">Home</a>
@@ -54,22 +41,16 @@
                                 <a class="nav-link" data-toggle="tab" href="#profile" role="tab" aria-controls="profile" aria-selected="true">Profile</a>
                             </li>
                         </ul>
-                        <!-- /tab navigation -->
 
-                        <!-- Tab Content -->
                         <div class="tab-content">
 
-                            <!-- Tab Pane -->
                             <div id="home" class="tab-pane active">
                                 <div class="card-body">
                                     <div class="">
 
 
-                                        <!-- Card Body -->
                                         <div class="tabs-container tabs-vertical">
 
-                                            <!-- Tab Navigation -->
-                                            <!-- Tab Navigation -->
                                             <ul class="nav nav-tabs flex-column" role="tablist">
                                                 <li class="nav-item">
                                                     <a class="nav-link active" data-toggle="tab" href="#tab-pane-1" role="tab"
@@ -87,29 +68,23 @@
                                                     </a>
                                                 </li>
                                             </ul>
-                                            <!-- /tab navigation -->
 
-                                            <!-- Form -->
                                             <form id="form" method="post" action="{{route('property.store')}}" enctype="multipart/form-data">
 
                                             {{ csrf_field()}}
 
-                                            <!-- Tab Content -->
                                                 <div class="tab-content">
 
-                                                    <!-- Tab Pane basic info-->
                                                     <div id="tab-pane-1" class="tab-pane active">
                                                         <div class="card-body">
 
 
-                                                            <!-- Form Group -->
                                                             <div class="form-group">
                                                                 <label for="title">Title</label>
                                                                 <input type="text" class="form-control" id="title" name="title" value="{{ old('title') }}"
                                                                        placeholder="Enter Property Title">
                                                                 <span class="text-danger">{{ $errors->first('title') }}</span>
                                                             </div>
-                                                            <!-- /form group -->
 
                                                             <div class="row">
                                                                 <div class="col-xl-6">
@@ -156,12 +131,10 @@
 
 
 
-                                                            <!-- Form Group -->
                                                             <div class="form-group">
                                                                 <label for="description">Description</label>
                                                                 <textarea class="form-control" id="summernote" rows="3" name="description" placeholder="Short Description">{{ old('description') }}</textarea>
                                                             </div>
-                                                            <!-- /form group -->
 
                                                             <div class="row">
                                                                 <div class="col-xl-6">
@@ -289,7 +262,6 @@
                                                             <div class="row">
 
                                                                 <div class="col-xl-6">
-                                                                    <!-- Input Group -->
                                                                     <div class="input-group mb-3">
                                                                         <div class="input-group-prepend">
                                                                             <span class="input-group-text">Upload</span>
@@ -305,14 +277,12 @@
                                                                     <div class="form-group">
                                                                         <label for="garage_num">Mark this property as featured?</label>
 
-                                                                        <!-- Checkbox -->
                                                                         <div class="custom-control custom-checkbox mb-3">
                                                                             <input type="checkbox" id="customcheckboxInline5"
                                                                                    name="isFeatured"
                                                                                    class="custom-control-input"  {{old('isFeatured') ? 'checked' : ''}}>
                                                                             <label class="custom-control-label" for="customcheckboxInline5">Featured</label>
                                                                         </div>
-                                                                        <!-- /checkbox -->
                                                                     </div>
 
 
@@ -330,7 +300,6 @@
 
                                                                 @foreach($propertyFeatures as $propertyFeature)
 
-                                                                    <!-- Checkbox -->
                                                                         <div class="custom-control custom-checkbox custom-control-inline">
                                                                             <input type="checkbox"
                                                                                    name="property_features[]" id="{{$propertyFeature->title}}" value="{{$propertyFeature->id}}"
@@ -339,13 +308,11 @@
                                                                             >
                                                                             <label class="custom-control-label"  for="{{$propertyFeature->title}}">{{$propertyFeature->title}}</label>
                                                                         </div>
-                                                                        <!-- /checkbox -->
                                                                     @endforeach
 
 
                                                                 </div>
 
-                                                                <!-- Form Group -->
                                                             @endif
 
                                                             <div class="form-group">
@@ -381,61 +348,50 @@
                                                                 </div>
                                                             </div>
 
-                                                            <!-- /form group -->
 
                                                             <div class="form-group">
                                                                 <label for="garage_num">Status</label>
 
-                                                                <!-- Checkbox -->
                                                                 <div class="custom-control custom-checkbox mb-3">
                                                                     <input type="checkbox" id="status"
                                                                            name="status"
                                                                            class="custom-control-input"  {{old('status') ? 'checked' : ''}}>
                                                                     <label class="custom-control-label" for="status">Active</label>
                                                                 </div>
-                                                                <!-- /checkbox -->
                                                             </div>
 
                                                             <button class="btn btn-primary btn-back-next" data-btn-type="next" data-toggle="tab" href="#tab-pane-2">Next</button>
 
                                                         </div>
                                                     </div>
-                                                    <!-- /tab pane-->
 
-                                                    <!-- Tab Pane map-->
                                                     <div id="tab-pane-2" class="tab-pane">
                                                         <div class="map_tab">
                                                             <div id="map"></div>
 
                                                             <div class="card-body">
 
-                                                                <!-- Form Group -->
                                                                 <div class="form-group">
                                                                     <label for="name">Address</label>
 
                                                                     <input id="pac-input" name="address" value="{{old('address')}}" class="form-control controls" type="text" placeholder="Enter Address">
 
                                                                 </div>
-                                                                <!-- /form group -->
 
                                                                 <div class="row">
                                                                     <div class="col-xl-6">
-                                                                        <!-- Form Group -->
                                                                         <div class="form-group">
                                                                             <label for="name">Latitude</label>
                                                                             <input type="text" class="form-control lat-long" id="latitude" name="latitude" value="{{ old('latitude') }}"
                                                                                    placeholder="Enter Latitude">
                                                                         </div>
-                                                                        <!-- /form group -->
                                                                     </div>
                                                                     <div class="col-xl-6">
-                                                                        <!-- Form Group -->
                                                                         <div class="form-group">
                                                                             <label for="name">Longitude</label>
                                                                             <input type="text" class="form-control lat-long" id="longitude" name="longitude" value="{{ old('longitude') }}"
                                                                                    placeholder="Enter Longitude">
                                                                         </div>
-                                                                        <!-- /form group -->
                                                                     </div>
                                                                 </div>
 
@@ -447,9 +403,7 @@
                                                         </div>
 
                                                     </div>
-                                                    <!-- /tab pane-->
 
-                                                    <!-- Tab Pane gallery-->
                                                     <div id="tab-pane-3" class="tab-pane">
                                                         <div class="card-body">
 
@@ -470,25 +424,20 @@
 
                                                         </div>
                                                     </div>
-                                                    <!-- /tab pane-->
 
 
 
 
                                                 </div>
-                                                <!-- /tab content -->
 
                                             </form>
 
                                         </div>
-                                        <!-- /card body -->
 
                                     </div>
                                 </div>
                             </div>
-                            <!-- /tab pane-->
 
-                            <!-- Tab Pane -->
                             <div id="profile" class="tab-pane">
                                 <div class="card-body">
                                     <p class="card-text">
@@ -507,17 +456,13 @@
                                     </p>
                                 </div>
                             </div>
-                            <!-- /tab pane-->
 
                         </div>
-                        <!-- /tab content -->
 
                     </div>
-                    <!-- /card body -->
 
 
             </div>
-            <!-- /grid item -->
 
         </div>
     </div>

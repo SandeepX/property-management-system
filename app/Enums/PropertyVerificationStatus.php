@@ -2,9 +2,6 @@
 
 namespace App\Enums;
 
-/**
- * Verification lifecycle of a property listing.
- */
 enum PropertyVerificationStatus: string
 {
     case Verified = 'verified';
@@ -29,17 +26,11 @@ enum PropertyVerificationStatus: string
         };
     }
 
-    /**
-     * @return array<int, string>
-     */
     public static function values(): array
     {
         return array_map(fn (self $case) => $case->value, self::cases());
     }
 
-    /**
-     * @return array<string, string>
-     */
     public static function options(): array
     {
         $options = [];

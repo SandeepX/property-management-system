@@ -53,7 +53,6 @@ test('subscriber lifecycle', function () {
     $this->assertFalse((bool) $subscriber->status);
     $this->assertNotNull($subscriber->token);
 
-    // An inactive previous subscriber is replaced with a fresh record.
     $oldToken = $subscriber->token;
     $this->assertSame('subscribed', $service->subscribe('reader@example.test'));
     $subscriber = Subscriber::where('email', 'reader@example.test')->firstOrFail();

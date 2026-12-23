@@ -1,16 +1,12 @@
 <aside id="main-sidebar" class="dt-sidebar">
     <div class="dt-sidebar__container">
 
-        <!-- Sidebar Navigation -->
         <ul class="dt-side-nav">
 
-            <!-- Menu Header -->
             <li class="dt-side-nav__item dt-side-nav__header">
                 <span class="dt-side-nav__text">main</span>
             </li>
-            <!-- /menu header -->
 
-            <!-- Menu Item -->
             <li class="dt-side-nav__item {{Request::is('admin')? "open" : ""}}">
                 <a href="/admin" class="dt-side-nav__link dt-side-nav__arrow" title="Dashboard">
                     <i class="icon icon-dashboard icon-fw icon-lg"></i>
@@ -31,7 +27,6 @@
                     <span class="dt-side-nav__text">Users</span>
                 </a>
 
-                <!-- Sub-menu -->
                 <ul class="dt-side-nav__sub-menu">
                     <li class="dt-side-nav__item">
                         <a href="{{route('users.create')}}" class="dt-side-nav__link" >
@@ -58,7 +53,6 @@
 
 
                 </ul>
-                <!-- /sub-menu -->
 
             </li>
 
@@ -69,28 +63,21 @@
                 </a>
             </li>
 
-            <!-- /menu item -->
 
         </ul>
-        <!-- /sidebar navigation -->
 
-        <!-- Sidebar-property Navigation -->
         <ul class="dt-side-nav">
 
-            <!-- Menu Header -->
             <li class="dt-side-nav__item dt-side-nav__header">
                 <span class="dt-side-nav__text">Property</span>
             </li>
-            <!-- /menu header -->
 
-            <!-- Menu Item -->
             <li class="dt-side-nav__item {{Request::is('admin/manage/property*')? "open" : ""}}" >
                 <a href="javascript:void(0)" class=" dt-side-nav__link dt-side-nav__arrow">
                     <i class="icon icon-widgets icon-fw icon-lg"></i>
                     <span class="dt-side-nav__text">Property</span>
                 </a>
 
-                <!-- Sub-menu -->
                 <ul class="dt-side-nav__sub-menu">
                     <li class="dt-side-nav__item">
                         <a href="{{route('property.create')}}" class="dt-side-nav__link" >
@@ -127,7 +114,6 @@
                         </a>
                     </li>
                 </ul>
-                <!-- /sub-menu -->
 
             </li>
             <li class="dt-side-nav__item {{Request::is('admin/property/features*')? "open" : ""}}" >
@@ -136,7 +122,6 @@
                     <span class="dt-side-nav__text">Property Feature</span>
                 </a>
 
-                <!-- Sub-menu -->
                 <ul class="dt-side-nav__sub-menu">
                     <li class="dt-side-nav__item">
                         <a href="{{route('features.create')}}" class="dt-side-nav__link" >
@@ -153,7 +138,6 @@
                         </a>
                     </li>
                 </ul>
-                <!-- /sub-menu -->
 
             </li>
 
@@ -163,7 +147,6 @@
                     <span class="dt-side-nav__text">Property Type</span>
                 </a>
 
-                <!-- Sub-menu -->
                 <ul class="dt-side-nav__sub-menu">
                     <li class="dt-side-nav__item">
                         <a href="{{route('categories.index')}}" class="dt-side-nav__link" >
@@ -180,7 +163,6 @@
                         </a>
                     </li>
                 </ul>
-                <!-- /sub-menu -->
 
             </li>
 
@@ -197,7 +179,6 @@
                     <span class="dt-side-nav__text">Requests</span>
                 </a>
 
-                <!-- Sub-menu -->
                 <ul class="dt-side-nav__sub-menu">
 
                     <li class="dt-side-nav__item">
@@ -224,25 +205,19 @@
 
 
                 </ul>
-                <!-- /sub-menu -->
 
             </li>
 
 
-            <!-- /menu item -->
 
 
         </ul>
-        <!-- /sidebar-property navigation -->
 
-        <!-- Sidebar-pages Navigation -->
         <ul class="dt-side-nav">
 
-            <!-- Menu Header -->
             <li class="dt-side-nav__item dt-side-nav__header">
                 <span class="dt-side-nav__text">Pages</span>
             </li>
-            <!-- /menu header -->
 
             <li class="dt-side-nav__item {{Request::is('admin/about-us')? "open" : ""}}">
                 <a href="{{route('admin.editAbout')}}" class="dt-side-nav__link" >
@@ -252,19 +227,14 @@
             </li>
 
 
-            <!-- /menu item -->
 
         </ul>
-        <!-- /sidebar-pages navigation -->
 
-        <!-- Sidebar-site Navigation -->
         <ul class="dt-side-nav">
 
-            <!-- Menu Header -->
             <li class="dt-side-nav__item dt-side-nav__header">
                 <span class="dt-side-nav__text">Site</span>
             </li>
-            <!-- /menu header -->
 
             <li class="dt-side-nav__item {{Request::is('admin/team*')? "open" : ""}}" >
                 <a href="javascript:void(0)" class=" dt-side-nav__link dt-side-nav__arrow">
@@ -272,7 +242,6 @@
                     <span class="dt-side-nav__text">Team</span>
                 </a>
 
-                <!-- Sub-menu -->
                 <ul class="dt-side-nav__sub-menu">
                     <li class="dt-side-nav__item">
                         <a href="{{route('designations.index')}}" class="dt-side-nav__link" >
@@ -289,7 +258,6 @@
                         </a>
                     </li>
                 </ul>
-                <!-- /sub-menu -->
 
             </li>
 
@@ -299,7 +267,6 @@
                     <span class="dt-side-nav__text">Blogs</span>
                 </a>
 
-                <!-- Sub-menu -->
                 <ul class="dt-side-nav__sub-menu">
 
                     <li class="dt-side-nav__item">
@@ -324,7 +291,6 @@
                         </a>
                     </li>
                 </ul>
-                <!-- /sub-menu -->
 
             </li>
 
@@ -379,10 +345,8 @@
                 </a>
             </li>
 
-            <!-- /menu item -->
 
         </ul>
-        <!-- /sidebar-site navigation -->
 
     </div>
 </aside>

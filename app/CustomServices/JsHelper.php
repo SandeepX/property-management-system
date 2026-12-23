@@ -1,10 +1,4 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: Sandeep Pant
- * Date: 7/10/2019
- * Time: 4:00 PM
- */
 
 namespace App\CustomServices;
 

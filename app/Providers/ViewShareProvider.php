@@ -13,26 +13,12 @@ use Illuminate\Support\ServiceProvider;
 
 class ViewShareProvider extends ServiceProvider
 {
-    /**
-     * Cached data shared with every view for the current request.
-     */
     private ?array $shared = null;
 
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
-        //
     }
 
-    /**
-     * Bootstrap any application services.
-     *
-     * The lookups are performed lazily inside view composers so console
-     * commands (migrate, queue:work, route:list, ...) never touch the
-     * database while booting the application.
-     */
     public function boot(): void
     {
         View::composer('*', function ($view) {
@@ -69,9 +55,6 @@ class ViewShareProvider extends ServiceProvider
         });
     }
 
-    /**
-     * Data historically shared with every Blade view.
-     */
     private function sharedData(): array
     {
         if ($this->shared !== null) {
@@ -86,7 +69,6 @@ class ViewShareProvider extends ServiceProvider
                 'municipals' => Municipal::get(),
             ];
         } catch (\Throwable $e) {
-            // The database may not be migrated yet (e.g. during install).
             $this->shared = [
                 'setting' => null,
                 'sponsers' => collect(),

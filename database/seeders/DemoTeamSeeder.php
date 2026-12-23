@@ -10,9 +10,6 @@ class DemoTeamSeeder extends Seeder
 {
     use SeedsDemoData;
 
-    /**
-     * Seed demo team designations and board / technical team members.
-     */
     public function run(): void
     {
         $designations = [

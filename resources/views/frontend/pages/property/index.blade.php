@@ -71,15 +71,6 @@
                                         <td class="expire-date" title="Added Date">{{date('M j ,Y',strtotime($property->created_at))}}</td>
                                         <td class="action">
                                             <a class="btn btn-request-prop-edit" href="{{route('user.property.edit',$property->slug)}}"><i class="far fa-edit"></i></a>
-                                           {{-- <form class="inline-block" action="{{route('user.property.delete',$property->slug)}}"
-                                            method="POST">
-                                            <input type="hidden" name="_method" value="DELETE">
-                                            <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                                            <button class="btn btn-request-prop-danger" type="submit"
-                                            onclick="return confirm('Are you sure you want to delete the Manager?');">
-                                            <i class="far fa-trash-alt"></i>
-                                            </button>
-                                            </form>--}}
 
                                             <a href="{{route('fe.user.property.requests',$property->slug)}}" class="btn btn-primary">
                                                 Enquiries

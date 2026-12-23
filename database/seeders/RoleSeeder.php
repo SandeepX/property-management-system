@@ -8,11 +8,6 @@ use Spatie\Permission\PermissionRegistrar;
 
 class RoleSeeder extends Seeder
 {
-    /**
-     * Seed the canonical application roles. Ordering mirrors the legacy ids
-     * (1 Manager, 2 Blogger, 3 User, 4 Super Admin) while the application code
-     * itself always refers to roles by name.
-     */
     public function run(): void
     {
         app(PermissionRegistrar::class)->forgetCachedPermissions();

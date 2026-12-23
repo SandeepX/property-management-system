@@ -31,9 +31,6 @@ class NewsletterService
         return $letter;
     }
 
-    /**
-     * @return bool False when the newsletter was already published.
-     */
     public function publish(NewsLetter $letter): bool
     {
         if ($letter->isPublished == PublishStatus::Published->value) {

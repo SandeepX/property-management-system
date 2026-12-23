@@ -3,16 +3,12 @@
 @section('title',$title.' Properties')
 
 @section('content')
-    <!-- Site Content -->
     <div class="dt-content">
 
-        <!-- Grid breadcrumbs -->
         <div class="row dt-masonry">
 
-            <!-- Grid Item -->
             <div class="col-md-12 dt-masonry__item">
 
-                <!-- Breadcrumbs -->
 
                 <ol class="mb-0 breadcrumb">
                     <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Dashboard</a></li>
@@ -24,35 +20,25 @@
                         @endif
                     </li>
                 </ol>
-                <!-- /breadcrumbs -->
 
             </div>
-            <!-- /grid item -->
 
         </div>
-        <!-- /grid breadcrumbs -->
 
 
-        <!-- Page Header -->
         <div class="dt-page__header mt-3">
             <h1 class="dt-page__title">All {{$title}} Properties </h1>
         </div>
-        <!-- /page header -->
 
     @include('partials.messages')
 
-    <!-- Grid -->
         <div class="row">
 
-            <!-- Grid Item ,table-->
             <div class="col-xl-12">
-                <!-- Card -->
                 <div class="dt-card">
 
-                    <!-- Card Body -->
                     <div class="dt-card__body">
 
-                        <!-- Tables -->
                         <div class="table-responsive">
 
                             <table id="data-table" class="table table-striped table-bordered table-hover">
@@ -120,26 +106,20 @@
                             </table>
 
                         </div>
-                        <!-- /tables -->
 
                     </div>
-                    <!-- /card body -->
 
                 </div>
-                <!-- /card -->
             </div>
-            <!-- /grid item -->
         </div>
     </div>
 @endsection
 
 @push('scripts')
 
-    <!--for data table-->
     <script src="{{asset('backend/node_modules/datatables.net/js/jquery.dataTables.js')}}"></script>
     <script src="{{asset('backend/assets/js/custom/data-table.js')}}"></script>
 
-    <!-- Sweet Alert -->
     <script src="{{asset('backend/node_modules/sweetalert2/dist/sweetalert2.js')}}"></script>
     <script>
         $(document).ready(function () {
@@ -165,14 +145,8 @@
                     reverseButtons: true
                 }).then((result) => {
                     if (result.value) {
-                        /* swalWithBootstrapButtons(
-                             'Deleted!',
-                             'Your file has been deleted.',
-                             'success'
-                         ),*/
                         $(".confirm_delete"+dataId).off("submit").submit();
                     } else if (
-                        // Read more about handling dismissals
                         result.dismiss === swal.DismissReason.cancel
                     ) {
                         swalWithBootstrapButtons(

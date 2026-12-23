@@ -6,11 +6,6 @@ use Illuminate\Database\Migrations\Migration;
 
 class CreateNewsLettersTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
     public function up()
     {
         Schema::create('news_letters', function (Blueprint $table) {
@@ -23,11 +18,6 @@ class CreateNewsLettersTable extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
     public function down()
     {
         Schema::dropIfExists('news_letters');

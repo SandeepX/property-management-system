@@ -6,15 +6,9 @@ use Illuminate\Database\Migrations\Migration;
 
 class ChangeColumnsOfPropertyDocumentsTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
     public function up()
     {
         Schema::table('property_documents', function (Blueprint $table) {
-            //
             $table->text('lal_purja')->after('property_id')->nullable();
             $table->text('ghar_naksa')->after('lal_purja')->nullable();
             $table->text('trace_naksa')->after('ghar_naksa')->nullable();
@@ -29,15 +23,9 @@ class ChangeColumnsOfPropertyDocumentsTable extends Migration
 
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
     public function down()
     {
         Schema::table('property_documents', function (Blueprint $table) {
-            //
             $table->dropColumn([
                 'lal_purja',
                 'ghar_naksa',

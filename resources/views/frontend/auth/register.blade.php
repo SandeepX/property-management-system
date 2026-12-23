@@ -58,9 +58,6 @@
                                                 <select name="district" id="district" class="custom-select d-block w-100" required>
                                                     <option value="" selected disabled>Choose...</option>
 
-                                                    {{--@foreach($districts as $district)
-                                                        <option data-url="{{route('district.municipals',$district->id)}}" value="{{$district->id}}">{{$district->district_name}}</option>
-                                                    @endforeach--}}
                                                 </select>
                                             </div>
                                             <div class="col-lg-4">
@@ -68,9 +65,6 @@
                                                 <select name="municipal" id="municipal" class="custom-select d-block w-100" required>
                                                     <option value="" selected disabled>Choose...</option>
 
-                                                    {{--@foreach($municipals as $municipal)
-                                                        <option value="{{$municipal->id}}">{{$municipal->municipal_name}}</option>
-                                                    @endforeach--}}
                                                 </select>
                                             </div>
                                             <div class="col-lg-12">

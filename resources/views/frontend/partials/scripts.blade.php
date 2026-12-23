@@ -10,6 +10,5 @@
 <script src="{{asset('frontend/js/main.js')}}"></script>
 <script src="{{asset('frontend/js/smoothscroll.js')}}"></script>
 
-{{--lazyload js--}}
 <script src="{{asset('frontend/js/lazyload.js')}}"></script>
 @vite('resources/js/frontend.js')

@@ -8,25 +8,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Property extends Model
 {
-    /**
-     * Get the category that owns the property.
-     */
     public function category()
     {
         return $this->belongsTo('App\Models\PropertyCategory', 'property_category_id');
     }
 
-    /**
-     * Get the subcategory that owns the property.
-     */
     public function subCategory()
     {
         return $this->belongsTo('App\Models\PropertySubCategory', 'property_subcategory_id');
     }
 
-    /**
-     * Get the sale type status that owns the property.
-     */
     public function saleStatus()
     {
         return $this->belongsTo('App\Models\PropertyStatus', 'property_status_id');
@@ -38,76 +29,59 @@ class Property extends Model
             'property_id', 'feature_id')->withTimestamps();
     }
 
-    // get images for the property
     public function images()
     {
         return $this->hasMany('App\Models\PropertyGallery', 'property_id');
     }
 
-    // get address for the property
     public function address()
     {
         return $this->hasOne('App\Models\PropertyAddress', 'property_id');
     }
 
-    // get floor plans for the property
     public function floors()
     {
         return $this->hasMany('App\Models\PropertyFloorPlan', 'property_id');
     }
 
-    // get information for the property
     public function information()
     {
         return $this->hasOne('App\Models\PropertyMoreInformation', 'property_id')->withDefault();
     }
 
-    // get document for the property
     public function document()
     {
         return $this->hasOne('App\Models\PropertyDocument', 'property_id');
     }
 
-    // get reviews for the property
     public function reviews()
     {
         return $this->hasMany('App\Models\PropertyReview', 'property_id');
     }
 
-    // get manager requests for the property
     public function managerRequests()
     {
         return $this->hasMany('App\Models\ManagerRequest', 'property_id');
     }
 
-    // get users of fav properties
     public function favPropertyUsers()
     {
         return $this->belongsToMany('App\Models\User', 'user_fav_properties',
             'property_id', 'user_id')->withTimestamps();
     }
 
-    /**
-     * Enum representation of the verification status.
-     */
     public function verificationStatus(): PropertyVerificationStatus
     {
         return PropertyVerificationStatus::tryFrom((string) $this->verify_status)
             ?? PropertyVerificationStatus::Unverified;
     }
 
-    /**
-     * Enum representation of the featured status.
-     */
     public function featuredStatus(): PropertyFeaturedStatus
     {
         return PropertyFeaturedStatus::tryFrom((string) $this->feature_status)
             ?? PropertyFeaturedStatus::Unfeatured;
     }
 
-    /* ---------------------------------------------------------------------
-     | Query scopes
-     | -------------------------------------------------------------------*/
 
     public function scopeVerified($query)
     {
@@ -214,11 +188,6 @@ class Property extends Model
         });
     }
 
-    /**
-     * Property must contain all provided feature ids.
-     *
-     * @param  array<int, int|string>|null  $features
-     */
     public function scopeWithFeatures($query, $features)
     {
         $features = array_filter((array) $features);

@@ -11,9 +11,6 @@ class DemoBlogSeeder extends Seeder
 {
     use SeedsDemoData;
 
-    /**
-     * Seed demo blog categories, tags, posts, tag relationships, and reviews.
-     */
     public function run(): void
     {
         $categories = [

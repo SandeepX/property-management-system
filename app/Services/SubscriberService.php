@@ -9,11 +9,6 @@ class SubscriberService
 {
     public function __construct(protected NotificationService $notifications) {}
 
-    /**
-     * Subscribe an email address.
-     *
-     * @return string "already" when an active subscriber exists, otherwise "subscribed".
-     */
     public function subscribe(string $email): string
     {
         $isOldSubscriber = Subscriber::where('email', $email)->first();

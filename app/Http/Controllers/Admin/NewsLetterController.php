@@ -62,12 +62,10 @@ class NewsLetterController extends Controller
 
     public function edit($id)
     {
-        //
     }
 
     public function update(Request $request, $id)
     {
-        //
     }
 
     public function destroy($id)

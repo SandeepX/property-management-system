@@ -2,9 +2,6 @@
 
 namespace App\Enums;
 
-/**
- * Publication state for blog posts, newsletters and similar content.
- */
 enum PublishStatus: int
 {
     case Draft = 0;
@@ -36,17 +33,11 @@ enum PublishStatus: int
         return $value ? self::Published : self::Draft;
     }
 
-    /**
-     * @return array<int, int>
-     */
     public static function values(): array
     {
         return array_map(fn (self $case) => $case->value, self::cases());
     }
 
-    /**
-     * @return array<int, string>
-     */
     public static function options(): array
     {
         return [

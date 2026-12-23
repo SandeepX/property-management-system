@@ -9,29 +9,10 @@
 <script src="{{asset('frontend/js/main.js')}}"></script>
 
 
-{{--lazyload js--}}
 <script src="{{asset('frontend/js/lazyload.js')}}"></script>
 
 
-{{--
-<script>
-    function initMap() {
-        var myLatLng = {lat: -25.363, lng: 131.044};
 
-        var map = new google.maps.Map(document.getElementById('map-location'), {
-            zoom: 13,
-            mapTypeId: 'roadmap',
-            center: {lat: 27.7172, lng: 85.3240}
-        });
 
-        var marker = new google.maps.Marker({
-            position: {lat: 27.7172, lng: 85.3240},
-            map: map,
-            title: 'Nepal'
-        });
-    }
-</script>
 
-<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCrPMYf0pq2cXXte1SxJOdMJR8F9dMxKdg&callback=initMap"></script>
---}}
 @vite('resources/js/frontend.js')

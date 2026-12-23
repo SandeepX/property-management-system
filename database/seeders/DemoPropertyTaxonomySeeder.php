@@ -10,9 +10,6 @@ class DemoPropertyTaxonomySeeder extends Seeder
 {
     use SeedsDemoData;
 
-    /**
-     * Seed demo property features, categories, subcategories, and sale statuses.
-     */
     public function run(): void
     {
         $features = [

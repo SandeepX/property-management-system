@@ -24,9 +24,6 @@ class PropertyVerificationService
             || (int) $information->manager_id === (int) $user->id;
     }
 
-    /**
-     * @return array{ok: bool, message: string}
-     */
     public function requestVerification(Property $property, User $user): array
     {
         if (! $this->userCanManage($property, $user)) {
@@ -41,9 +38,6 @@ class PropertyVerificationService
         return ['ok' => true, 'message' => 'Verification Request Has Been Sent.'];
     }
 
-    /**
-     * @return array{ok: bool, message: string}
-     */
     public function requestFeaturing(Property $property, User $user): array
     {
         if (! $this->userCanManage($property, $user)) {
@@ -58,9 +52,6 @@ class PropertyVerificationService
         return ['ok' => true, 'message' => 'Featured Request Has Been Sent.'];
     }
 
-    /**
-     * Admin toggle: verified <-> unverified.
-     */
     public function toggleVerification(Property $property): void
     {
         $property->verify_status = $property->verify_status === PropertyVerificationStatus::Verified->value

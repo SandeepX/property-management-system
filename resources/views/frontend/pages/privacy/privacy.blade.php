@@ -2,22 +2,6 @@
 @section('title','Privacy Policies')
 @section('content')
 
-<!--     <section class="breadcrumb-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="breadcrumb-area">
-                        <h2>Privacy Policy</h2>
-                        <ul class="breadcrumb-ul">
-                            <li><a href="{{route('fe.home')}}">Home</a></li>
-                            <li><i class="fas fa-chevron-right"></i></li>
-                            <li class="active">Privacy Policy</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> -->
 
     <section class="breadcrumb-section">
         <div class="container">

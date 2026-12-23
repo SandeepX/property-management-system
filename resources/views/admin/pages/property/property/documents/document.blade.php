@@ -1,4 +1,3 @@
-<!-- Form -->
 <form id="document_form" method="post" action="{{route('documents.store',$property->id)}}" enctype="multipart/form-data">
 
     {{ csrf_field()}}
@@ -18,10 +17,6 @@
                 <div class="db_docs">
                     <hr>
                     @foreach($propertyDocuments as $document)
-                      {{--  <a class='parent_images'>
-                            <i data-url="{{route('property.images.destroy',$image->id)}}" class='remove-db-img fa fa-times' ></i>
-                            <img class='img'  src="{{file_url($image->image)}}">
-                        </a>--}}
                         <a>
                             <i data-url="{{route('property.files.destroy',$document->id)}}" class='remove-db-doc fa fa-times' ></i>
                             <span class='badge badge-secondary'>{{$document->document}}</span>

@@ -1,5 +1,4 @@
 
-/* Base spacing helpers */
 .m-0{margin:var(--ink-space-0) !important;}
 .p-0{padding:var(--ink-space-0) !important;}
 .mt-0{margin-top:var(--ink-space-0) !important;}
@@ -155,11 +154,6 @@
 .my-10{margin-top:var(--ink-space-10) !important;margin-bottom:var(--ink-space-10) !important;}
 .py-10{padding-top:var(--ink-space-10) !important;padding-bottom:var(--ink-space-10) !important;}
 
-/*
- * Responsive grid and utility compatibility generated for legacy markup.
- * Uses the --ink-gutter / --ink-container-px / --ink-space-* tokens so the
- * admin and frontend bundles can share one implementation.
- */
 
 .col-xs-1,.col-1{flex:0 0 8.3333%;max-width:8.3333%;}
 .col-xs-2,.col-2{flex:0 0 16.6667%;max-width:16.6667%;}

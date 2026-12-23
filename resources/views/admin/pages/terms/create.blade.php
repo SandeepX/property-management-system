@@ -3,62 +3,44 @@
 @section('title','Add Terms & Conditions')
 
 @section('content')
-    <!-- Site Content -->
     <div class="dt-content">
 
-        <!-- Grid breadcrumbs -->
         <div class="row dt-masonry">
 
-            <!-- Grid Item -->
             <div class="col-md-12 dt-masonry__item">
 
-                <!-- Breadcrumbs -->
 
                 <ol class="mb-0 breadcrumb">
                     <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Dashboard</a></li>
                     <li class="breadcrumb-item"><a href="{{route('conditions.index')}}">Terms And Conditions</a> </li>
                     <li class="active breadcrumb-item"><a href="{{route('conditions.create')}}">Add</a> </li>
                 </ol>
-                <!-- /breadcrumbs -->
 
             </div>
-            <!-- /grid item -->
 
         </div>
-        <!-- /grid breadcrumbs -->
 
-        <!-- Page Header -->
         <div class="dt-page__header">
             <h1 class="dt-page__title"></h1>
         </div>
-        <!-- /page header -->
 
     @include('partials.messages')
 
-    <!-- Grid -->
         <div class="row dt-masonry">
 
-            <!-- Grid Item ,form-->
             <div class="col-md-12 dt-masonry__item ">
-                <!-- Card -->
                 <div class="dt-card">
 
-                    <!-- Card Header -->
                     <div class="dt-card__header">
 
-                        <!-- Card Heading -->
                         <div class="dt-card__heading">
                             <h3 class="dt-card__title">Add Terms & Conditions</h3>
                         </div>
-                        <!-- /card heading -->
 
                     </div>
-                    <!-- /card header -->
 
-                    <!-- Card Body -->
                     <div class="dt-card__body">
 
-                        <!-- Form -->
                         <form id="form" method="post" action="{{route('conditions.store')}}" >
 
                             {{ csrf_field()}}
@@ -135,10 +117,8 @@
 
 
                         </form>
-                        <!-- /form -->
 
                     </div>
-                    <!-- /card body -->
                 </div>
             </div>
 

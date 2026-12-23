@@ -1,4 +1,3 @@
-<!-- Form -->
 <form id="manager_form" method="post" action="{{route('user.property.manager.update',$property->slug)}}">
     {{ csrf_field()}}
     <input type="hidden" name="_method" value="PUT">

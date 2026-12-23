@@ -26,7 +26,6 @@
                                 <tr class="gradeX">
 
                                     <td>{{$floor->floor_title}}</td>
-                                    {{--  <td>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ac placerat lacus...</td>--}}
                                     <td>{!! \Illuminate\Support\Str::limit(strip_tags($floor->floor_description), 80) !!}</td>
 
                                     <td>

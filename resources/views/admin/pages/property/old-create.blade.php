@@ -3,65 +3,47 @@
 @section('title','Add Property')
 
 @section('content')
-    <!-- Site Content -->
     <div class="dt-content">
 
 
-        <!-- Grid breadcrumbs -->
         <div class="row dt-masonry">
 
-            <!-- Grid Item -->
             <div class="col-md-12 dt-masonry__item">
 
-                <!-- Breadcrumbs -->
 
                 <ol class="mb-0 breadcrumb">
                     <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Dashboard</a></li>
                     <li class="breadcrumb-item"><a href="javascript:void(0)">Property</a></li>
                     <li class="active breadcrumb-item">Create</li>
                 </ol>
-                <!-- /breadcrumbs -->
 
             </div>
-            <!-- /grid item -->
 
         </div>
-        <!-- /grid breadcrumbs -->
 
-        <!-- Page Header -->
         <div class="dt-page__header">
             <h1 class="dt-page__title"></h1>
         </div>
-        <!-- /page header -->
 
 
-        <!-- Grid -->
         <div class="row dt-masonry">
 
-            <!-- Grid Item -->
             <div class="col-md-12 dt-masonry__item">
 
-                <!-- Card -->
                 <div class="dt-card">
 
-                    <!-- Card Header -->
                     <div class="dt-card__header">
 
-                        <!-- Card Heading -->
                         <div class="dt-card__heading">
                             <h3 class="dt-card__title">Property</h3>
                         </div>
-                        <!-- /card heading -->
 
                     </div>
-                    <!-- /card header -->
 
 
 
-                    <!-- Card Body -->
                     <div class="dt-card__body tabs-container tabs-vertical">
 
-                        <!-- Tab Navigation -->
                         <ul class="nav nav-tabs flex-column" role="tablist">
                             <li class="nav-item">
                                 <a class="nav-link active" data-toggle="tab" href="#tab-pane-1" role="tab"
@@ -84,27 +66,21 @@
                                 </a>
                             </li>
                         </ul>
-                        <!-- /tab navigation -->
 
-                        <!-- Tab Content -->
                         <div class="tab-content">
 
-                            <!-- Tab Pane -->
                             <div id="tab-pane-1" class="tab-pane active">
                                 <div class="card-body">
-                                    <!-- Form -->
                                     <form id="form" method="post" action="" enctype="multipart/form-data">
 
                                     {{ csrf_field()}}
 
-                                    <!-- Form Group -->
                                         <div class="form-group">
                                             <label for="name">Title</label>
                                             <input type="text" class="form-control" id="title" name="title" value="{{ old('title') }}"
                                                    placeholder="Enter Property Title">
                                             <span class="text-danger">{{ $errors->first('title') }}</span>
                                         </div>
-                                        <!-- /form group -->
 
                                         <div class="row">
                                             <div class="col-xl-6">
@@ -148,12 +124,10 @@
 
 
 
-                                        <!-- Form Group -->
                                         <div class="form-group">
                                             <label for="description">Description</label>
                                             <textarea class="form-control" id="summernote" rows="3" name="description" placeholder="Short Description">{{ old('description') }}</textarea>
                                         </div>
-                                        <!-- /form group -->
 
                                         <div class="row">
                                             <div class="col-xl-6">
@@ -281,7 +255,6 @@
                                         <div class="row">
 
                                             <div class="col-xl-6">
-                                                <!-- Input Group -->
                                                 <div class="input-group mb-3">
                                                     <div class="input-group-prepend">
                                                         <span class="input-group-text">Upload</span>
@@ -297,14 +270,12 @@
                                                 <div class="form-group">
                                                     <label for="garage_num">Mark this property as featured?</label>
 
-                                                    <!-- Checkbox -->
                                                     <div class="custom-control custom-checkbox mb-3">
                                                         <input type="checkbox" id="customcheckboxInline5"
                                                                name="customcheckboxInline1"
                                                                class="custom-control-input">
                                                         <label class="custom-control-label" for="customcheckboxInline5">Featured</label>
                                                     </div>
-                                                    <!-- /checkbox -->
                                                 </div>
 
 
@@ -322,20 +293,17 @@
 
                                                 @foreach($propertyFeatures as $propertyFeature)
 
-                                                    <!-- Checkbox -->
                                                     <div class="custom-control custom-checkbox custom-control-inline">
                                                         <input type="checkbox"
                                                                name="{{$propertyFeature->title}}" id="{{$propertyFeature->title}}"
                                                                class="custom-control-input" {{old($propertyFeature->title) ? 'checked' : ''}}>
                                                         <label class="custom-control-label"  for="{{$propertyFeature->title}}">{{$propertyFeature->title}}</label>
                                                     </div>
-                                                    <!-- /checkbox -->
                                                     @endforeach
 
 
                                             </div>
 
-                                            <!-- Form Group -->
                                         @endif
 
                                         <div class="form-group">
@@ -354,7 +322,6 @@
                                             </div>
                                         </div>
 
-                                        <!-- /form group -->
 
                                         <button class="btn btn-primary" type="submit">Create</button>
 
@@ -362,51 +329,41 @@
                                     </form>
                                 </div>
                             </div>
-                            <!-- /tab pane-->
 
-                            <!-- Tab Pane -->
                             <div id="tab-pane-2" class="tab-pane">
                                 <div class="map_tab">
                                     <div id="map"></div>
 
                                     <div class="card-body">
 
-                                        <!-- Form Group -->
                                         <div class="form-group">
                                             <label for="name">Address</label>
 
                                             <input id="pac-input"  class="form-control controls" type="text" placeholder="Enter Address">
 
                                         </div>
-                                        <!-- /form group -->
 
                                         <div class="row">
                                             <div class="col-xl-6">
-                                                <!-- Form Group -->
                                                 <div class="form-group">
                                                     <label for="name">Latitude</label>
                                                     <input type="text" class="form-control lat-long" id="latitude" name="latitude" value="{{ old('latitude') }}"
                                                            placeholder="Enter Latitude">
                                                 </div>
-                                                <!-- /form group -->
                                             </div>
                                             <div class="col-xl-6">
-                                                <!-- Form Group -->
                                                 <div class="form-group">
                                                     <label for="name">Longitude</label>
                                                     <input type="text" class="form-control lat-long" id="longitude" name="longitude" value="{{ old('longitude') }}"
                                                            placeholder="Enter Longitude">
                                                 </div>
-                                                <!-- /form group -->
                                             </div>
                                         </div>
                                     </div>
                                 </div>
 
                             </div>
-                            <!-- /tab pane-->
 
-                            <!-- Tab Pane -->
                             <div id="tab-pane-5" class="tab-pane">
                                 <div class="card-body">
                                     <p class="card-text">
@@ -425,9 +382,7 @@
                                     </p>
                                 </div>
                             </div>
-                            <!-- /tab pane-->
 
-                            <!-- Tab Pane -->
                             <div id="tab-pane-6" class="tab-pane">
                                 <div class="card-body">
                                     <p class="card-text">
@@ -446,19 +401,14 @@
                                     </p>
                                 </div>
                             </div>
-                            <!-- /tab pane-->
 
                         </div>
-                        <!-- /tab content -->
 
                     </div>
-                    <!-- /card body -->
 
                 </div>
-                <!-- /card -->
 
             </div>
-            <!-- /grid item -->
 
         </div>
     </div>
@@ -473,17 +423,10 @@
         let latitude=  document.getElementById('latitude');
         let longitude=  document.getElementById('longitude');
 
-        // This example adds a search box to a map, using the Google Place Autocomplete
-        // feature. People can enter geographical searches. The search box will return a
-        // pick list containing a mix of places and predicted search terms.
 
-        // This example requires the Places library. Include the libraries=places
-        // parameter when you first load the API. For example:
-        // <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places">
 
         function initAutocomplete() {
 
-            // The location of nepal
             var location = {lat: 28.3949, lng: 84.1240};
 
             var mapOptions = {
@@ -494,7 +437,6 @@
 
             map = new google.maps.Map(document.getElementById('map'),mapOptions);
 
-            // The marker, positioned at nepal
             cmarker = new google.maps.Marker({
                 position: location,
                 map: map,
@@ -509,19 +451,13 @@
 
 
 
-            //for autocomplete search--google code
-            // Create the search box and link it to the UI element.
             var input = document.getElementById('pac-input');
             var searchBox = new google.maps.places.SearchBox(input);
-            //map.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
 
-            // Bias the SearchBox results towards current map's viewport.
             map.addListener('bounds_changed', function() {
                 searchBox.setBounds(map.getBounds());
             });
 
-            // Listen for the event fired when the user selects a prediction and retrieve
-            // more details for that place.
             searchBox.addListener('places_changed', function() {
                 var places = searchBox.getPlaces();
 
@@ -530,7 +466,6 @@
                 }
 
 
-                // For each place, get the icon, name and location.
                 var bounds = new google.maps.LatLngBounds();
                 places.forEach(function(place) {
                     if (!place.geometry) {
@@ -545,7 +480,6 @@
                     longitude.value= place.geometry.location.lng();
 
                     if (place.geometry.viewport) {
-                        // Only geocodes have viewport.
                         bounds.union(place.geometry.viewport);
                     } else {
                         bounds.extend(place.geometry.location);
@@ -558,13 +492,10 @@
 
         $(".lat-long ").on('keyup',function () {
 
-            //getting input from lat & lang field
             var latlng = new google.maps.LatLng(latitude.value, longitude.value);
 
-            //setting marker position
             cmarker.setPosition(latlng);
 
-            //adjusting and making map camera center
             map.setCenter(cmarker.getPosition());
 
         });

@@ -4,7 +4,6 @@
     <script>
         
         $(document).ready(function () {
-            //for image preview after upload
             $('#upload_file').change(function () {
                 preview_image();
             });
@@ -142,20 +141,8 @@
 </head>
 <body>
 <div id="wrapper">
-   {{-- <form action="upload_file.php" method="post" enctype="multipart/form-data">
-        <input type="file" id="upload_file" name="upload_file[]" onchange="preview_image();" multiple/>
-        <input type="submit" name='submit_image' value="Upload Image"/>
-    </form>--}}
 
-    {{--<form action="upload_file.php" method="post" enctype="multipart/form-data">
-        <div class="image-upload-wrap">
-        <input type="file" id="upload_file" name="upload_file[]" multiple/>
-        <div class="drag-text">
-            <h3>Drag and drop a file or select add Image</h3>
-        </div>
-        </div>
 
-    </form>--}}
     <form action="upload_file.php" method="post" enctype="multipart/form-data">
     <div class="image-upload-wrap">
         <input class="file-upload-input" type='file' id="upload_file" name="upload_file[]" accept="image/*" multitple/>

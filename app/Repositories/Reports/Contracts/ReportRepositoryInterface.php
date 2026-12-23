@@ -6,25 +6,10 @@ use Illuminate\Support\Collection;
 
 interface ReportRepositoryInterface
 {
-    /**
-     * High level counters for the admin dashboard and report page.
-     *
-     * @return array<string, int>
-     */
     public function overview(): array;
 
-    /**
-     * Property counts grouped by verification status.
-     *
-     * @return array<string, int>
-     */
     public function propertyVerificationSummary(): array;
 
-    /**
-     * Property counts grouped by featured status.
-     *
-     * @return array<string, int>
-     */
     public function propertyFeaturedSummary(): array;
 
     public function propertiesBySaleStatus(): Collection;

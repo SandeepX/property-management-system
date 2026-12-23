@@ -12,7 +12,6 @@
       x-on:input="onInput($event)"
       x-on:submit="onSubmit($event)">
 
-<!-- Loader -->
 <div class="dt-loader-container">
     <div class="dt-loader">
         <svg class="circular" viewBox="25 25 50 50">
@@ -20,49 +19,30 @@
         </svg>
     </div>
 </div>
-<!-- /loader -->
-<!-- Root -->
 <div class="dt-root">
     <div class="dt-root__inner">
 
-        <!-- Header -->
         @include('admin.partials.navbar')
-        <!-- /header -->
 
-        <!-- Site Main -->
         <main class="dt-main">
 
-            <!-- Sidebar -->
            @include('admin.partials.sidebar')
-            <!-- /sidebar -->
 
-            <!-- Site Content Wrapper -->
             <div class="dt-content-wrapper">
 
-                <!-- Site Content -->
                 @yield('content')
-                <!-- /site content -->
 
-                <!-- Footer -->
                 @include('admin.partials.footer')
 
-                <!-- /footer -->
             </div>
-            <!-- /site content wrapper -->
 
-            <!-- Theme Chooser -->
 
-            <!-- /theme chooser -->
 
-            <!-- Customizer Sidebar -->
 
-            <!-- /customizer sidebar -->
         </main>
     </div>
 </div>
-<!-- /root -->
 
-<!--scripts-->
 @include('admin.partials.scripts')
 
 @stack('scripts')

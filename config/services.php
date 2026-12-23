@@ -2,17 +2,6 @@
 
 return [
 
-    /*
-    |--------------------------------------------------------------------------
-    | Third Party Services
-    |--------------------------------------------------------------------------
-    |
-    | This file is for storing the credentials for third party services such
-    | as Mailgun, Postmark, AWS and more. This file provides the de facto
-    | location for this type of information, allowing packages to have
-    | a conventional file to locate the various service credentials.
-    |
-    */
 
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
@@ -35,7 +24,6 @@ return [
         ],
     ],
 
-    // OAuth providers (laravel/socialite)
     'facebook' => [
         'client_id' => env('FACEBOOK_CLIENT_ID'),
         'client_secret' => env('FACEBOOK_CLIENT_SECRET'),
@@ -48,7 +36,6 @@ return [
         'redirect' => env('GOOGLE_REDIRECT_URI', env('APP_URL').'/auth/callback/google'),
     ],
 
-    // Android / Firebase Cloud Messaging
     'firebase' => [
         'key' => env('FIREBASE_KEY'),
         'dynamic_domain_name' => env('DYNAMIC_DOMAIN_NAME'),

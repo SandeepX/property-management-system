@@ -10,9 +10,6 @@ class DemoContentSeeder extends Seeder
 {
     use SeedsDemoData;
 
-    /**
-     * Seed demo site content and enrich baseline settings / about-us rows.
-     */
     public function run(): void
     {
         $this->seedFaqs();
@@ -345,8 +342,6 @@ class DemoContentSeeder extends Seeder
             ]
         );
 
-        // Replace legacy template logo filenames in existing databases so
-        // browsers and Docker volumes pick up the fresh Incognito artwork.
         DB::table('site_settings')
             ->where('id', $settingId)
             ->whereIn('site_logo', ['website-logo_1568012743.png', 'web-logo-01-01-01_1566974389.png'])

@@ -7,15 +7,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class PropertyInfoResource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @param  Request  $request
-     * @return array
-     */
     public function toArray($request)
     {
-        // return parent::toArray($request);
         return [
             'id' => $this->id,
             'owner_name' => $this->owner_name,
@@ -50,12 +43,6 @@ class PropertyInfoResource extends JsonResource
         ];
     }
 
-    /**
-     * Get additional data that should be returned with the resource array.
-     *
-     * @param  Request  $request
-     * @return array
-     */
     public function with($request)
     {
         return [

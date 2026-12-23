@@ -8,7 +8,6 @@
             </div>
         </div>
         <div class="col-lg-9 p-l-0">
-            <!-- Form -->
             <form id="property_edit_form" method="post" action="{{route('user.property.update',$property->slug)}}"
                   enctype="multipart/form-data">
 
@@ -133,25 +132,8 @@
                                 </div>
                             </div>
 
-                           {{-- <div class="col-lg-6 col-md-6 col-sm-12">
-                                <div class="form-group">
-                                    <label for="lot_size">Lot Size (Only digits)</label>
-                                    <input type="number" min="1" class="form-control" id="lot_size" name="lot_size" value="{{$property->lot_size}}"
-                                           placeholder="Enter lot size">
-                                    <small  class="form-text">
-                                        Example Vlaue: 3000
-                                    </small>
-                                </div>
-                            </div>
 
-                            <div class="col-lg-6 col-md-6 col-sm-12">
-                                <div class="form-group">
-                                    <label for="lot_size_postfix">Lot Size Postfix</label>
 
-                                    <input id="lot_size_postfix" type="text" value="{{$property->lot_size_postfix}}" class="form-control" name="lot_size_postfix"
-                                           placeholder="Example: sq ft">
-                                </div>
-                            </div>--}}
 
                             <div class="col-lg-6 col-md-6 col-sm-12 land_hide">
                                 <div class="form-group">
@@ -254,7 +236,6 @@
 
                                 @foreach($propertyFeatures as $propertyFeature)
 
-                                    <!-- Checkbox -->
                                         <div class="col-lg-3 col-md-6 col-sm-6 land_hide">
                                             <div class="custom-control custom-checkbox feature-label">
                                                 <input type="checkbox" class="custom-control-input" name="property_features[]" id="{{$propertyFeature->title}}" value="{{$propertyFeature->id}}"
@@ -263,7 +244,6 @@
                                                 <label class="custom-control-label"  for="{{$propertyFeature->title}}">{{$propertyFeature->title}}</label>
                                             </div>
                                         </div>
-                                        <!-- /checkbox -->
                                     @endforeach
 
                             @endif
@@ -300,15 +280,6 @@
                             </div>
 
 
-                         {{--   <div class="col-lg-6">
-                                <div class="form-group">
-                                    <label for="garage_num">Status</label>
-                                    <div class="custom-control custom-checkbox feature-label">
-                                        <input type="checkbox" id="status" name="status" class="custom-control-input" {{$property->status === 1 ? 'checked' : ''}}>
-                                        <label class="custom-control-label" for="status">Active</label>
-                                    </div>
-                                </div>
-                            </div>--}}
 
                             <div class="col-lg-12">
 

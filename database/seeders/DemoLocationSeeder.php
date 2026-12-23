@@ -9,9 +9,6 @@ class DemoLocationSeeder extends Seeder
 {
     use SeedsDemoData;
 
-    /**
-     * Seed demo provinces, districts, and municipalities across Nepal.
-     */
     public function run(): void
     {
         $locations = [

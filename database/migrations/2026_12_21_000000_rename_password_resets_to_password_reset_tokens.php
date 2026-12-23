@@ -5,10 +5,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Align the legacy password_resets table with Laravel 13's default
-     * password_reset_tokens name.
-     */
     public function up(): void
     {
         if (Schema::hasTable('password_resets') && ! Schema::hasTable('password_reset_tokens')) {
@@ -16,9 +12,6 @@ return new class extends Migration
         }
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         if (Schema::hasTable('password_reset_tokens') && ! Schema::hasTable('password_resets')) {

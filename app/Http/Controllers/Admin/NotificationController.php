@@ -11,12 +11,10 @@ use Illuminate\Notifications\Notification;
 
 class NotificationController extends Controller
 {
-    //
     public function getAllNotifications(){
 
         $unreadNotifications=Auth::user()->unreadNotifications()->orderBy('created_at','desc')->get();
 
-        //dd($unreadNotifications);
 
         $readNotifications=Auth::user()->readNotifications()->orderBy('created_at','desc')->paginate(15);
 

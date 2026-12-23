@@ -27,7 +27,6 @@ class PropertyListingController extends Controller
 
         $propertyTypes = PropertySubCategory::where('status', 1)->get();
 
-        // property features
         $propertyFeatures = PropertyFeature::latest()->get();
 
         $title = 'All Properties';
@@ -86,13 +85,11 @@ class PropertyListingController extends Controller
 
         $relatedProperties = Property::verified()->byCategory($property->property_category_id)->get();
 
-        // for advance search
 
         $propertyStatuses = PropertyStatus::all();
 
         $propertyTypes = PropertySubCategory::where('status', 1)->get();
 
-        // property features
         $propertyFeatures = PropertyFeature::latest()->get();
 
         if (Auth::check()) {
@@ -103,7 +100,6 @@ class PropertyListingController extends Controller
             $fav = false;
         }
 
-        // dd($propertyFeatures);
 
         return view('frontend.pages.view-property.single-property', compact('property', 'propertyGallery',
             'singlePropertyFeatures', 'additionalFeatures', 'floors', 'propertyAddress', 'propertyInformation',
@@ -119,7 +115,6 @@ class PropertyListingController extends Controller
 
         $propertyTypes = PropertySubCategory::where('status', 1)->get();
 
-        // property features
         $propertyFeatures = PropertyFeature::latest()->get();
 
         $title = 'Featured Properties';
@@ -137,7 +132,6 @@ class PropertyListingController extends Controller
 
         $propertyTypes = PropertySubCategory::where('status', 1)->get();
 
-        // property features
         $propertyFeatures = PropertyFeature::latest()->get();
 
         $title = 'New Properties';
@@ -155,7 +149,6 @@ class PropertyListingController extends Controller
 
         $propertyTypes = PropertySubCategory::where('status', 1)->get();
 
-        // property features
         $propertyFeatures = PropertyFeature::latest()->get();
 
         $title = 'Trending Properties';
@@ -176,7 +169,6 @@ class PropertyListingController extends Controller
 
         $propertyTypes = PropertySubCategory::where('status', 1)->get();
 
-        // property features
         $propertyFeatures = PropertyFeature::latest()->get();
 
         $title = $category->name;
@@ -197,7 +189,6 @@ class PropertyListingController extends Controller
 
         $propertyTypes = PropertySubCategory::where('status', 1)->get();
 
-        // property features
         $propertyFeatures = PropertyFeature::latest()->get();
 
         $title = $subCategory->name;
@@ -218,7 +209,6 @@ class PropertyListingController extends Controller
 
         $propertyTypes = PropertySubCategory::where('status', 1)->get();
 
-        // property features
         $propertyFeatures = PropertyFeature::latest()->get();
 
         $title = $status->title;

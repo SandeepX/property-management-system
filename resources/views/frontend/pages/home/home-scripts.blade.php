@@ -9,7 +9,6 @@
     @endif
 @endauth
 
-<!--jquery validation-->
 <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
 <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/additional-methods.min.js"></script>
 
@@ -17,7 +16,7 @@
 
     $(document).ready(function () {
 
-        $('#phone_form').validate({ // initialize the plugin
+        $('#phone_form').validate({ 
 
             rules: {
                 phone:{

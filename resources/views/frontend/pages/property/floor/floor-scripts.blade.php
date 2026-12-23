@@ -1,9 +1,8 @@
-{{--validation scripts--}}
 <script>
 
     $(document).ready(function () {
 
-        $('#floor_form').validate({ // initialize the plugin
+        $('#floor_form').validate({ 
             rules: {
                 floor_title:{
                     required: true,
@@ -53,4 +52,3 @@
     });
 </script>
 
-{{-- Floor edit loading and tab toggles are handled by Alpine in resources/js/app-ui.js. --}}

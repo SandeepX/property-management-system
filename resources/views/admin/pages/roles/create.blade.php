@@ -3,47 +3,34 @@
 @section('title','Roles')
 
 @section('content')
-    <!-- Site Content -->
     <div class="dt-content">
 
-        <!-- Page Header -->
         <div class="dt-page__header">
             <h1 class="dt-page__title">Roles</h1>
         </div>
-        <!-- /page header -->
 
     @include('partials.messages')
 
-        <!-- Grid -->
         <div class="row">
 
-            <!-- Grid Item ,form-->
             <div class="col-xl-5">
 
-                <!-- Card -->
                 <div class="dt-card" id="dynamic-content" data-alpine-edit>
 
-                    <!-- Card Header -->
                     <div class="dt-card__header">
 
-                        <!-- Card Heading -->
                         <div class="dt-card__heading">
                             <h3 class="dt-card__title">Create Roles</h3>
                         </div>
-                        <!-- /card heading -->
 
                     </div>
-                    <!-- /card header -->
 
-                    <!-- Card Body -->
                     <div class="dt-card__body">
 
-                        <!-- Form -->
                         <form id="form" method="post" action="{{route('roles.store')}}">
 
                         {{ csrf_field()}}
 
-                            <!-- Form Group -->
                             <div class="form-group">
                                 <label for="name">Role</label>
                                 <input type="text" class="form-control" id="name" name="name" value="{{ old('name') }}"
@@ -51,38 +38,27 @@
                                        placeholder="Enter Role Name">
                                 <span class="text-danger">{{ $errors->first('name') }}</span>
                             </div>
-                            <!-- /form group -->
 
-                            <!-- Form Group -->
                             <div class="form-group">
                                 <label for="description">Description</label>
                                 <textarea class="form-control" id="description" rows="3" name="description">{{ old('description') }}</textarea>
                             </div>
-                            <!-- /form group -->
                             <button class="btn btn-primary" type="submit">Create</button>
 
 
                         </form>
-                        <!-- /form -->
 
                     </div>
-                    <!-- /card body -->
 
                 </div>
-                <!-- /card -->
 
             </div>
-            <!-- /grid item -->
 
-            <!-- Grid Item ,table-->
             <div class="col-xl-7">
-                <!-- Card -->
                 <div class="dt-card">
 
-                    <!-- Card Body -->
                     <div class="dt-card__body">
 
-                        <!-- Tables -->
                         <div class="table-responsive">
 
                             <table id="data-table" class="table table-striped table-bordered table-hover">
@@ -124,27 +100,21 @@
                             </table>
 
                         </div>
-                        <!-- /tables -->
 
                     </div>
-                    <!-- /card body -->
 
                 </div>
-                <!-- /card -->
             </div>
-            <!-- /grid item -->
         </div>
     </div>
 @endsection
 
 @push('scripts')
 
-    <!--for data table-->
     <script src="{{asset('backend/node_modules/datatables.net/js/jquery.dataTables.js')}}"></script>
     <script src="{{asset('backend/assets/js/custom/data-table.js')}}"></script>
 
 
-    <!--jquery validation-->
     <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
     <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/additional-methods.min.js"></script>
 
@@ -152,7 +122,7 @@
 
         $(document).ready(function () {
 
-            $('#form').validate({ // initialize the plugin
+            $('#form').validate({ 
                 rules: {
                     name: {
                         required: true
@@ -160,7 +130,6 @@
                 }
             });
 
-            // Edit loading is handled by Alpine in resources/js/app-ui.js.
         });
     </script>
 @endpush

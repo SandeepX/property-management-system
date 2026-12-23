@@ -34,9 +34,6 @@ class SocialController extends Controller
         return redirect()->route('fe.home');
     }
 
-    /**
-     * Kept as a public wrapper for backwards compatibility.
-     */
     public function createUser($getInfo, $provider)
     {
         return $this->auth->findOrCreateSocialUser($getInfo, $provider);

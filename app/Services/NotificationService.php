@@ -20,10 +20,6 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification;
 use Throwable;
 
-/**
- * Centralises every outbound mail and notification so controllers, services,
- * repositories and models never talk to the mailer or notification bus directly.
- */
 class NotificationService
 {
     public function siteSetting(): SiteSetting
@@ -39,9 +35,6 @@ class NotificationService
         return $setting;
     }
 
-    /* ---------------------------------------------------------------------
-     | Transactional email
-     | -------------------------------------------------------------------*/
 
     public function sendRegistrationConfirmation(User $user): void
     {
@@ -78,9 +71,6 @@ class NotificationService
         ], $setting);
     }
 
-    /**
-     * Render a blade template and send it via the configured mailer.
-     */
     protected function sendTemplate(string $view, ?string $to, string $subject, array $data, SiteSetting $setting): void
     {
         if (empty($to)) {
@@ -101,13 +91,7 @@ class NotificationService
         }
     }
 
-    /* ---------------------------------------------------------------------
-     | Admin notifications
-     | -------------------------------------------------------------------*/
 
-    /**
-     * @return Collection<int, User>
-     */
     protected function superAdmins()
     {
         return User::role('Super Admin')->get();
@@ -149,9 +133,6 @@ class NotificationService
         Notification::send($this->superAdmins(), new PropertyVerificationRequestNotification($property, $route, $msg));
     }
 
-    /* ---------------------------------------------------------------------
-     | Direct user notifications & push
-     | -------------------------------------------------------------------*/
 
     public function sendUserNotification($msg, $route, $image, $user, $androidMessage = null): void
     {

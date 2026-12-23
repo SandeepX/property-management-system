@@ -1,9 +1,8 @@
-{{--validation scripts--}}
 <script>
 
     $(document).ready(function () {
 
-        $('#info_form').validate({ // initialize the plugin
+        $('#info_form').validate({ 
             rules: {
                 owner_name:"required",
                 owner_address:"required",

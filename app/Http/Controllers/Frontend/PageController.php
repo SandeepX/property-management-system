@@ -56,7 +56,6 @@ class PageController extends Controller
         $blogs = Blog::published()->latest()->take(5)->get();
         $testimonials = Testimonial::where('status', 1)->latest()->take(5)->get();
 
-        // for map
         $allProperties = Property::with(['category', 'subCategory', 'address', 'information'])
             ->verified()
             ->get();

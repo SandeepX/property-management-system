@@ -7,25 +7,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class ManagerRequest extends Model
 {
-    /**
-     * Get the property that owns the managerRequest.
-     */
     public function property()
     {
         return $this->belongsTo('App\Models\Property', 'property_id')->withDefault();
     }
 
-    /**
-     * Get the user that owns the managerRequest.
-     */
     public function user()
     {
         return $this->belongsTo('App\Models\User', 'user_id')->withDefault();
     }
 
-    /**
-     * Get the manager that owns the managerRequest.
-     */
     public function manager()
     {
         return $this->belongsTo('App\Models\User', 'manager_id')->withDefault();

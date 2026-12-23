@@ -117,9 +117,6 @@
 
                                                     <input type="hidden" name="_method" value="PUT">
                                                     <div class="row">
-                                                        <!-- <div class="col-lg-12">
-                                                            <h5>Password</h5>
-                                                        </div> -->
                                                         <div class="col-lg-12">
                                                             <div class="form-group name">
                                                                 <label>Current Password</label>
@@ -149,7 +146,6 @@
                                         </div>
                                         <div class="tab-pane fade" id="user-social-info-id" role="tabpanel" aria-labelledby="user-social-info">
                                             <div class="dashboard-social">
-                                                <!-- <h5>Socials</h5> -->
                                                 <form id="social_form" action="{{route('user.updateSocial')}}" method="post">
 
                                                     {{ csrf_field()}}

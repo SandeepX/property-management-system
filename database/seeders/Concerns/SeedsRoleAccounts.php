@@ -14,9 +14,6 @@ trait SeedsRoleAccounts
 {
     use SeedsDemoData;
 
-    /**
-     * Ensure the demo locations required by the role account seeders exist.
-     */
     protected function ensureDemoLocations(): void
     {
         $provincesPresent = DB::table('provinces')
@@ -44,10 +41,6 @@ trait SeedsRoleAccounts
         }
     }
 
-    /**
-     * Seed an active, email-verified login account and assign its canonical role.
-     * Existing accounts keep administrator-edited details, including passwords.
-     */
     protected function seedRoleAccount(string $roleName, array $account): void
     {
         $legacyImage = $account['legacy_user_image'] ?? null;

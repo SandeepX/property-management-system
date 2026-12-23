@@ -2,9 +2,6 @@
 
 namespace App\Enums;
 
-/**
- * Promotion / featuring lifecycle of a property listing.
- */
 enum PropertyFeaturedStatus: string
 {
     case Featured = 'featured';
@@ -29,17 +26,11 @@ enum PropertyFeaturedStatus: string
         };
     }
 
-    /**
-     * @return array<int, string>
-     */
     public static function values(): array
     {
         return array_map(fn (self $case) => $case->value, self::cases());
     }
 
-    /**
-     * @return array<string, string>
-     */
     public static function options(): array
     {
         $options = [];

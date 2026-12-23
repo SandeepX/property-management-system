@@ -24,7 +24,6 @@ class PropertySearch extends Component
 
     public string $bathrooms = '';
 
-    /** @var array<int, string> */
     public array $features = [];
 
     public string $minPrice = '0';
@@ -56,7 +55,6 @@ class PropertySearch extends Component
 
     public function updated(string $property): void
     {
-        // Any filter change starts a new result set.
         $this->resetPage();
     }
 

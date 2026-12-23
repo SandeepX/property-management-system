@@ -2,9 +2,6 @@
 
 namespace App\Enums;
 
-/**
- * Whether a user has requested / been granted the Manager role.
- */
 enum UserManagerStatus: string
 {
     case Yes = 'yes';
@@ -29,17 +26,11 @@ enum UserManagerStatus: string
         };
     }
 
-    /**
-     * @return array<int, string>
-     */
     public static function values(): array
     {
         return array_map(fn (self $case) => $case->value, self::cases());
     }
 
-    /**
-     * @return array<string, string>
-     */
     public static function options(): array
     {
         $options = [];

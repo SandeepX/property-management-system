@@ -68,7 +68,6 @@
         });
     </script>
 
-    <!--jquery validation-->
     <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
     <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/additional-methods.min.js"></script>
 
@@ -76,7 +75,7 @@
 
         $(document).ready(function () {
 
-            $('#manager_form').validate({ // initialize the plugin
+            $('#manager_form').validate({ 
                 rules: {
                     property: {
                         required: true
@@ -102,10 +101,8 @@
     </script>
 
 
-    {{-- Manager edit loading and tab toggles are handled by Alpine in resources/js/app-ui.js. --}}
 
 
-    <!--for redirecting to specific tab-->
     <script>
         $(function () {
             let tabName = "<?php echo session('tabName'); ?>";

@@ -15,9 +15,6 @@ class AuthService
 {
     public function __construct(protected NotificationService $notifications) {}
 
-    /**
-     * Log a user in through the API (email or phone + password).
-     */
     public function login(array $data)
     {
         $email = $data['email'] ?? null;
@@ -53,9 +50,6 @@ class AuthService
         return new UserResource($user);
     }
 
-    /**
-     * Register a new user from the API.
-     */
     public function registerUser(array $data)
     {
         if (! empty($data['email']) && User::where('email', $data['email'])->exists()) {
@@ -82,9 +76,6 @@ class AuthService
         return sendResponse('A Verification Email Has Been Sent To Your E-Mail Address. Please Verify To Login.');
     }
 
-    /**
-     * Social / provider login through the API.
-     */
     public function providerLogin(array $data)
     {
         $user = null;
@@ -149,9 +140,6 @@ class AuthService
         return new UserResource($user);
     }
 
-    /**
-     * Create a user for the legacy admin registration endpoint.
-     */
     public function registerAdminUser(array $data): User
     {
         return User::create([
@@ -161,9 +149,6 @@ class AuthService
         ]);
     }
 
-    /**
-     * Attempt a stateful web login for active users.
-     */
     public function attemptWebLogin(array $data, bool $remember = false): bool
     {
         return Auth::attempt([
@@ -192,9 +177,6 @@ class AuthService
         return sendResponse('Logged out successfully', false, 200);
     }
 
-    /**
-     * Register a user through the public web form.
-     */
     public function registerFrontend(array $data): User
     {
         $user = new User;
@@ -230,9 +212,6 @@ class AuthService
         return $user;
     }
 
-    /**
-     * Find or create a user from a Socialite user payload.
-     */
     public function findOrCreateSocialUser($getInfo, string $provider): User
     {
         $provider = strtolower($provider);

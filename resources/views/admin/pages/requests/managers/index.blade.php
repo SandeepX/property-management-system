@@ -3,50 +3,36 @@
 @section('title','All Requests')
 
 @section('content')
-    <!-- Site Content -->
     <div class="dt-content">
 
-        <!-- Grid breadcrumbs -->
         <div class="row dt-masonry">
 
-            <!-- Grid Item -->
             <div class="col-md-12 dt-masonry__item">
 
-                <!-- Breadcrumbs -->
 
                 <ol class="mb-0 breadcrumb">
                     <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Dashboard</a></li>
                     <li class="active breadcrumb-item"><a href="{{route('admin.request.index')}}">Requests</a> </li>
                 </ol>
-                <!-- /breadcrumbs -->
 
             </div>
-            <!-- /grid item -->
 
         </div>
-        <!-- /grid breadcrumbs -->
 
-        <!-- Page Header -->
         <div class="dt-page__header">
             <h1 class="dt-page__title"></h1>
         </div>
-        <!-- /page header -->
 
     @include('partials.messages')
 
-    <!-- Grid -->
         <div class="row dt-masonry">
 
 
-            <!-- Grid Item ,table-->
             <div class="col-md-12 dt-masonry__item">
-                <!-- Card -->
                 <div class="dt-card">
 
-                    <!-- Card Body -->
                     <div class="dt-card__body">
 
-                        <!-- Tables -->
                         <div class="table-responsive">
 
                             <table id="data-table" class="table table-striped table-bordered table-hover">
@@ -108,15 +94,11 @@
                             </table>
 
                         </div>
-                        <!-- /tables -->
 
                     </div>
-                    <!-- /card body -->
 
                 </div>
-                <!-- /card -->
             </div>
-            <!-- /grid item -->
 
 
         </div>
@@ -126,7 +108,6 @@
 
 @push('scripts')
 
-    <!--for data table-->
     <script src="{{asset('backend/node_modules/datatables.net/js/jquery.dataTables.js')}}"></script>
     <script src="{{asset('backend/assets/js/custom/data-table.js')}}"></script>
 

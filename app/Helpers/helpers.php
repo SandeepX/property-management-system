@@ -8,14 +8,6 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Str;
 
-/**
- * Send a response back
- *
- * @param  string  $message
- * @param  bool  $error
- * @param  int  $code
- * @return JsonResponse
- */
 function sendResponse($message, $error = false, $code = 200, ?array $parameters = null)
 {
     $response = [
@@ -33,31 +25,16 @@ function sendResponse($message, $error = false, $code = 200, ?array $parameters 
     return response()->json($response, 200);
 }
 
-/**
- * Public URL of an uploaded image or file on the current upload disk.
- *
- * @return string
- */
 function file_url($path, ?string $default = null)
 {
     return ImageService::url($path, $default);
 }
 
-/**
- * Convert url to proper path
- *
- * @return string
- */
 function photoToUrl($path, $directory_path = '/common/images/')
 {
     return file_url($path);
 }
 
-/**
- * Convert base64 to jpg
- *
- * @return string
- */
 function base64_to_jpeg($base64_string, $output_path)
 {
     $data = explode(',', $base64_string);
@@ -69,11 +46,6 @@ function base64_to_jpeg($base64_string, $output_path)
     return $filename;
 }
 
-/**
- * Get file extension from base64 string
- *
- * @return mixed
- */
 function get_extension_from_base64($base64_string)
 {
     $imageData = base64_decode($base64_string);
@@ -91,11 +63,6 @@ function get_extension_from_base64($base64_string)
     return $extensions[$mime_type];
 }
 
-/**
- * Generate an unique filename
- *
- * @return string
- */
 function generateFilename($path, $extension)
 {
     $filename = substr(hash('sha256', Str::random(), false), 0, 16).'.'.$extension;
@@ -106,15 +73,6 @@ function generateFilename($path, $extension)
     return $filename;
 }
 
-/**
- * Gera a paginação dos itens de um array ou collection.
- *
- * @param  array|Collection  $items
- * @param  int  $perPage
- * @param  int  $page
- * @param  array  $options
- * @return LengthAwarePaginator
- */
 function paginate($items, $perPage = 15, $page = null, $options = [])
 {
     $page = $page ?: (Paginator::resolveCurrentPage() ?: 1);
@@ -146,7 +104,6 @@ function androidPushNotification($token, $message, $options)
 
     $data = [
         'to' => $token,
-        // 'notification' => $notification,
         'data' => $options,
     ];
 

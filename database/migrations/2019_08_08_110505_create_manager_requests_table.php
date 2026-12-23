@@ -6,11 +6,6 @@ use Illuminate\Database\Migrations\Migration;
 
 class CreateManagerRequestsTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
     public function up()
     {
         Schema::create('manager_requests', function (Blueprint $table) {
@@ -33,11 +28,6 @@ class CreateManagerRequestsTable extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
     public function down()
     {
         Schema::dropIfExists('manager_requests');

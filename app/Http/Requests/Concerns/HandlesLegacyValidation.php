@@ -5,10 +5,6 @@ namespace App\Http\Requests\Concerns;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Validation\ValidationException;
 
-/**
- * Preserves the legacy web behaviour of redirecting back with validation
- * errors, old input and any controller-specific flash/session context.
- */
 trait HandlesLegacyValidation
 {
     protected function failedValidation(Validator $validator): void

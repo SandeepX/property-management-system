@@ -8,7 +8,6 @@ use App\Http\Controllers\Controller;
 
 class ContactMessageController extends Controller
 {
-    //
     public function getAllContactMessages(){
 
         $messages = ContactMessage::latest()->get();

@@ -9,5 +9,4 @@ class Testimonial extends Model
 {
     use HasActiveStatus;
 
-    //
 }

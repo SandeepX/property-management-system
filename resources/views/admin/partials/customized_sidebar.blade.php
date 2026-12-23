@@ -1,34 +1,24 @@
 <aside class="dt-customizer dt-drawer position-right">
     <div class="dt-customizer__inner">
 
-        <!-- Customizer Header -->
         <div class="dt-customizer__header">
 
-            <!-- Customizer Title -->
             <div class="dt-customizer__title">
                 <h3 class="mb-0">Theme Settings</h3>
             </div>
-            <!-- /customizer title -->
 
-            <!-- Close Button -->
             <button type="button" class="close" data-toggle="customizer">
                 <span aria-hidden="true">&times;</span>
             </button>
-            <!-- /close button -->
 
         </div>
-        <!-- /customizer header -->
 
-        <!-- Customizer Body -->
         <div class="dt-customizer__body ps-custom-scrollbar">
-            <!-- Customizer Body Inner  -->
             <div class="dt-customizer__body-inner">
 
-                <!-- Section -->
                 <section>
                     <h4>Theme</h4>
 
-                    <!-- List -->
                     <ul class="dt-list dt-list-sm" id="theme-chooser">
                         <li class="dt-list__item">
                             <div class="choose-option">
@@ -55,16 +45,12 @@
                             </div>
                         </li>
                     </ul>
-                    <!-- /list -->
 
                 </section>
-                <!-- /section -->
 
-                <!-- Section -->
                 <section>
                     <h4>Style</h4>
 
-                    <!-- List -->
                     <ul class="dt-list dt-list-sm">
                         <li class="dt-list__item d-none d-lg-block">
                             <div class="choose-option">
@@ -83,16 +69,12 @@
                             </div>
                         </li>
                     </ul>
-                    <!-- /list -->
 
                 </section>
-                <!-- /section -->
 
-                <!-- Section -->
                 <section id="theme-style-chooser">
                     <h4>Color</h4>
 
-                    <!-- List -->
                     <ul class="dt-list dt-list-sm dt-color-options">
                         <li class="dt-list__item">
                             <span class="dt-color-option" data-style="style-1"></span>
@@ -125,16 +107,12 @@
                             <span class="dt-color-option" data-style="style-10"></span>
                         </li>
                     </ul>
-                    <!-- /list -->
 
                 </section>
-                <!-- /section -->
 
-                <!-- Section -->
                 <section class="d-none d-lg-block" id="sidebar-layout">
                     <h4>Sidebar Layout</h4>
 
-                    <!-- List -->
                     <ul class="dt-list dt-list-sm">
                         <li class="dt-list__item">
                             <div class="choose-option">
@@ -161,16 +139,12 @@
                             </div>
                         </li>
                     </ul>
-                    <!-- /list -->
 
                 </section>
-                <!-- /section -->
 
-                <!-- Section -->
                 <section class="d-none d-lg-block" id="layout-chooser">
                     <h4>Layout</h4>
 
-                    <!-- List -->
                     <ul class="dt-list dt-list-sm">
                         <li class="dt-list__item">
                             <div class="choose-option">
@@ -197,16 +171,12 @@
                             </div>
                         </li>
                     </ul>
-                    <!-- /list -->
 
                 </section>
-                <!-- /section -->
 
-                <!-- Section -->
                 <section>
                     <h4>Nav Style</h4>
 
-                    <!-- List -->
                     <ul class="dt-list">
                         <li class="dt-list__item">
                             <div class="choose-option">
@@ -274,15 +244,11 @@
                             </div>
                         </li>
                     </ul>
-                    <!-- /list -->
 
                 </section>
-                <!-- /section -->
 
             </div>
-            <!-- /customizer body inner -->
         </div>
-        <!-- /customizer body -->
 
     </div>
 </aside>

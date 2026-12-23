@@ -2,9 +2,6 @@
 
 namespace App\Traits;
 
-/**
- * Reusable query scopes for models with a boolean "status" column.
- */
 trait HasActiveStatus
 {
     public function scopeActive($query)

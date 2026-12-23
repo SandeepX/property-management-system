@@ -482,9 +482,7 @@
 
     @include('frontend.pages.partials.emi-result-scripts')
 
-    {{-- Favourite toggle is handled by Alpine in resources/js/app-ui.js. --}}
 
-    <!--map scripts-->
     <script>
 
         let map;
@@ -496,7 +494,6 @@
             let propertyLatitude = "{{$propertyAddress->latitude}}";
             let propertyLongitude = "{{$propertyAddress->longitude}}";
 
-            // The location of nepal
             var location = {lat: parseFloat(propertyLatitude), lng: parseFloat(propertyLongitude)};
 
             var mapOptions = {
@@ -507,7 +504,6 @@
 
             map = new google.maps.Map(document.getElementById('map-location'),mapOptions);
 
-            // The marker, positioned at nepal
             cmarker = new google.maps.Marker({
                 position: location,
                 map: map,

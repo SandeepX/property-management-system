@@ -18,22 +18,12 @@ class SendNewsLetterMail implements ShouldQueue
     public $subscriber;
     public $newsLetterData;
 
-    /**
-     * Create a new job instance.
-     *
-     * @return void
-     */
     public function __construct($subscriber,$newsLetter)
     {
         $this->subscriber = $subscriber;
         $this->newsLetterData = $newsLetter;
     }
 
-    /**
-     * Execute the job.
-     *
-     * @return void
-     */
     public function handle()
     {
 
@@ -41,6 +31,5 @@ class SendNewsLetterMail implements ShouldQueue
 
         Mail::to($this->subscriber)->send($email);
 
-        //Mail::to( $this->emailAddress)->send(new NewsLetterMail($setting->email));
     }
 }

@@ -10,10 +10,6 @@ class DemoPropertySeeder extends Seeder
 {
     use SeedsDemoData;
 
-    /**
-     * Seed demo properties with galleries, addresses, owner details, floors,
-     * documents, features, and reviews.
-     */
     public function run(): void
     {
         $this->upgradeLegacyImages();
@@ -632,12 +628,6 @@ class DemoPropertySeeder extends Seeder
         }
     }
 
-    /**
-     * Replace legacy template image filenames on existing demo rows.
-     *
-     * Fresh databases insert the new names directly; this keeps previously
-     * seeded databases (including Docker volumes) pointing at existing files.
-     */
     protected function upgradeLegacyImages(): void
     {
         $propertyMap = [

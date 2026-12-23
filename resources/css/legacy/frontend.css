@@ -20,18 +20,10 @@ body {
 }
 
 
-/*
-
-primary-color: #003574;
-.color-primary-1 { color: #0156BB }
-.color-primary-2 { color: #004291 }
-.color-primary-3 { color: #002857 }
-.color-primary-4 { color: #001834 }
-
-secondary-color: #53ac53;
 
 
-*/
+
+
 
 hr {
     display: block;
@@ -229,7 +221,6 @@ button:focus {
 }
 
 
-/* header css starts */
 
 .fixed-header {
     background-color: #333;
@@ -238,7 +229,6 @@ button:focus {
     width: 100%;
     z-index: 100;
     border-bottom: 1px solid #eaeaea;
-    /*    filter: drop-shadow(2px 3px 6px #eaeaea);*/
 }
 
 .section-header-top {
@@ -346,7 +336,6 @@ button:focus {
     font-size: 13px; 
 } 
 
-/*#495057*/
 
 .city-search-header:focus {
     box-shadow: inset 0 0px 0px rgba(0, 0, 0, .075), 0 0 0px rgba(255, 255, 255, 0.5);
@@ -439,12 +428,6 @@ button:focus {
     transition: all .3s ease;
 }
 
-/*.dropdown-menu a:hover,
-.dropdown-menu a:active,
-.dropdown-menu a:focus,
-.dropdown-menu a:visited {
-    color: #53ac53;
-}*/
 
 .dropdown-item.active,
 .dropdown-item:active {
@@ -559,7 +542,6 @@ button:focus {
 }
 
 
-/* navigation css starts */
 
 .header-nav {
     margin: 0 auto;
@@ -626,13 +608,10 @@ button:focus {
 }
 
 
-/* navigation css ends */
 
 
-/* header css ends */
 
 
-/* index page css starts  */
 
 .map-div {
     height: 485px;
@@ -976,26 +955,7 @@ button:focus {
     font-size: 30px;
 }
 
-/*.on-sale {*/
-    /*background-color: #ff0000b3;*/
-    /*position: absolute;*/
-    /*left: 7px;*/
-    /*top: 7px;*/
-    /*border-radius: 50%;*/
-    /*width: 50px;*/
-    /*height: 50px;*/
-    /*filter: drop-shadow(1px 3px 3px #585858);*/
-/*}*/
 
-/*.on-sale p {*/
-    /*text-align: center;*/
-    /*line-height: 50px;*/
-    /*font-size: 14px;*/
-    /*font-weight: 600;*/
-    /*color: #fff;*/
-    /*margin-bottom: 0px;*/
-    /*text-transform: uppercase;*/
-/*}*/
 
 .on-sale
 {
@@ -1568,11 +1528,6 @@ button.overlay-link {
     letter-spacing: 0.6px;
     color: #8a8a8a;
 }
-/*
-.testimonial-carousel {
-    height: 365px;
-}
-*/
 .testimonial-carousel .owl-dots {
     margin-top: 0px!important;
 }
@@ -1672,10 +1627,8 @@ button.overlay-link {
 }
 
 
-/* index page css ends */
 
 
-/* map property search div starts */
 
 .search-map-section {
     margin-top: 137px;
@@ -1723,10 +1676,8 @@ button.overlay-link {
 }
 
 
-/* map property search div ends */
 
 
-/* footer section starts */
 
 .footer-sec {
     background: #002857;
@@ -1915,13 +1866,10 @@ button.overlay-link {
 }
 
 
-/* footer section ends */
 
 
-/* pre loader css starts  */
 
 
-/*preloader CSS*/
 
 #preloader {
     position: fixed;
@@ -2016,7 +1964,6 @@ button.overlay-link {
 .select-wrapper .select2-container{
     width: 100%;
 }
-/* pre loader css ends  */
 
 .first-parallax {
     background:
@@ -2127,7 +2074,6 @@ button.overlay-link {
 }
 
 
-/* login and register page css starts */
 
 .login-section {
     padding: 30px!important;
@@ -2340,10 +2286,8 @@ button.overlay-link {
 }
 
 
-/* login and register page css ends */
 
 
-/* breadcrumb css starts */
 
 .breadcrumb-section {
     background: #071b3d url("/frontend/img/incognito-breadcrumb.jpg") center/cover no-repeat;
@@ -2379,10 +2323,8 @@ button.overlay-link {
 }
 
 
-/* breadcrumb css ends */
 
 
-/* contact us page css strats */
 
 .contact-section {
     padding: 40px;
@@ -2467,10 +2409,8 @@ button.overlay-link {
 }
 
 
-/* contact us page css ends */
 
 
-/* about us page css starts  */
 
 .msg-ceo-section {
     padding: 60px 0px;
@@ -2599,10 +2539,8 @@ button.overlay-link {
 }
 
 
-/* about us page css ends */
 
 
-/* terms and condition page */
 
 .terms-condition-section {
     padding: 60px 0px;
@@ -2640,27 +2578,10 @@ button.overlay-link {
 }
 
 
-/*.terms-advance-search h5
-{
-    background-color: #003574;
-    color: #fff;
-    text-transform: uppercase;
-    text-align: center;
-    font-weight: 500;
-    margin-bottom: 0;
-    padding: 15px;
-    font-size: 18px;
-}
-.terms-advance-search
-{
-    margin-bottom: 20px;
-}*/
 
 
-/* terms and condition page */
 
 
-/* faq page css starts */
 
 .faq-section {
     padding: 60px 0px;
@@ -2823,10 +2744,8 @@ button.overlay-link {
 }
 
 
-/* faq page css ends */
 
 
-/* list property page css starts */
 
 .list-property-left-header {
     padding: 15px;
@@ -3026,10 +2945,8 @@ button.overlay-link {
 }
 
 
-/* list property page css ends */
 
 
-/* single page css starts  */
 
 .heading-single-properties {
     background-color: #fff;
@@ -3489,10 +3406,8 @@ button.overlay-link {
 }
 
 
-/* single page css ends */
 
 
-/* blog list page css starts */
 
 .blog-left-side {
     background-color: #fff;
@@ -3687,10 +3602,8 @@ button.overlay-link {
 }
 
 
-/* blog list css ends */
 
 
-/* single blog page css starts */
 
 .single-blog-wrapper figure {
     margin-bottom: 0px;
@@ -3855,10 +3768,8 @@ button.overlay-link {
 }
 
 
-/* single blog page css ends */
 
 
-/* emi calculator page css starts */
 
 .emi-calculator-div {
     background-color: #fff;
@@ -3941,10 +3852,8 @@ button.overlay-link {
 }
 
 
-/* emi calculator page css ends */
 
 
-/* pricing table page css starts */
 
 .pricing-table-section .pricing-3 .plan-1 {
     background-color: #10e498;
@@ -4099,10 +4008,8 @@ button.overlay-link {
 }
 
 
-/* pricing table page css ends */
 
 
-/* user dashboard css starts */
 
 .user-dashboard {
     padding-top: 10%;
@@ -4691,10 +4598,8 @@ td.action {
 }
 
 
-/* user dashboard css ends */
 
 
-/* chat css starts */
 
 .chat-wrapper {
     box-shadow: 0 0 10px rgba(199, 198, 198, 0.44);
@@ -4884,7 +4789,6 @@ td.action {
 .dropdown-menu {
     transition: all .3s ease;
 }
-/* chat css ends */
 
 .header-navigation .navbar-nav .nav-link {
     line-height: 86px;
@@ -4915,7 +4819,6 @@ td.action {
 
 
 
- /*paxi ko css*/
 
 label.error {
     display: block;
@@ -4946,7 +4849,6 @@ a.parent_images {
 }
 
 
-/*paxi ko css*/
 
 .deleteFloor{
     color: red;
@@ -5323,7 +5225,6 @@ ol.breadcrumb.bread-ol {
 }
 .owner-info-detail-item ul li {
     list-style: none;
-    /* font-weight: 500; */
 }
 .owner-info-detail-item ul li:before {
     content: "-";
@@ -5841,19 +5742,6 @@ span.select2.select2-container.select2-container--default {
     right: 1px;
     width: 20px;
 }
-/*.property-box-trend{
-    height: 400px;
-}*/
-/*.property-box-trend .add-photo-prop img
-{    
-    height: 400px;
-}*/
-/*.add-photo-prop {
-    display: block;
-    position: relative;
-    overflow: hidden;
-    height: 400px;
-}*/
 .map-navigation-wrapper.bot-50 {
     position: absolute;
     bottom: 50px;
@@ -5886,7 +5774,6 @@ span.select2.select2-container.select2-container--default {
     }
 }
 
-/* media query starts */
 
 @media (max-width: 320px) {
     .map-navigation-wrapper {
@@ -6497,11 +6384,7 @@ span.select2.select2-container.select2-container--default {
     margin-bottom: 0px;
 }
 
-/* media query ends */
 
-/* --------------------------------------------------------------------------
- | Responsive image and layout fixes
- | ------------------------------------------------------------------------ */
 
 .media-object {
     max-width: 100%;
@@ -6596,9 +6479,6 @@ span.select2.select2-container.select2-container--default {
     }
 }
 
-/* --------------------------------------------------------------------------
- | Recent properties sidebar section
- | ------------------------------------------------------------------------ */
 
 .recent-prop .recent-property-item {
     display: flex;

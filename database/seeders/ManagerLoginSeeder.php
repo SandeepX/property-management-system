@@ -9,9 +9,6 @@ class ManagerLoginSeeder extends Seeder
 {
     use SeedsRoleAccounts;
 
-    /**
-     * Seed the Manager login accounts (manager@incognito.test and manager2@incognito.test).
-     */
     public function run(): void
     {
         $this->ensureDemoLocations();

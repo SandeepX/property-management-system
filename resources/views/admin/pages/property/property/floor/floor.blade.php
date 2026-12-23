@@ -1,7 +1,5 @@
 <div class="tabs-container tabs-vertical">
 
-    <!-- Tab Navigation -->
-    <!-- Tab Navigation -->
     <ul class="nav nav-tabs flex-column" role="tablist">
         <li class="nav-item">
             <a class="nav-link active" data-toggle="tab" href="#add_floor" role="tab"
@@ -14,35 +12,27 @@
             </a>
         </li>
     </ul>
-    <!-- /tab navigation -->
 
 
-    <!-- Tab Content -->
         <div class="tab-content">
 
-            <!-- Tab Pane add floor-->
             <div id="add_floor" class="tab-pane active">
                 <div class="card-body">
-                    <!-- Form -->
                     <form id="floor_form" method="post" action="{{route('floors.store',$property->id)}}" enctype="multipart/form-data">
 
                     {{ csrf_field()}}
 
-                    <!-- Form Group -->
                     <div class="form-group">
                         <label for="floor_title">Title</label>
                         <input type="text" class="form-control" id="floor_title" name="floor_title" value="{{ old('floor_title') }}"
                                placeholder="Enter Floor Title">
                         <span class="text-danger">{{ $errors->first('floor_title') }}</span>
                     </div>
-                    <!-- /form group -->
 
-                    <!-- Form Group -->
                     <div class="form-group">
                         <label for="floor_description">Description</label>
                         <textarea class="form-control" id="summernote" rows="3" name="floor_description" placeholder="Short Description">{{ old('floor_description') }}</textarea>
                     </div>
-                    <!-- /form group -->
 
                     <div class="row">
                         <div class="col-xl-6">
@@ -122,7 +112,6 @@
                     <div class="row">
 
                         <div class="col-xl-6">
-                            <!-- Input Group -->
                             <div class="input-group mb-3">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text">Upload</span>
@@ -144,14 +133,11 @@
 
                 </div>
             </div>
-            <!-- /tab pane-->
 
-            <!-- Tab Pane floor all-->
             <div id="all_floor" class="tab-pane">
                 <div class="card-body">
 
                     <div id="floor-tab">
-                        <!-- Tables -->
                         <div class="table-responsive">
 
                             <table id="data-table" class="table table-striped table-bordered table-hover">
@@ -196,7 +182,6 @@
                             </table>
 
                         </div>
-                        <!-- /tables -->
                     </div>
 
                     <div id="dynamic-content" data-alpine-edit>
@@ -206,10 +191,8 @@
                 </div>
 
             </div>
-            <!-- /tab pane-->
 
         </div>
-        <!-- /tab content -->
 
 
 </div>

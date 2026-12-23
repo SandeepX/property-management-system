@@ -14,15 +14,8 @@ use App\Models\Testimonial;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
 
-/**
- * CRUD and presentation logic for editable site content (about, FAQs,
- * testimonials, sponsors, pricing, legal pages and global settings).
- */
 class SiteContentService
 {
-    /* ---------------------------------------------------------------------
-     | About Us
-     | -------------------------------------------------------------------*/
 
     public function updateAbout(array $data, ?UploadedFile $ceoImage = null, ?UploadedFile $bgImage = null): AboutUs
     {
@@ -43,9 +36,6 @@ class SiteContentService
         return $about;
     }
 
-    /**
-     * @return bool False when the column is not a supported image column.
-     */
     public function deleteAboutImage(string $column): bool
     {
         $about = AboutUs::first();
@@ -65,9 +55,6 @@ class SiteContentService
         return true;
     }
 
-    /* ---------------------------------------------------------------------
-     | FAQs
-     | -------------------------------------------------------------------*/
 
     public function storeFaq(array $data, bool $active): Faq
     {
@@ -97,9 +84,6 @@ class SiteContentService
         $faq->delete();
     }
 
-    /* ---------------------------------------------------------------------
-     | Testimonials
-     | -------------------------------------------------------------------*/
 
     public function storeTestimonial(array $data, bool $active, ?UploadedFile $image = null): Testimonial
     {
@@ -147,9 +131,6 @@ class SiteContentService
         $testimonial->status = $active;
     }
 
-    /* ---------------------------------------------------------------------
-     | Sponsors
-     | -------------------------------------------------------------------*/
 
     public function storeSponser(array $data, bool $active, ?UploadedFile $logo = null): Sponser
     {
@@ -195,9 +176,6 @@ class SiteContentService
         $sponser->status = $active;
     }
 
-    /* ---------------------------------------------------------------------
-     | Pricing plans
-     | -------------------------------------------------------------------*/
 
     public function storePricingPlan(array $data, bool $active, bool $featured): PricingPlan
     {
@@ -235,9 +213,6 @@ class SiteContentService
         $plan->features = ! empty($features) ? json_encode($features) : null;
     }
 
-    /* ---------------------------------------------------------------------
-     | Privacy policy
-     | -------------------------------------------------------------------*/
 
     public function storePrivacyPolicies(array $topics, array $descriptions): void
     {
@@ -263,9 +238,6 @@ class SiteContentService
         $policy->delete();
     }
 
-    /* ---------------------------------------------------------------------
-     | Terms & conditions
-     | -------------------------------------------------------------------*/
 
     public function storeTermConditions(array $topics, array $descriptions): void
     {
@@ -291,9 +263,6 @@ class SiteContentService
         $term->delete();
     }
 
-    /* ---------------------------------------------------------------------
-     | Site settings
-     | -------------------------------------------------------------------*/
 
     public function getSiteSetting(): SiteSetting
     {
@@ -330,9 +299,6 @@ class SiteContentService
         return $setting;
     }
 
-    /* ---------------------------------------------------------------------
-     | Helpers
-     | -------------------------------------------------------------------*/
 
     protected function replaceImage($model, string $column, ?UploadedFile $image): void
     {

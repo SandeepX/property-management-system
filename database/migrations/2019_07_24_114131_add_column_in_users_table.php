@@ -6,17 +6,9 @@ use Illuminate\Database\Migrations\Migration;
 
 class AddColumnInUsersTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
     public function up()
     {
         Schema::table('users', function (Blueprint $table) {
-            //
-           // $table->string('email')->nullable()->change();
-            //$table->string('password')->nullable()->change();
             $table->unsignedBigInteger('province_id')->after('password')->nullable();
             $table->unsignedBigInteger('district_id')->after('province_id')->nullable();
             $table->unsignedBigInteger('municipality_id')->after('district_id')->nullable();
@@ -33,15 +25,9 @@ class AddColumnInUsersTable extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
     public function down()
     {
         Schema::table('users', function (Blueprint $table) {
-            //
             $table->dropColumn([
                 'province_id',
                 'district_id',

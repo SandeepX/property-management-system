@@ -13,13 +13,7 @@ class ManagerRequestService
 {
     public function __construct(protected NotificationService $notifications) {}
 
-    /* ---------------------------------------------------------------------
-     | API entry points (property id supplied in request payload)
-     | -------------------------------------------------------------------*/
 
-    /**
-     * @return array{ok: bool, message: string}
-     */
     public function requestManagerForOwner(array $data, User $user): array
     {
         $property = Property::whereKey($data['property_id'])->ownedBy($user->id)->firstOrFail();
@@ -27,9 +21,6 @@ class ManagerRequestService
         return $this->requestManager($property, $user, $data['manager_email'], true);
     }
 
-    /**
-     * @return array{ok: bool, message: string}
-     */
     public function editManagerForOwner(array $data, User $user): array
     {
         $property = Property::whereKey($data['property_id'])->ownedBy($user->id)->firstOrFail();
@@ -37,9 +28,6 @@ class ManagerRequestService
         return $this->updateManager($property, $user, $data['manager_email'], true);
     }
 
-    /**
-     * @return array{ok: bool, message: string}
-     */
     public function deleteManagerForOwner($propertyId, User $user): array
     {
         $property = Property::verified()
@@ -50,9 +38,6 @@ class ManagerRequestService
         return $this->deleteManager($property, $user, true);
     }
 
-    /* ---------------------------------------------------------------------
-     | Web (frontend) entry points
-     | -------------------------------------------------------------------*/
 
     public function requestManagerForWeb(Property $property, User $user, string $managerEmail): array
     {
@@ -69,13 +54,7 @@ class ManagerRequestService
         return $this->deleteManager($property, $user, false);
     }
 
-    /* ---------------------------------------------------------------------
-     | Core business operations
-     | -------------------------------------------------------------------*/
 
-    /**
-     * @return array{ok: bool, message: string}
-     */
     public function requestManager(Property $property, User $user, string $managerEmail, bool $requireVerified = true): array
     {
         if ($requireVerified && $property->verify_status !== PropertyVerificationStatus::Verified->value) {
@@ -110,9 +89,6 @@ class ManagerRequestService
         return ['ok' => true, 'message' => $manager->name.' Has Been Requested As A Manager'];
     }
 
-    /**
-     * @return array{ok: bool, message: string}
-     */
     public function updateManager(Property $property, User $user, string $managerEmail, bool $requireVerified = true): array
     {
         if ($requireVerified && $property->verify_status !== PropertyVerificationStatus::Verified->value) {
@@ -154,9 +130,6 @@ class ManagerRequestService
         return ['ok' => true, 'message' => $manager->name.' Has Been Requested To Be New Manager.'];
     }
 
-    /**
-     * @return array{ok: bool, message: string}
-     */
     public function deleteManager(Property $property, User $user, bool $requireVerified = true): array
     {
         if ($requireVerified && $property->verify_status !== PropertyVerificationStatus::Verified->value) {
@@ -181,11 +154,6 @@ class ManagerRequestService
         return ['ok' => true, 'message' => 'Manager Has Been Requested To Remove'];
     }
 
-    /**
-     * Admin completes (or re-opens) a manager request.
-     *
-     * @return array{ok: bool, message: string}
-     */
     public function completeRequest(ManagerRequest $managerRequest, bool $completed): array
     {
         $property = Property::find($managerRequest->property_id);
@@ -232,9 +200,6 @@ class ManagerRequestService
         return User::role('Manager')->where('email', $email)->first();
     }
 
-    /**
-     * Existing pending request row for a property/owner pair, or a new model.
-     */
     protected function requestFor(Property $property, User $user): ManagerRequest
     {
         return ManagerRequest::where('user_id', $user->id)

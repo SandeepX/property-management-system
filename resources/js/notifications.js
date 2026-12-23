@@ -1,9 +1,3 @@
-/*
- * Alpine helper for notification "mark as read" actions.
- *
- * Replaces the old jQuery $.ajax calls with fetch(). The markup uses
- * x-data="notificationReader" and x-on:click="markRead($el.dataset.id)".
- */
 export function registerNotificationReader() {
     document.addEventListener('alpine:init', () => {
         if (!window.Alpine) {

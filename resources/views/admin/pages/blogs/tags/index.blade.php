@@ -3,53 +3,39 @@
 @section('title','All Tags')
 
 @section('content')
-    <!-- Site Content -->
     <div class="dt-content">
 
-        <!-- Grid breadcrumbs -->
         <div class="row dt-masonry">
 
-            <!-- Grid Item -->
             <div class="col-md-12 dt-masonry__item">
 
-                <!-- Breadcrumbs -->
 
                 <ol class="mb-0 breadcrumb">
                     <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Dashboard</a></li>
                     <li class="active breadcrumb-item"><a href="{{route('blogs-tag.index')}}">Tags</a> </li>
                 </ol>
-                <!-- /breadcrumbs -->
 
             </div>
-            <!-- /grid item -->
 
         </div>
-        <!-- /grid breadcrumbs -->
 
-        <!-- Page Header -->
         <div class="dt-page__header">
             <h1 class="dt-page__title"></h1>
         </div>
-        <!-- /page header -->
 
     @include('partials.messages')
 
-    <!-- Grid -->
         <div class="row dt-masonry">
 
 
-            <!-- Grid Item ,table-->
             <div class="col-md-12 dt-masonry__item">
-                <!-- Card -->
                 <div class="dt-card">
 
-                    <!-- Card Body -->
                     <div class="dt-card__body">
 
                         <a class="btn btn-primary pull-right" href="{{route('blogs-tag.create')}}" style="margin-bottom: 10px !important;" width="100%">
                             <i class="fa fa-plus"> </i>  Add
                         </a>
-                        <!-- Tables -->
                         <div class="table-responsive">
 
                             <table id="data-table" class="table table-striped table-bordered table-hover">
@@ -93,15 +79,11 @@
                             </table>
 
                         </div>
-                        <!-- /tables -->
 
                     </div>
-                    <!-- /card body -->
 
                 </div>
-                <!-- /card -->
             </div>
-            <!-- /grid item -->
 
 
         </div>
@@ -111,12 +93,10 @@
 
 @push('scripts')
 
-    <!--for data table-->
     <script src="{{asset('backend/node_modules/datatables.net/js/jquery.dataTables.js')}}"></script>
     <script src="{{asset('backend/assets/js/custom/data-table.js')}}"></script>
 
 
-    <!-- Sweet Alert -->
     <script src="{{asset('backend/node_modules/sweetalert2/dist/sweetalert2.js')}}"></script>
     <script>
         $(document).ready(function () {
@@ -142,14 +122,8 @@
                     reverseButtons: true
                 }).then((result) => {
                     if (result.value) {
-                        /* swalWithBootstrapButtons(
-                             'Deleted!',
-                             'Your file has been deleted.',
-                             'success'
-                         ),*/
                         $(".confirm_delete"+dataId).off("submit").submit();
                     } else if (
-                        // Read more about handling dismissals
                         result.dismiss === swal.DismissReason.cancel
                     ) {
                         swalWithBootstrapButtons(

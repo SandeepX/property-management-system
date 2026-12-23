@@ -9,17 +9,8 @@ use Intervention\Image\Drivers\Gd\Driver as GdDriver;
 use Intervention\Image\ImageManager;
 use RuntimeException;
 
-/**
- * Upload and delete images or files on the disk set by UPLOADS_DISK.
- *
- * UPLOADS_DISK=uploads (default) saves to public/ so old URLs keep working.
- * UPLOADS_DISK=minio (or s3) saves to the bucket set in the .env file.
- */
 trait HandlesFileUploads
 {
-    /**
-     * Sizes used for the small and medium copies of an image.
-     */
     protected function imageSizes(): array
     {
         return [
@@ -28,25 +19,16 @@ trait HandlesFileUploads
         ];
     }
 
-    /**
-     * Name of the disk that holds uploads.
-     */
     protected function uploadsDisk(): string
     {
         return (string) config('filesystems.uploads_disk', 'uploads');
     }
 
-    /**
-     * Folder inside the disk that holds uploads.
-     */
     protected function uploadsFolder(): string
     {
         return trim((string) config('filesystems.uploads.folder', 'common/images'), '/');
     }
 
-    /**
-     * True when the upload disk is on a cloud store (S3 or MinIO).
-     */
     protected function uploadsOnCloud(?string $disk = null): bool
     {
         $disk = $disk ?? $this->uploadsDisk();
@@ -54,9 +36,6 @@ trait HandlesFileUploads
         return config("filesystems.disks.{$disk}.driver") === 's3';
     }
 
-    /**
-     * Turn a stored name or a relative path into a full key inside the disk.
-     */
     protected function uploadKey(?string $path, ?string $folder = null): string
     {
         $path = ltrim((string) $path, '/');
@@ -74,9 +53,6 @@ trait HandlesFileUploads
         return $path;
     }
 
-    /**
-     * Save one uploaded file. Returns the key inside the disk.
-     */
     public function uploadFile(UploadedFile $file, ?string $folder = null): string
     {
         $key = $this->uploadKey($this->makeFileName($file), $folder);
@@ -86,9 +62,6 @@ trait HandlesFileUploads
         return $key;
     }
 
-    /**
-     * Save raw bytes as a file. Returns the key inside the disk.
-     */
     public function uploadFileContents(string $contents, string $fileName, ?string $folder = null): string
     {
         $key = $this->uploadKey($fileName, $folder);
@@ -98,9 +71,6 @@ trait HandlesFileUploads
         return $key;
     }
 
-    /**
-     * Save a base64 encoded file (API uploads). Returns the key inside the disk.
-     */
     public function uploadBase64File(string $base64, ?string $folder = null, bool $withCopies = false): string
     {
         [$contents, $extension] = $this->decodeBase64File($base64);
@@ -120,9 +90,6 @@ trait HandlesFileUploads
         return $key;
     }
 
-    /**
-     * Save an image plus its small and medium copies. Returns the key of the original.
-     */
     public function uploadImage(UploadedFile $file, ?string $folder = null): string
     {
         $key = $this->uploadFile($file, $folder);
@@ -139,9 +106,6 @@ trait HandlesFileUploads
         return $key;
     }
 
-    /**
-     * Delete one file. Returns true when the file was there and is gone.
-     */
     public function deleteFile(?string $path, ?string $folder = null): bool
     {
         if (empty($path) || filter_var($path, FILTER_VALIDATE_URL)) {
@@ -158,9 +122,6 @@ trait HandlesFileUploads
         return (bool) $storage->delete($key);
     }
 
-    /**
-     * Delete several files in one call.
-     */
     public function deleteFiles(array $paths, ?string $folder = null): bool
     {
         $deleted = true;
@@ -174,11 +135,6 @@ trait HandlesFileUploads
         return $deleted;
     }
 
-    /**
-     * Delete an image and its small and medium copies.
-     *
-     * The name has "WithCopies" so it never hides a class method named deleteImage.
-     */
     public function deleteImageWithCopies(?string $path, ?string $folder = null): bool
     {
         if (empty($path) || filter_var($path, FILTER_VALIDATE_URL)) {
@@ -195,9 +151,6 @@ trait HandlesFileUploads
         return $this->deleteFiles($paths, $folder);
     }
 
-    /**
-     * True when the file is on the upload disk.
-     */
     public function fileExists(?string $path, ?string $folder = null): bool
     {
         if (empty($path)) {
@@ -207,9 +160,6 @@ trait HandlesFileUploads
         return Storage::disk($this->uploadsDisk())->exists($this->uploadKey($path, $folder));
     }
 
-    /**
-     * Public URL of a stored file.
-     */
     public function fileUrl(?string $path, ?string $folder = null, ?string $default = null): string
     {
         if (empty($path)) {
@@ -237,9 +187,6 @@ trait HandlesFileUploads
         return asset($key);
     }
 
-    /**
-     * Read the bytes and the extension of a base64 string. Fails when the data is not valid.
-     */
     protected function decodeBase64File(string $base64): array
     {
         $payload = str_contains($base64, ',')
@@ -269,9 +216,6 @@ trait HandlesFileUploads
         return [$contents, $extensions[$mime] ?? 'jpg'];
     }
 
-    /**
-     * Base URL of a cloud bucket, built from the disk config when "url" is empty.
-     */
     protected function cloudBaseUrl(?string $disk = null): string
     {
         $config = (array) config('filesystems.disks.'.($disk ?? $this->uploadsDisk()));
@@ -300,9 +244,6 @@ trait HandlesFileUploads
         return $scheme.'://'.$bucket.'.'.$host;
     }
 
-    /**
-     * Build a safe, unique file name with the same extension as the upload.
-     */
     protected function makeFileName(UploadedFile $file): string
     {
         $name = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME));
@@ -312,9 +253,6 @@ trait HandlesFileUploads
             .($extension !== '' ? '.'.$extension : '');
     }
 
-    /**
-     * Write bytes to the disk and fail loudly when the write fails.
-     */
     protected function putFileContents(string $key, string $contents): void
     {
         $written = Storage::disk($this->uploadsDisk())->put($key, $contents);

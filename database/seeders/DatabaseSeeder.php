@@ -6,9 +6,6 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
         $this->call(RoleSeeder::class);
@@ -16,7 +13,6 @@ class DatabaseSeeder extends Seeder
         $this->call(AboutUsSeeder::class);
         $this->call(TeamCategorySeeder::class);
 
-        // Idempotent demo data for local development and Docker stacks.
         $this->call(DemoLocationSeeder::class);
         $this->call(DemoPropertyTaxonomySeeder::class);
         $this->call(AdminLoginSeeder::class);

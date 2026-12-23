@@ -9,5 +9,4 @@ class Sponser extends Model
 {
     use HasActiveStatus;
 
-    //
 }

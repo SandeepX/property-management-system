@@ -2,9 +2,6 @@
 
 namespace App\Enums;
 
-/**
- * Generic active / enabled flag backed by a boolean database column.
- */
 enum ActiveStatus: int
 {
     case Inactive = 0;
@@ -36,17 +33,11 @@ enum ActiveStatus: int
         return $value ? self::Active : self::Inactive;
     }
 
-    /**
-     * @return array<int, int>
-     */
     public static function values(): array
     {
         return array_map(fn (self $case) => $case->value, self::cases());
     }
 
-    /**
-     * @return array<int, string>
-     */
     public static function options(): array
     {
         return [

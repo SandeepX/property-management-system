@@ -14,9 +14,6 @@ use Illuminate\Support\Str;
 
 class BlogService
 {
-    /* ---------------------------------------------------------------------
-     | Blogs
-     | -------------------------------------------------------------------*/
 
     public function storeBlog(array $data, bool $isPublished, ?UploadedFile $image = null): Blog
     {
@@ -89,9 +86,6 @@ class BlogService
         $blog->isPublished = $isPublished ? PublishStatus::Published->value : PublishStatus::Draft->value;
     }
 
-    /* ---------------------------------------------------------------------
-     | Categories
-     | -------------------------------------------------------------------*/
 
     public function storeCategory(array $data, bool $active): BlogCategory
     {
@@ -126,9 +120,6 @@ class BlogService
         $category->status = $active;
     }
 
-    /* ---------------------------------------------------------------------
-     | Tags
-     | -------------------------------------------------------------------*/
 
     public function storeTag(array $data, bool $active): BlogTag
     {
@@ -163,9 +154,6 @@ class BlogService
         $tag->status = $active;
     }
 
-    /* ---------------------------------------------------------------------
-     | Reviews
-     | -------------------------------------------------------------------*/
 
     public function storeReview(Blog $blog, array $data, User $user): BlogReview
     {

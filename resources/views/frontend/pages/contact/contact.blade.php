@@ -114,16 +114,13 @@
         </div>
     </section>
 
-    <!--section-subscribe-->
     @include('frontend.pages.home.sections.section-subscribe')
-    <!--/section-subscribe-->
 
 
 
 @endsection
 
 @push('scripts')
-    <!--jquery validation-->
     <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
     <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/additional-methods.min.js"></script>
 
@@ -131,7 +128,7 @@
 
         $(document).ready(function () {
 
-            $('#contact_form').validate({ // initialize the plugin
+            $('#contact_form').validate({ 
                 rules: {
                     name: {
                         required: true,

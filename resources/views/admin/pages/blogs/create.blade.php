@@ -3,62 +3,44 @@
 @section('title','Add Blog')
 
 @section('content')
-    <!-- Site Content -->
     <div class="dt-content">
 
-        <!-- Grid breadcrumbs -->
         <div class="row dt-masonry">
 
-            <!-- Grid Item -->
             <div class="col-md-12 dt-masonry__item">
 
-                <!-- Breadcrumbs -->
 
                 <ol class="mb-0 breadcrumb">
                     <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Dashboard</a></li>
                     <li class="breadcrumb-item"><a href="{{route('blogs.index')}}">Blogs</a> </li>
                     <li class="active breadcrumb-item"><a href="{{route('blogs.create')}}">Create</a> </li>
                 </ol>
-                <!-- /breadcrumbs -->
 
             </div>
-            <!-- /grid item -->
 
         </div>
-        <!-- /grid breadcrumbs -->
 
-        <!-- Page Header -->
         <div class="dt-page__header">
             <h1 class="dt-page__title"></h1>
         </div>
-        <!-- /page header -->
 
     @include('partials.messages')
 
-    <!-- Grid -->
         <div class="row dt-masonry">
 
-            <!-- Grid Item ,form-->
             <div class="col-md-12 dt-masonry__item ">
-                <!-- Card -->
                 <div class="dt-card">
 
-                    <!-- Card Header -->
                     <div class="dt-card__header">
 
-                        <!-- Card Heading -->
                         <div class="dt-card__heading">
                             <h3 class="dt-card__title">Add Blog</h3>
                         </div>
-                        <!-- /card heading -->
 
                     </div>
-                    <!-- /card header -->
 
-                    <!-- Card Body -->
                     <div class="dt-card__body">
 
-                        <!-- Form -->
                         <form id="form" method="post" action="{{route('blogs.store')}}" enctype="multipart/form-data">
 
                         {{ csrf_field()}}
@@ -66,25 +48,21 @@
                             <div class="row">
                                 <div class="col-6">
 
-                                    <!-- Form Group -->
                                     <div class="form-group">
                                         <label for="title">Title</label>
                                         <input type="text" class="form-control" id="title" name="title" value="{{ old('title') }}"
                                                placeholder="Enter Blog Title">
                                     </div>
-                                    <!-- /form group -->
 
                                 </div>
 
                                 <div class="col-6">
 
-                                    <!-- Form Group -->
                                     <div class="form-group">
                                         <label for="subtitle">Subtitle</label>
                                         <input type="text" class="form-control" id="subtitle" name="subtitle" value="{{ old('subtitle') }}"
                                                placeholder="Enter Blog Subtitle">
                                     </div>
-                                    <!-- /form group -->
 
                                 </div>
                             </div>
@@ -115,28 +93,22 @@
 
                                 <div class="col-6">
 
-                                    <!-- Form Group -->
                                     <div class="form-group">
                                         <label for="author">Author</label>
                                         <input type="text" class="form-control" id="author" name="author" value="{{ old('author') }}"
                                                placeholder="Enter Author Full Name">
                                     </div>
-                                    <!-- /form group -->
 
                                 </div>
                             </div>
 
-                            <!-- Form Group -->
                             <div class="form-group">
                                 <label for="description">Description</label>
 
                                 <textarea id="summernote" name="description" rows="3" class="form-control">{{ old('description') }}</textarea>
                             </div>
-                            <!-- /form group -->
 
-                            <!-- Form Group -->
                             <div class="form-group">
-                                <!-- Input Group -->
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text">Upload</span>
@@ -151,7 +123,6 @@
                                 </div>
 
                             </div>
-                            <!-- /form group -->
 
 
                             <div class="form-group">
@@ -176,27 +147,22 @@
 
 
 
-                            <!-- form group -->
                             <div class="form-group">
 
-                                <!-- Checkbox -->
                                 <div class="custom-control custom-checkbox mb-3">
                                     <input type="checkbox" id="customcheckboxInline5"
                                            name="isPublished"
                                            class="custom-control-input">
                                     <label class="custom-control-label" for="customcheckboxInline5">Publish</label>
                                 </div>
-                                <!-- /checkbox -->
                             </div>
 
                             <button class="btn btn-primary" type="submit">Add</button>
 
 
                         </form>
-                        <!-- /form -->
 
                     </div>
-                    <!-- /card body -->
                 </div>
             </div>
 

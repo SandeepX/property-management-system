@@ -58,7 +58,6 @@ test('request manager rejects non manager and unverified property', function () 
     $this->assertFalse($unverified['ok']);
     $this->assertSame('Please verify your property first.', $unverified['message']);
 
-    // The web flow does not require an already verified property.
     $web = $service->requestManagerForWeb($unverifiedProperty, $owner, $manager->email);
     $this->assertTrue($web['ok']);
     $this->assertDatabaseHas('manager_requests', [

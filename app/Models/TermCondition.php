@@ -9,5 +9,4 @@ class TermCondition extends Model
 {
     use HasActiveStatus;
 
-    //
 }

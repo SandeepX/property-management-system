@@ -6,20 +6,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class Blog extends Model
 {
-    // Get the category that owns the blog.
     public function category()
     {
         return $this->belongsTo('App\Models\BlogCategory', 'category_id');
     }
 
-    // get the tags of the blog
     public function tags()
     {
         return $this->belongsToMany('App\Models\BlogTag', 'blogs-tags',
             'blog_id', 'tag_id')->withTimestamps();
     }
 
-    // get reviews for the blog
     public function reviews()
     {
         return $this->hasMany('App\Models\BlogReview', 'blog_id');

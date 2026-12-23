@@ -7,17 +7,8 @@ use Illuminate\Foundation\Application;
 
 trait CreatesApplication
 {
-    /**
-     * Creates the application.
-     *
-     * @return Application
-     */
     public function createApplication()
     {
-        // PHPUnit writes <env> overrides to $_ENV/getenv(). Containers with
-        // variables_order=EGPCS also populate $_SERVER from the runtime
-        // environment, and Laravel's Env repository prefers $_SERVER. Sync the
-        // phpunit.xml testing values before bootstrapping the application.
         foreach ([
             'APP_ENV',
             'APP_MAINTENANCE_DRIVER',

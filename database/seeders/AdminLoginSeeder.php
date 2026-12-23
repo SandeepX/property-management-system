@@ -9,9 +9,6 @@ class AdminLoginSeeder extends Seeder
 {
     use SeedsRoleAccounts;
 
-    /**
-     * Seed the Super Admin login account (admin@incognito.test / password123).
-     */
     public function run(): void
     {
         $this->ensureDemoLocations();

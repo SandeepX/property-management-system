@@ -35,9 +35,6 @@ class PropertyService
 {
     public function __construct(protected NotificationService $notifications) {}
 
-    /* ---------------------------------------------------------------------
-     | API listing / detail / dashboard
-     | -------------------------------------------------------------------*/
 
     public function authenticateBearer(?string $bearerToken): void
     {
@@ -87,7 +84,6 @@ class PropertyService
             return sendResponse('User unauthenticated.', true, 200);
         }
 
-        // $id can be either the primary key or the slug.
         $property = Property::find($id) ?: Property::where('slug', $id)->first();
 
         if (! $property) {
@@ -140,9 +136,6 @@ class PropertyService
         return new MinimalPropertyCollection($properties);
     }
 
-    /* ---------------------------------------------------------------------
-     | API property create / update
-     | -------------------------------------------------------------------*/
 
     public function saveApiProperty(array $data, bool $isUpdate)
     {
@@ -194,8 +187,6 @@ class PropertyService
             $property->featured_image = ImageService::saveBase64Image($data['featured_image'], true);
         }
 
-        // Existing compatibility behaviour: API-created properties are
-        // considered verified immediately.
         $property->verify_status = PropertyVerificationStatus::Verified->value;
 
         $property->save();
@@ -250,9 +241,6 @@ class PropertyService
         return new PropertyResource($property);
     }
 
-    /* ---------------------------------------------------------------------
-     | Reviews
-     | -------------------------------------------------------------------*/
 
     public function getUserRating($propertyId, User $user)
     {
@@ -355,9 +343,6 @@ class PropertyService
         return sendResponse('Image has been deleted.');
     }
 
-    /* ---------------------------------------------------------------------
-     | Metadata / information / floors / documents
-     | -------------------------------------------------------------------*/
 
     public function getPropertyDetails()
     {
@@ -553,9 +538,6 @@ class PropertyService
         return sendResponse('No document found', true, 200);
     }
 
-    /* ---------------------------------------------------------------------
-     | Dashboard collections
-     | -------------------------------------------------------------------*/
 
     public function getFeaturedProperties()
     {
@@ -578,9 +560,6 @@ class PropertyService
         return MinimalPropertyResource::collection($properties);
     }
 
-    /* ---------------------------------------------------------------------
-     | Frontend search helpers
-     | -------------------------------------------------------------------*/
 
     public function homeSearch(array $filters)
     {
@@ -631,8 +610,6 @@ class PropertyService
             $query->whereBetween('area_size', [$minArea, $maxArea]);
         }
 
-        // Legacy quirk preserved: unverified properties are only filtered out
-        // when no explicit sort option is supplied.
         switch ($filters['sort_by'] ?? null) {
             case 'newest':
                 $query->latest();
@@ -653,9 +630,6 @@ class PropertyService
         return $query->paginate(15);
     }
 
-    /* ---------------------------------------------------------------------
-     | Web (frontend) property CRUD
-     | -------------------------------------------------------------------*/
 
     public function userProperties(User $user, int $perPage = 10)
     {
@@ -750,7 +724,6 @@ class PropertyService
             }
         }
 
-        // Legacy behaviour: properties edited by their owner remain verified.
         $property->verify_status = PropertyVerificationStatus::Verified->value;
         $property->save();
 
@@ -823,9 +796,6 @@ class PropertyService
         }
     }
 
-    /* ---------------------------------------------------------------------
-     | Frontend floor plans / information / reviews / documents / requests
-     | -------------------------------------------------------------------*/
 
     public function storeWebFloor(Property $property, array $data, ?UploadedFile $image = null): PropertyFloorPlan
     {
@@ -1024,9 +994,6 @@ class PropertyService
         return $request;
     }
 
-    /* ---------------------------------------------------------------------
-     | Admin property CRUD
-     | -------------------------------------------------------------------*/
 
     public function storeAdminProperty(
         array $data,
@@ -1192,11 +1159,6 @@ class PropertyService
         ];
     }
 
-    /**
-     * Reducing-balance EMI calculation used by the public calculator.
-     *
-     * @return array<string, float|int|string|null>
-     */
     public function calculateEmi(array $data): array
     {
         $totalAmount = (float) $data['total_amount'];
@@ -1289,9 +1251,6 @@ class PropertyService
         $this->notifications->notifyAdminsOfPropertyVerification($property);
     }
 
-    /**
-     * @return array{0: mixed, 1: mixed}
-     */
     protected function splitPropertyType(string $propertyType): array
     {
         $parts = explode(',', $propertyType);
@@ -1306,9 +1265,6 @@ class PropertyService
         return empty($filtered) ? null : json_encode($filtered);
     }
 
-    /* ---------------------------------------------------------------------
-     | Helpers
-     | -------------------------------------------------------------------*/
 
     public function canManageProperty(Property $property, User $user): bool
     {

@@ -84,11 +84,9 @@
 
     @include('scipts.property-scritps')
 
-    <!--for redirecting to specific tab-->
     <script>
         $(function () {
             let tabName = "<?php echo session('tabName'); ?>";
-            //console.log(tabName);
             if (tabName){
                 $('.nav-pills a[href="#' +tabName+ '"]').tab('show');
                 $('.nav-pills a[href="#' +tabName+ '"]').trigger('click');

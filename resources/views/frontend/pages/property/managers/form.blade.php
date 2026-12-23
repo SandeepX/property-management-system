@@ -1,4 +1,3 @@
-<!-- Form -->
 <form id="manager_form" method="post" action="{{route('user.property.manager.request')}}">
     {{ csrf_field()}}
     <div class="row">

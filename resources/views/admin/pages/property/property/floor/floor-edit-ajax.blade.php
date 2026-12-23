@@ -4,21 +4,17 @@
 
     <input type="hidden" name="_method" value="PUT">
 
-<!-- Form Group -->
     <div class="form-group">
         <label for="floor_title">Title</label>
         <input type="text" class="form-control" id="floor_title" name="floor_title" value="{{ $floor->floor_title }}"
                placeholder="Enter Property Title">
         <span class="text-danger">{{ $errors->first('floor_title') }}</span>
     </div>
-    <!-- /form group -->
 
-    <!-- Form Group -->
     <div class="form-group">
         <label for="floor_description">Description</label>
         <textarea class="form-control" id="summernote" rows="3" name="floor_description" placeholder="Short Description">{{ $floor->floor_description}}</textarea>
     </div>
-    <!-- /form group -->
 
     <div class="row">
         <div class="col-xl-6">
@@ -98,7 +94,6 @@
     <div class="row">
 
         <div class="col-xl-6">
-            <!-- Input Group -->
             <div class="input-group mb-3">
                 <div class="input-group-prepend">
                     <span class="input-group-text">Upload</span>

@@ -26,9 +26,6 @@ trait CreatesDomainData
         $this->seed(RoleSeeder::class);
     }
 
-    /**
-     * @return array{province: Province, district: District, municipal: Municipal}
-     */
     protected function makeLocation(): array
     {
         $suffix = Str::lower(Str::random(6));
@@ -194,9 +191,6 @@ trait CreatesDomainData
         return $request;
     }
 
-    /**
-     * @return array{category: PropertyCategory, subcategory: PropertySubCategory, status: PropertyStatus}
-     */
     protected function makeTaxonomy(): array
     {
         $suffix = Str::lower(Str::random(6));

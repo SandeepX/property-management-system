@@ -11,9 +11,6 @@ use Illuminate\Support\Str;
 
 class PropertyTaxonomyService
 {
-    /* ---------------------------------------------------------------------
-     | Categories
-     | -------------------------------------------------------------------*/
 
     public function storeCategory(array $data, bool $active): PropertyCategory
     {
@@ -46,9 +43,6 @@ class PropertyTaxonomyService
         $category->status = $active;
     }
 
-    /* ---------------------------------------------------------------------
-     | Subcategories
-     | -------------------------------------------------------------------*/
 
     public function storeSubCategory(array $data, bool $active): PropertySubCategory
     {
@@ -83,9 +77,6 @@ class PropertyTaxonomyService
         $subCategory->status = $active;
     }
 
-    /* ---------------------------------------------------------------------
-     | Sale statuses
-     | -------------------------------------------------------------------*/
 
     public function storeStatus(array $data): PropertyStatus
     {
@@ -116,9 +107,6 @@ class PropertyTaxonomyService
         $status->slug = Str::slug($data['title'], '-');
     }
 
-    /* ---------------------------------------------------------------------
-     | Features
-     | -------------------------------------------------------------------*/
 
     public function storeFeature(array $data): PropertyFeature
     {

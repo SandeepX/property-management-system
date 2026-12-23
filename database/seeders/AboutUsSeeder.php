@@ -7,9 +7,6 @@ use Illuminate\Support\Facades\DB;
 
 class AboutUsSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         if (DB::table('about_us')->exists()) {

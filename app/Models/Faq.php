@@ -9,5 +9,4 @@ class Faq extends Model
 {
     use HasActiveStatus;
 
-    //
 }

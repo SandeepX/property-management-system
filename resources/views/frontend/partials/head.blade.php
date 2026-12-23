@@ -14,7 +14,6 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 
 
-<!-- Global site tag (gtag.js) - Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=UA-147742282-1"></script>
 <script>
     window.dataLayer = window.dataLayer || [];
@@ -43,13 +42,10 @@
 @vite('resources/css/frontend-theme.css')
 
 
-<!-- multiple select CSS -->
 <link rel="stylesheet" href="{{ asset('backend/assets/css/custom/select2.min.css') }}" >
 
-<!-- Summernote CSS -->
 <link href="{{asset('backend/node_modules/summernote/dist/summernote-bs4.css')}}" rel="stylesheet">
 
-<!-- Magnific Popup core CSS file -->
 <link rel="stylesheet" href="{{asset('frontend/css/magnific-popup.css')}}">
 
 @livewireStyles

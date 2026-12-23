@@ -23,9 +23,6 @@ class UserService
         protected ManagerRequestService $managerRequests
     ) {}
 
-    /* ---------------------------------------------------------------------
-     | API profile operations
-     | -------------------------------------------------------------------*/
 
     public function getUserDetails()
     {
@@ -105,9 +102,6 @@ class UserService
         return sendResponse('Manager Request Has Been Sent.', false, 200);
     }
 
-    /**
-     * @return bool False when the user is already a manager.
-     */
     public function requestToBeManager(User $user): bool
     {
         if ($user->hasRole('Manager')) {
@@ -194,9 +188,6 @@ class UserService
         );
     }
 
-    /**
-     * @return bool True when the property is now favourited, false when removed.
-     */
     public function toggleFavouriteWeb(Property $property, User $user): bool
     {
         $alreadyFav = $user->favProperties()->wherePivot('property_id', $property->id)->exists();
@@ -275,9 +266,6 @@ class UserService
         return sendResponse($result['message'], ! $result['ok'], 200);
     }
 
-    /* ---------------------------------------------------------------------
-     | Manager request API operations (delegated)
-     | -------------------------------------------------------------------*/
 
     public function requestManager(array $data, User $user)
     {
@@ -300,9 +288,6 @@ class UserService
         return sendResponse($result['message'], ! $result['ok'], 200);
     }
 
-    /* ---------------------------------------------------------------------
-     | Frontend profile operations
-     | -------------------------------------------------------------------*/
 
     public function updateFrontendProfile(array $data, User $user, ?UploadedFile $image = null): void
     {
@@ -344,9 +329,6 @@ class UserService
         $user->save();
     }
 
-    /* ---------------------------------------------------------------------
-     | Admin user management
-     | -------------------------------------------------------------------*/
 
     public function adminCreateUser(array $data, ?UploadedFile $image = null): User
     {
@@ -374,9 +356,6 @@ class UserService
         return $user;
     }
 
-    /**
-     * @return array{ok: bool, message: string}
-     */
     public function adminUpdateUser(User $user, array $data, ?UploadedFile $image = null): array
     {
         $user->name = $data['name'];
@@ -461,9 +440,6 @@ class UserService
         $user->save();
     }
 
-    /**
-     * @return array{ok: bool, message: string}
-     */
     public function assignManager(User $user): array
     {
         if ($user->hasRole('Manager')) {
@@ -479,9 +455,6 @@ class UserService
         return ['ok' => true, 'message' => 'User has been assigned as manager.'];
     }
 
-    /* ---------------------------------------------------------------------
-     | Helpers
-     | -------------------------------------------------------------------*/
 
     protected function normalizeUrl(string $url): string
     {

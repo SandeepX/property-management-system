@@ -9,5 +9,4 @@ class PricingPlan extends Model
 {
     use HasActiveStatus;
 
-    //
 }

@@ -6,15 +6,9 @@ use Illuminate\Database\Migrations\Migration;
 
 class AddVerifiedToPropertiesTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
     public function up()
     {
         Schema::table('properties', function (Blueprint $table) {
-            //
             $table->enum('verify_status',['verified','pending','unverified'])->after('status')->default('unverified')->nullable();
             $table->timestamp('verified_at')->after('verify_status')->nullable();
 
@@ -27,15 +21,9 @@ class AddVerifiedToPropertiesTable extends Migration
 
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
     public function down()
     {
         Schema::table('properties', function (Blueprint $table) {
-            //
             $table->dropColumn([
                 'verify_status',
                 'verified_at',

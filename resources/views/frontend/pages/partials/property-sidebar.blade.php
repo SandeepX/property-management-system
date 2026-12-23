@@ -38,7 +38,6 @@
                 </div>
             </div>
 
-            {{--<button class="btn single-prop-emi-calculator-btn" type="submit" data-toggle="collapse" data-target="#calculate-id" aria-expanded="false" aria-controls="calculate-id">Calculate</button>--}}
             <button class="btn single-prop-emi-calculator-btn" type="submit">Calculate</button>
 
         </div>

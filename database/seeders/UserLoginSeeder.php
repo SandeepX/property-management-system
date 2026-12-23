@@ -9,9 +9,6 @@ class UserLoginSeeder extends Seeder
 {
     use SeedsRoleAccounts;
 
-    /**
-     * Seed the owner (User role) login accounts (user@incognito.test and user2@incognito.test).
-     */
     public function run(): void
     {
         $this->ensureDemoLocations();

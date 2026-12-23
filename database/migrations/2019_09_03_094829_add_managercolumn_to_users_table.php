@@ -6,29 +6,17 @@ use Illuminate\Database\Migrations\Migration;
 
 class AddManagercolumnToUsersTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
     public function up()
     {
         Schema::table('users', function (Blueprint $table) {
-            //
             $table->enum('manager_status',['yes','pending','no'])->after('status')->default('no')->nullable();
 
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
     public function down()
     {
         Schema::table('users', function (Blueprint $table) {
-            //
             $table->dropColumn([
                 'manager_status',
             ]);

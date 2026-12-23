@@ -7,8 +7,6 @@
         <a href="#" class="search-loca-a"><i class="fas fa-search-location"></i></a>
     </div> 
     <div id="mapCanvas" class="map-div" data-dismiss="alert" aria-label="Close"></div>
-    <!-- <input id="pac-input" class="controls" type="text" placeholder="Search Box">
-    <div id="mapCanvas" class="map-div"></div> -->
 
     <div class="container-fluid">
         <div class="row">

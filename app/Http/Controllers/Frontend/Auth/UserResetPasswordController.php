@@ -13,7 +13,6 @@ use Password;
 
 class UserResetPasswordController extends Controller
 {
-    //
     use ResetsPasswords;
 
     protected $redirectTo = '/';

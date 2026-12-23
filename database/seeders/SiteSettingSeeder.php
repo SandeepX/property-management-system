@@ -7,9 +7,6 @@ use Illuminate\Support\Facades\DB;
 
 class SiteSettingSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         if (DB::table('site_settings')->exists()) {

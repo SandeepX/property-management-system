@@ -53,8 +53,6 @@
                     </div>
                     <div class="col-lg-12">
                         <div class="form-group">
-                            {{-- Select2 is a jQuery plugin. Keep the element out of Livewire
-                                 morphing and sync its value into Livewire with Alpine. --}}
                             <select
                                 id="municipal"
                                 class="form-control"

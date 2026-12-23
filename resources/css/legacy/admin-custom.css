@@ -6,10 +6,6 @@
     width: 100%;
     position: relative;
 }
-/*
-#tab-pane-2 .map_tab{
-    height: ;
-}*/
 .disabled {
     pointer-events: none;
     cursor: default;
@@ -97,7 +93,6 @@ select.error{
     color:#757575 !important;
 }
 
-/*daiko change*/
 #image_preview{
     margin: 0 -5px;
     margin-bottom: 20px;
@@ -150,7 +145,6 @@ select.error{
     transition: all .3s ease-in;
 }
 
-/*dbimages*/
 .db_images{
     margin: 0 -5px;
     margin-bottom: 20px;
@@ -177,7 +171,6 @@ select.error{
     transition: all .3s ease-in;
 }
 
-/*for document */
 label.error{
     color: red !important;
 }
@@ -338,9 +331,6 @@ label.error{
     float: right;
     border-radius: 0px!important;
 }
-/* --------------------------------------------------------------------------
- | Admin dashboard
- | ------------------------------------------------------------------------ */
 
 .admin-dashboard .dashboard-header-actions {
     display: flex;

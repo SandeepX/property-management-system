@@ -1,10 +1,3 @@
-/*
- * Shared Alpine.js helpers for app UI behaviour.
- *
- * The layout <body> uses x-data="appUI" with delegated click/change/input/submit
- * handlers. This replaces the old inline jQuery AJAX scripts while keeping the
- * existing jQuery plugins (validation, Select2, Summernote, DataTables, maps).
- */
 
 function csrfToken() {
     return document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
@@ -101,7 +94,6 @@ export function registerAppUI() {
 
         window.Alpine.data('appUI', () => ({
             init() {
-                // Populate districts when a create form re-renders with an old province.
                 const province = document.getElementById('province');
                 const district = document.getElementById('district');
 
@@ -164,8 +156,6 @@ export function registerAppUI() {
 
                 const editButton = target.closest('.edit-button, .edit_btn');
                 if (editButton) {
-                    // Only handle pages that opt in with data-alpine-edit. Other admin
-                    // pages keep their existing inline edit handlers.
                     const target = this.dynamicTarget();
                     const href = editButton.getAttribute('href');
                     if (!target || !href) return;

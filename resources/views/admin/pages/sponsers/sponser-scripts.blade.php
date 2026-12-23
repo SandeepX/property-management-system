@@ -1,13 +1,11 @@
-<!--jquery validation-->
 <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
 <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/additional-methods.min.js"></script>
 
 
 <script>
-    //for create
     $(document).ready(function () {
 
-        $('#form').validate({ // initialize the plugin
+        $('#form').validate({ 
             rules: {
 
                 company_name:"required",
@@ -33,10 +31,9 @@
 
     });
 
-    //for edit
     $(document).ready(function () {
 
-        $('#edit_form').validate({ // initialize the plugin
+        $('#edit_form').validate({ 
             rules: {
 
                 company_name:"required",
@@ -59,7 +56,6 @@
     });
 </script>
 
-<!--wysiwg scripts-->
 <script src="{{asset('backend/node_modules/summernote/dist/summernote-bs4.js')}}"></script>
 <script>
     jQuery(function ($) {

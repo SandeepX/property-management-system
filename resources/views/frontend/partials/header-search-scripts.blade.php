@@ -1,4 +1,3 @@
-{{--select2 js--}}
 <script src="{{asset('backend/assets/js/my-scripts/select2.min.js')}}"></script>
 <script>
     $(document).ready(function() {
@@ -13,7 +12,6 @@
 
             e.preventDefault();
 
-            //only forward search if keyword is not empty
 
             let keyword =$("#nav_search_form input[name='search']" ).val();
 

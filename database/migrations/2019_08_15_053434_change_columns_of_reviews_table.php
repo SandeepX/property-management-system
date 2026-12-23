@@ -6,15 +6,9 @@ use Illuminate\Database\Migrations\Migration;
 
 class ChangeColumnsOfReviewsTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
     public function up()
     {
         Schema::table('property_reviews', function (Blueprint $table) {
-            //
 
             $table->unsignedBigInteger('user_id')->after('property_id')->nullable();
 
@@ -27,15 +21,9 @@ class ChangeColumnsOfReviewsTable extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
     public function down()
     {
         Schema::table('property_reviews', function (Blueprint $table) {
-            //
             $table->dropColumn([
                 'user_id',
             ]);

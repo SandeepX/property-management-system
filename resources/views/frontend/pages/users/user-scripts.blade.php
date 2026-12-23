@@ -1,4 +1,3 @@
-<!--jquery validation-->
 <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
 <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/additional-methods.min.js"></script>
 
@@ -7,7 +6,7 @@
 
     $(document).ready(function () {
 
-        $('#basic_info').validate({ // initialize the plugin
+        $('#basic_info').validate({ 
             rules: {
 
                 name:"required",
@@ -37,7 +36,7 @@
             },
         });
 
-        $('#password_form').validate({ // initialize the plugin
+        $('#password_form').validate({ 
             rules: {
                 current_password: "required",
                 password: {
@@ -73,35 +72,12 @@
 
 </script>
 
-{{--check at least one of the field is not empty--}}
 <script>
 
-    /*let els = $('#social_form :input').filter(function() {
-        return this.value !== "" && this.value !== "0";
-    });
 
-    if (els.length > 0) {
-        alert('here');
-        $("#btn-social").attr("disabled", false);
-    }
-    else {
-        alert('there');
-        $("#btn-social").attr("disabled", true);
-    }*/
 
-/*   let allFields= $('#social_form').find('input[type=text], select').each(function(){
-        if($(this).val() != "");
-    });
 
-   if (allFields.length >0){
 
-       console.log(allFields);
-       alert('here');
-   }
-   else {
-       alert('there');
-       $("#btn-social").attr("disabled", true);
-   }*/
 
     let inputs =$('#social_form :input');
     if ( $( "#social_form :input:empty" )){
@@ -113,5 +89,3 @@
 
 </script>
 
-
-{{-- Image preview and remove are handled by Alpine in resources/js/app-ui.js. --}}

@@ -3,29 +3,21 @@
 @section('title','Users')
 
 @section('content')
-    <!-- Site Content -->
     <div class="dt-content">
 
-        <!-- Page Header -->
         <div class="dt-page__header">
             <h1 class="dt-page__title">Users</h1>
         </div>
-        <!-- /page header -->
 
     @include('partials.messages')
 
-    <!-- Grid -->
         <div class="row">
 
-            <!-- Grid Item ,table-->
             <div class="col-xl-12">
-                <!-- Card -->
                 <div class="dt-card">
 
-                    <!-- Card Body -->
                     <div class="dt-card__body">
 
-                        <!-- Tables -->
                         <div class="table-responsive">
 
                             <table id="data-table1" class="table table-striped table-bordered table-hover">
@@ -97,16 +89,13 @@
 
                                     </tr>
 
-                                    <!-- Modal -->
                                     <div class="modal fade" id="myModal{{$user->id}}" tabindex="-1" role="dialog"
                                          aria-labelledby="model-8"
                                          aria-hidden="true">
                                         <div class="modal-dialog modal-dialog-centered" role="document">
 
-                                            <!-- Modal Content -->
                                             <div class="modal-content">
 
-                                                <!-- Modal Header -->
                                                 <div class="modal-header">
                                                     <h3 class="modal-title" id="model-8">{{$user->title}} {{$user->name}} Details</h3>
                                                     <button type="button" class="close" data-dismiss="modal"
@@ -114,23 +103,18 @@
                                                         <span aria-hidden="true">&times;</span>
                                                     </button>
                                                 </div>
-                                                <!-- /modal header -->
 
-                                                <!-- Modal Body -->
                                                 <div class="modal-body">
                                                     <p>Name : {{$user->name}}</p>
                                                     <p>Email : {{$user->email}}</p>
                                                     <p>Phone : {{$user->phone}}</p>
                                                     <p>Address : {{!is_null($user->address) ? $user->address : ''}}</p>
                                                 </div>
-                                                <!-- /modal body -->
 
                                             </div>
-                                            <!-- /modal content -->
 
                                         </div>
                                     </div>
-                                    <!-- /modal -->
 
                                 @empty
                                     <p class="text-center">
@@ -141,29 +125,22 @@
                             </table>
 
                         </div>
-                        <!-- /tables -->
 
                     </div>
-                    <!-- /card body -->
 
                 </div>
-                <!-- /card -->
             </div>
-            <!-- /grid item -->
         </div>
     </div>
 @endsection
 
 @push('scripts')
 
-    <!--for data table-->
     <script src="{{asset('backend/node_modules/datatables.net/js/jquery.dataTables.js')}}"></script>
     <script src="{{asset('backend/assets/js/custom/data-table.js')}}"> </script>
 
-    <!--for data table excel-->
     @include('admin.partials.dataTable-script')
 
-    <!--jquery validation-->
     <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
     <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/additional-methods.min.js"></script>
 
@@ -171,7 +148,7 @@
 
         $(document).ready(function () {
 
-            $('#form').validate({ // initialize the plugin
+            $('#form').validate({ 
                 rules: {
                     name: {
                         required: true

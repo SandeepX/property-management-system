@@ -83,7 +83,6 @@
 
                                         <div class="col-lg-6 col-sm-12">
                                             <div class="form-group rating">
-                                                {{-- <label for="">Rating</label>--}}
                                                 <div class="rating-span">
                             <span><input type="radio" name="rating" id="str5" value="5" {{old('rating') == 5 ? 'checked' :''}} required>
                                 <label for="str5"></label>
@@ -191,7 +190,6 @@
     </script>
 
 
-    <!--jquery validation-->
     <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
     <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/additional-methods.min.js"></script>
 
@@ -199,7 +197,7 @@
 
         $(document).ready(function () {
 
-            $('#blog_review_form').validate({ // initialize the plugin
+            $('#blog_review_form').validate({ 
                 rules: {
                     rating:{
                         required: true,

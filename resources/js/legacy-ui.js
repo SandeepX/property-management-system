@@ -1,11 +1,3 @@
-/*
- * Lightweight jQuery UI compatibility layer for the Incognito legacy views.
- *
- * The application historically relied on Bootstrap 4's jQuery plugins. The
- * Bootstrap runtime is no longer shipped; this module keeps the existing
- * markup and inline scripts working with the same jQuery plugin methods,
- * data-* attributes and Bootstrap-style custom events.
- */
 
 let installed = false;
 
@@ -57,9 +49,6 @@ export function installLegacyUI(jQuery) {
         }
     };
 
-    /* ----------------------------------------------------------------------
-     | Modal
-     | -------------------------------------------------------------------- */
 
     const openModals = [];
 
@@ -115,8 +104,6 @@ export function installLegacyUI(jQuery) {
         state.visible = true;
         state.previousActive = document.activeElement;
         $el.attr('aria-hidden', 'false').css('display', 'block');
-        // Force the browser to paint the initial state before adding .show so
-        // the CSS transition has a chance to run.
         void el.offsetWidth;
         $el.addClass('show');
 
@@ -182,7 +169,6 @@ export function installLegacyUI(jQuery) {
             try {
                 state.previousActive.focus();
             } catch (e) {
-                // Ignore focus errors from detached or hidden elements.
             }
         }
         state.previousActive = null;
@@ -220,8 +206,6 @@ export function installLegacyUI(jQuery) {
                     showModal(this, relatedTarget);
                 }
             } else if (option === undefined) {
-                // Calling .modal() initializes the modal; only open when the
-                // markup requests it.
                 const initial = modalDefaults(this);
                 if (initial.show) {
                     showModal(this, relatedTarget);
@@ -230,9 +214,6 @@ export function installLegacyUI(jQuery) {
         });
     };
 
-    /* ----------------------------------------------------------------------
-     | Dropdown
-     | -------------------------------------------------------------------- */
 
     const dropdownRoot = function (toggle) {
         return toggle.closest('.dropdown, .dropup, .dropper, .dropend, .dropstart, .btn-group') || toggle.parentElement;
@@ -250,7 +231,6 @@ export function installLegacyUI(jQuery) {
                     return menu;
                 }
             } catch (e) {
-                // Ignore invalid selectors from template data.
             }
         }
         const direct = Array.prototype.find.call(root.children || [], function (child) {
@@ -332,15 +312,12 @@ export function installLegacyUI(jQuery) {
                     if (!root || !menu) {
                         return;
                     }
-                    // Popper positioning is handled by CSS in the compatibility
-                    // layer; align right menus that opt into it.
                     if (menu.classList.contains('dropdown-menu-right')) {
                         menu.style.right = '0';
                         menu.style.left = 'auto';
                     }
                 }
             } else if (option === undefined || typeof option === 'object') {
-                // Data API handles opening/closing. Menu placement is CSS based.
                 const root = dropdownRoot(toggle);
                 const menu = dropdownMenu(root, toggle);
                 if (menu && menu.classList.contains('dropdown-menu-right')) {
@@ -351,9 +328,6 @@ export function installLegacyUI(jQuery) {
         });
     };
 
-    /* ----------------------------------------------------------------------
-     | Tabs / pills
-     | -------------------------------------------------------------------- */
 
     const tabTarget = function (toggle) {
         const target = toggle.getAttribute('data-target');
@@ -428,14 +402,10 @@ export function installLegacyUI(jQuery) {
             if (option === 'show' || option === undefined) {
                 showTab(this, relatedTarget);
             } else if (option === 'dispose') {
-                // No persistent instance state is required.
             }
         });
     };
 
-    /* ----------------------------------------------------------------------
-     | Collapse
-     | -------------------------------------------------------------------- */
 
     const collapseTargets = function (trigger) {
         return getTargets(trigger, 'data-target');
@@ -556,9 +526,6 @@ export function installLegacyUI(jQuery) {
         });
     };
 
-    /* ----------------------------------------------------------------------
-     | Tooltip / Popover
-     | -------------------------------------------------------------------- */
 
     const tooltipConfig = function (el) {
         return $.data(el, 'ink.tooltip.config') || {};
@@ -700,7 +667,6 @@ export function installLegacyUI(jQuery) {
                 } else if (option === 'destroy' || option === 'dispose') {
                     destroyTooltip(this);
                 } else if (option === 'enable' || option === 'disable') {
-                    // Not used by the legacy views.
                 }
             } else {
                 initTooltip(this, option);
@@ -836,9 +802,6 @@ export function installLegacyUI(jQuery) {
         });
     };
 
-    /* ----------------------------------------------------------------------
-     | Carousel
-     | -------------------------------------------------------------------- */
 
     const carouselData = function (el) {
         let data = $.data(el, 'ink.carousel');
@@ -1003,9 +966,6 @@ export function installLegacyUI(jQuery) {
         });
     };
 
-    /* ----------------------------------------------------------------------
-     | Scrollspy
-     | -------------------------------------------------------------------- */
 
     const scrollspyUpdate = function (el) {
         const data = $.data(el, 'ink.scrollspy');
@@ -1075,9 +1035,6 @@ export function installLegacyUI(jQuery) {
         });
     };
 
-    /* ----------------------------------------------------------------------
-     | Alert close helper (kept for compatibility with .alert('close'))
-     | -------------------------------------------------------------------- */
 
     $.fn.alert = function (option) {
         return this.each(function () {
@@ -1095,9 +1052,6 @@ export function installLegacyUI(jQuery) {
         });
     };
 
-    /* ----------------------------------------------------------------------
-     | Data API
-     | -------------------------------------------------------------------- */
 
     $(document)
         .on('click.inkDataApi', '[data-toggle="modal"]', function (event) {
@@ -1182,8 +1136,6 @@ export function installLegacyUI(jQuery) {
             if ($target.closest('[data-toggle="modal"]').length) {
                 return;
             }
-            // Close open dropdowns when clicking outside of their root, or on
-            // a concrete dropdown item.
             $('.dropdown.show, .dropup.show, .dropper.show, .dropend.show, .dropstart.show, .btn-group.show').each(function () {
                 const root = this;
                 const $root = $(root);
@@ -1216,9 +1168,6 @@ export function installLegacyUI(jQuery) {
             });
         });
 
-    /* ----------------------------------------------------------------------
-     | Automatic initialization
-     | -------------------------------------------------------------------- */
 
     const boot = function () {
         $('[data-toggle="tooltip"]').tooltip();
@@ -1228,9 +1177,6 @@ export function installLegacyUI(jQuery) {
         });
     };
 
-    // The module is deferred and executes before DOMContentLoaded, after the
-    // parser has seen the whole document. Boot immediately, and again on
-    // DOM ready as a safety net for scripts that inject markup early.
     boot();
     $(function () {
         boot();

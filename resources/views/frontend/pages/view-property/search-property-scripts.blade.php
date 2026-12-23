@@ -6,7 +6,6 @@
 
     var propertyMarkers = {!!json_encode($feProperties) !!};
 
-    //console.log(propertyMarkers);
 
     function initMap() {
 
@@ -20,31 +19,24 @@
 
         customInfoWindow = new google.maps.InfoWindow;
 
-        // Display a map on the web page
         map = new google.maps.Map(document.getElementById("mapCanvas"), mapOptions);
         map.setTilt(50);
 
-        // Multiple markers location, latitude, and longitude
         var markers = propertyMarkers;
 
 
-        // Info window content
         var infoWindowContent = [];
 
 
 
-        // Add multiple markers to map
         var infoWindow = new google.maps.InfoWindow(), marker, i;
         let imageUrl = "{{asset('frontend/img/pin-1.png')}}";
         var image = {
-            /* url: 'img/pin-1.png',*/
             url: imageUrl,
             size: new google.maps.Size(60, 60),
             origin: new google.maps.Point(0, 0),
-          /*  anchor: new google.maps.Point(0, 0)*/
         };
 
-        // Place each marker on the map
         for( i = 0; i < markers.length; i++ ) {
             var position = new google.maps.LatLng(markers[i]['address']['latitude'], markers[i]['address']['longitude']);
 
@@ -68,7 +60,6 @@
 
             infoWindowContent.push(displayContent);
 
-            //console.log(markers[i]);
             bounds.extend(position);
             marker = new google.maps.Marker({
                 position: position,
@@ -79,7 +70,6 @@
 
             clusterMarkers.push(marker);
 
-            // Add info window to marker
             google.maps.event.addListener(marker, 'click', (function(marker, i) {
                 return function() {
                     infoWindow.setContent(infoWindowContent[i]);
@@ -87,18 +77,13 @@
                 }
             })(marker, i));
 
-            //for autocomplete search--google code
-            // Create the search box and link it to the UI element.
             var input = document.getElementById('pac-input');
             var searchBox = new google.maps.places.SearchBox(input);
 
-            // Bias the SearchBox results towards current map's viewport.
             map.addListener('bounds_changed', function() {
                 searchBox.setBounds(map.getBounds());
             });
 
-            // Listen for the event fired when the user selects a prediction and retrieve
-            // more details for that place.
             searchBox.addListener('places_changed', function() {
                 var places = searchBox.getPlaces();
 
@@ -107,7 +92,6 @@
                 }
 
 
-                // For each place, get the icon, name and location.
                 var bounds = new google.maps.LatLngBounds();
                 places.forEach(function(place) {
                     if (!place.geometry) {
@@ -116,13 +100,9 @@
                     }
 
 
-                    // cmarker.setPosition(place.geometry.location);
 
-                    // latitude.value=place.geometry.location.lat();
-                    //longitude.value= place.geometry.location.lng();
 
                     if (place.geometry.viewport) {
-                        // Only geocodes have viewport.
                         bounds.union(place.geometry.viewport);
                     } else {
                         bounds.extend(place.geometry.location);
@@ -132,7 +112,6 @@
             });
         }
 
-        // Set zoom level
         var boundsListener = google.maps.event.addListener((map), 'bounds_changed', function(event) {
             this.setZoom(7);
             google.maps.event.removeListener(boundsListener);
@@ -143,7 +122,6 @@
 
     }
     function knowYourLocation() {
-        // Try HTML5 geolocation.
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(function(position) {
                 var pos = {
@@ -160,15 +138,11 @@
                 handleLocationError(true, customInfoWindow, map.getCenter());
             });
         } else {
-            // Browser doesn't support Geolocation
             handleLocationError(false, customInfoWindow, map.getCenter());
         }
     }
     function handleLocationError(browserHasGeolocation, infoWindow, pos) {
         infoWindow.setPosition(pos);
-        /*infoWindow.setContent(browserHasGeolocation ?
-            'Error: The Geolocation service failed.' :
-            'Error: Your browser doesn\'t support geolocation.');*/
         infoWindow.open(map);
     }
 

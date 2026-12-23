@@ -10,15 +10,8 @@ class PropertyFloorResource extends JsonResource
 {
     use ReturnsOkStatus;
 
-    /**
-     * Transform the resource into an array.
-     *
-     * @param  Request  $request
-     * @return array
-     */
     public function toArray($request)
     {
-        // return parent::toArray($request);
         return [
             'id' => $this->id,
             'floor_title' => $this->floor_title,
@@ -36,12 +29,6 @@ class PropertyFloorResource extends JsonResource
         ];
     }
 
-    /**
-     * Get additional data that should be returned with the resource array.
-     *
-     * @param  Request  $request
-     * @return array
-     */
     public function with($request)
     {
         return [

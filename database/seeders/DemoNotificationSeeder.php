@@ -12,11 +12,6 @@ class DemoNotificationSeeder extends Seeder
 {
     use SeedsDemoData;
 
-    /**
-     * Seed demo database notifications for administrators, owners, and managers.
-     *
-     * Rows use deterministic UUIDs so repeated seeding never duplicates them.
-     */
     public function run(): void
     {
         $users = DB::table('users')->get()->keyBy('email');
@@ -68,9 +63,6 @@ class DemoNotificationSeeder extends Seeder
             'user_image' => $user->user_image,
         ];
 
-        /* -----------------------------------------------------------------
-         | Admin notifications
-         | ---------------------------------------------------------------*/
 
         $pendingProperty = DB::table('properties')->where('slug', 'chabahil-duplex-house')->first();
         $featuredProperty = DB::table('properties')->where('slug', 'butwal-corner-shop')->first();
@@ -164,9 +156,6 @@ class DemoNotificationSeeder extends Seeder
             $now->copy()->subDays(2)->toDateTimeString()
         );
 
-        /* -----------------------------------------------------------------
-         | Owner notifications
-         | ---------------------------------------------------------------*/
 
         $add(
             '20000000-0000-4000-8000-000000000001',
@@ -255,9 +244,6 @@ class DemoNotificationSeeder extends Seeder
             $now->copy()->subDays(4)->toDateTimeString()
         );
 
-        /* -----------------------------------------------------------------
-         | Second owner notifications
-         | ---------------------------------------------------------------*/
 
         $add(
             '30000000-0000-4000-8000-000000000001',
@@ -317,9 +303,6 @@ class DemoNotificationSeeder extends Seeder
             $now->copy()->subDays(3)->toDateTimeString()
         );
 
-        /* -----------------------------------------------------------------
-         | Manager notifications
-         | ---------------------------------------------------------------*/
 
         if ($manager) {
             $add(
@@ -375,9 +358,6 @@ class DemoNotificationSeeder extends Seeder
         $this->upgradeLegacyNotificationImages();
     }
 
-    /**
-     * Replace legacy template image filenames stored in seeded notification payloads.
-     */
     protected function upgradeLegacyNotificationImages(): void
     {
         $map = [

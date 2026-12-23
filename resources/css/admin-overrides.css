@@ -1,8 +1,3 @@
-/*
- * Admin theme tokens and component sizing for the legacy Incognito dashboard.
- * Loaded after compat.css (Tailwind reset + compatibility layer) and before
- * the legacy admin theme stylesheet.
- */
 
 :root {
     --ink-primary: #512da8;
@@ -207,7 +202,6 @@ p { margin-bottom: 1.4rem; }
 a { color: #512da8; text-decoration: none; }
 a:hover { color: #3e2280; text-decoration: none; }
 
-/* Buttons */
 .btn {
     padding: 1.06rem 1.7rem;
     font-size: 1.4rem;
@@ -298,7 +292,6 @@ a:hover { color: #3e2280; text-decoration: none; }
 }
 .btn-xs { padding: 0.4rem 0.8rem; font-size: 1.1rem; }
 
-/* Forms */
 .form-group { margin-bottom: 1.8rem; }
 .form-text { margin-top: 0.8rem; font-size: 85%; }
 .form-control {
@@ -372,7 +365,6 @@ a:hover { color: #3e2280; text-decoration: none; }
 .invalid-feedback { margin-top: 0.8rem; font-size: 85%; color: #f44336; }
 .valid-feedback { margin-top: 0.8rem; font-size: 85%; color: #52c41a; }
 
-/* Tables */
 .table { margin-bottom: 1.6rem; color: #757575; }
 .table th, .table td { padding: 1.5rem; border-top: 1px solid #ddd; }
 .table thead th { border-bottom: 2px solid #ddd; }
@@ -384,7 +376,6 @@ a:hover { color: #3e2280; text-decoration: none; }
 .table .thead-light th { color: #ffffff; background-color: #e9e9e9; border-color: #ddd; }
 .table-dark { color: #c5c5c5; background-color: #3c3c3c; }
 
-/* Cards */
 .card {
     background-color: #ffffff;
     border: 0 solid transparent;
@@ -406,7 +397,6 @@ a:hover { color: #3e2280; text-decoration: none; }
     border-radius: 0 0 0.4rem 0.4rem;
 }
 
-/* Badges and alerts */
 .badge { padding: 0.6rem 0.8rem; font-size: 1.2rem; font-weight: 400; border-radius: 0.4rem; }
 .badge-primary { color: #ffffff; background-color: #512da8; }
 .badge-secondary { color: #ffffff; background-color: #ff4081; }
@@ -433,7 +423,6 @@ a:hover { color: #3e2280; text-decoration: none; }
 .progress-bar { background-color: #512da8; }
 .progress-bar-striped { background-size: 1.6rem 1.6rem; }
 
-/* Dropdowns */
 .dropdown-menu {
     min-width: 16rem;
     padding: 0.5rem 0;
@@ -452,7 +441,6 @@ a:hover { color: #3e2280; text-decoration: none; }
 .dropdown-header { padding: 0.5rem 1.5rem; font-size: 1.2rem; color: #6c757d; }
 .dropdown-divider { border-top: 1px solid #ddd; }
 
-/* Navigation, tabs and breadcrumbs */
 .nav-link { display: block; padding: 1rem 1.6rem; }
 .nav-tabs { border-bottom: 1px solid #ffffff; }
 .nav-tabs .nav-link { border: 1px solid transparent; border-radius: 0.4rem 0.4rem 0 0; }
@@ -476,7 +464,6 @@ a:hover { color: #3e2280; text-decoration: none; }
 .page-link:hover { color: #3e2280; background-color: #e9ecef; border-color: #dee2e6; }
 .page-item.active .page-link { color: #ffffff; background-color: #512da8; border-color: #512da8; }
 
-/* Modals */
 .modal { overflow-x: hidden; overflow-y: auto; }
 .modal-dialog { margin: 0.8rem; }
 .modal-content {
@@ -507,12 +494,8 @@ a:hover { color: #3e2280; text-decoration: none; }
 .rounded-sm { border-radius: 0.2rem !important; }
 .rounded-lg { border-radius: 0.6rem !important; }
 
-/* Brand logo: the Incognito artwork includes the wordmark, so keep the
-   responsive header variant at the same readable width as the desktop logo. */
 .dt-header .dt-brand__logo-symbol { width: 85px; height: auto; }
 
-/* Stack vertical tab navigation above its content on small screens so form
-   fields keep the full card width on phones. */
 @media (max-width: 767.98px) {
     .tabs-vertical .nav-tabs,
     .tabs-vertical .nav-pills {

@@ -1,4 +1,3 @@
-<!--jquery validation-->
 <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/jquery.validate.min.js"></script>
 <script src="https://cdn.jsdelivr.net/jquery.validation/1.16.0/additional-methods.min.js"></script>
 
@@ -6,7 +5,7 @@
 
     $(document).ready(function () {
 
-        $('#form').validate({ // initialize the plugin
+        $('#form').validate({ 
             rules: {
                 title:{
                     required: true,
@@ -49,7 +48,7 @@
             }
         });
 
-        $('#form-edit').validate({ // initialize the plugin
+        $('#form-edit').validate({ 
             rules: {
                 title:{
                     required: true,
@@ -86,7 +85,6 @@
     });
 </script>
 
-<!--map scripts-->
 <script>
 
     let map;
@@ -100,18 +98,11 @@
     let geocoder;
     let infowindow;
 
-    // This example adds a search box to a map, using the Google Place Autocomplete
-    // feature. People can enter geographical searches. The search box will return a
-    // pick list containing a mix of places and predicted search terms.
 
-    // This example requires the Places library. Include the libraries=places
-    // parameter when you first load the API. For example:
-    // <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places">
 
 
     function initAutocomplete() {
 
-        // The location of nepal
         var defaultLocation = {lat: 28.3949, lng: 84.1240};
         var location = {lat: parseFloat(latitudeValue), lng: parseFloat(longitudeValue)};
 
@@ -127,7 +118,6 @@
          geocoder = new google.maps.Geocoder;
          infowindow = new google.maps.InfoWindow;
 
-        // The marker, positioned at nepal
         cmarker = new google.maps.Marker({
             position: location,
             map: map,
@@ -144,7 +134,6 @@
 
         });
 
-        //place marker on click on map
         map.addListener('click', function(e) {
 
             let newPosition = e.latLng;
@@ -160,25 +149,18 @@
 
         });
 
-        //if edit page increasing zoom level
         if ( JSON.stringify(defaultLocation) !== JSON.stringify(location) ){
             map.setCenter(cmarker.getPosition());
             map.setZoom(16);
         }
 
-        //for autocomplete search--google code
-        // Create the search box and link it to the UI element.
         var input = document.getElementById('pac-input');
         var searchBox = new google.maps.places.SearchBox(input);
-        //map.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
 
-        // Bias the SearchBox results towards current map's viewport.
         map.addListener('bounds_changed', function() {
             searchBox.setBounds(map.getBounds());
         });
 
-        // Listen for the event fired when the user selects a prediction and retrieve
-        // more details for that place.
         searchBox.addListener('places_changed', function() {
             var places = searchBox.getPlaces();
 
@@ -187,10 +169,8 @@
                 return;
             }
 
-            //custom function
             bindSearchValueToAddressField(input.value);
 
-            // For each place, get the icon, name and location.
             var bounds = new google.maps.LatLngBounds();
             places.forEach(function(place) {
                 if (!place.geometry) {
@@ -204,7 +184,6 @@
                 longitude.value= place.geometry.location.lng();
 
                 if (place.geometry.viewport) {
-                    // Only geocodes have viewport.
                     bounds.union(place.geometry.viewport);
                 } else {
                     bounds.extend(place.geometry.location);
@@ -221,18 +200,14 @@
         geocoder.geocode({'location': newPosition}, function(results, status) {
             if (status === 'OK') {
                 if (results[0]) {
-                    //map.setZoom(11);
-                    //console.log(results[0]);
                     infowindow.setContent(results[0].formatted_address);
                     infowindow.open(map, cmarker);
 
-                    //custom function
                     bindSearchValueToAddressField(results[0].formatted_address);
                 } else {
                     window.alert('No results found');
                 }
             } else {
-                //window.alert('Geocoder failed due to: ' + status);
             }
         });
     }
@@ -240,13 +215,10 @@
     document.querySelectorAll(".lat-long").forEach(function (field) {
         field.addEventListener('keyup', function () {
 
-            //getting input from lat & lang field
             var latlng = new google.maps.LatLng(latitude.value, longitude.value);
 
-            //setting marker position
             cmarker.setPosition(latlng);
 
-            //adjusting and making map camera center
             map.setCenter(cmarker.getPosition());
 
         });
@@ -264,7 +236,5 @@
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCrPMYf0pq2cXXte1SxJOdMJR8F9dMxKdg&libraries=places&callback=initAutocomplete"
         async defer></script>
 
-<!--wysiwg scripts-->
 @include('admin.partials.summernote-scripts')
 
-{{-- Dynamic fields, image preview and stored image delete are handled by Alpine in resources/js/app-ui.js. --}}

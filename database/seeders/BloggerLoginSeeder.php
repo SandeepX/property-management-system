@@ -9,9 +9,6 @@ class BloggerLoginSeeder extends Seeder
 {
     use SeedsRoleAccounts;
 
-    /**
-     * Seed the Blogger login account (blogger@incognito.test / password123).
-     */
     public function run(): void
     {
         $this->ensureDemoLocations();

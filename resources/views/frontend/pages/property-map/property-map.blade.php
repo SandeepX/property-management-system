@@ -13,8 +13,6 @@
         <a href="#" class="search-loca-a"><i class="fas fa-search-location"></i></a>
     </div> 
     <div id="mapCanvas" class="map-div" data-dismiss="alert" aria-label="Close"></div>
-    <!-- <input id="pac-input" class="controls" type="text" placeholder="Search Box">
-    <div id="mapCanvas" class="map-div"></div> -->
 
     <div class="container-fluid">
         <div class="row">
@@ -79,7 +77,6 @@
    @include('frontend.partials.map')
 
    <script src="{{asset('common/js/mapMarkerCluster.js')}}"></script>
-    {{--<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCrPMYf0pq2cXXte1SxJOdMJR8F9dMxKdg&callback=initMap"></script>--}}
    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCrPMYf0pq2cXXte1SxJOdMJR8F9dMxKdg&libraries=places&callback=initMap"
            async defer></script>
 @endpush
